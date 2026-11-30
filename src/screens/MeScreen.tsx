@@ -2,6 +2,7 @@
 
 // „Ich": Haustier füttern, Level, Statistik, Einstellungen und die Eltern-Ecke.
 
+import { ParentRatingsEditor } from "./ParentRatings";
 import { TransferSection } from "@/ui/Transfer";
 import { BadgesSection } from "@/ui/Badges";
 import { useState } from "react";
@@ -10,7 +11,7 @@ import Link from "next/link";
 import { START_MASTERY } from "@/game/adaptive";
 import { PET_STAGE_NAMES, PETS, petStage } from "@/game/collection";
 import { SKILLS } from "@/game/skills";
-import { FEED_COST, feedPet, levelInfo, resetAll, streak, todayKey, totalStars, updateSettings, type SaveState } from "@/game/state";
+import { activeProfileId, FEED_COST, feedPet, levelInfo, resetAll, streak, todayKey, totalStars, updateSettings, type SaveState } from "@/game/state";
 import { sfx } from "@/game/sound";
 import { randInt } from "@/game/random";
 import { WORLDS } from "@/game/worlds";
@@ -99,7 +100,7 @@ export function MeScreen({ save }: { save: SaveState }) {
         <Lock size={18} /> Eltern-Ecke
       </button>
 
-      {parent && <ParentCorner save={save} onClose={() => setParent(false)} />}
+      {parent && <ParentCorner key={activeProfileId()} save={save} onClose={() => setParent(false)} />}
       <BottomNav />
     </div>
   );
@@ -148,6 +149,7 @@ function ParentCorner({ save, onClose }: { save: SaveState; onClose: () => void 
       ) : (
         <div className="flex max-h-[75dvh] flex-col gap-4 overflow-y-auto">
           <h2 className="font-display text-2xl font-semibold">Eltern-Ecke</h2>
+          <ParentRatingsEditor owner={activeProfileId()} save={save}/>
           <Link href="/labor/schulauftrag/" className="rounded-2xl bg-grape-light p-4">
             <span className="block font-display text-xl">Schulauftrag für {save.profile?.name}</span>
             Zwei oder drei Übethemen auswählen oder ändern

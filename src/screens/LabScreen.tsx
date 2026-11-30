@@ -14,6 +14,8 @@ import { MarbleWork, MarbleNote } from "@/lesson/MarbleTest";
 import { ReadingRound } from "@/game/readingCorner";
 import { ReadingWork, CornerNote } from "@/lesson/ReadingCorner";
 import { TripRound } from "@/game/classTrip";
+import { PersonalRound } from "@/game/personalPractice";
+import { ratingSkills } from "@/game/parentRatings";
 import { ComparisonRound } from "@/game/comparisonClinic";
 import { DivisionClinicRound } from "@/game/divisionClinic";
 import { ClinicRound } from "@/game/clinic";
@@ -219,18 +221,19 @@ function TripNote({ round, completed }: { round: TripRound; completed: number })
   </section>;
 }
 
-export function LabActivity({ round, onBack, onReplay, backLabel }: { round: LabRound | TheaterRound | MarbleRound | ReadingRound | TripRound | SchoolRound | ClinicRound | ComparisonRound | DivisionClinicRound | StrategyRound | LearningRound | LabNoteRound; onBack: () => void; onReplay: () => void; backLabel?: string }) {
+export function LabActivity({ round, onBack, onReplay, backLabel }: { round: LabRound | TheaterRound | MarbleRound | ReadingRound | TripRound | SchoolRound | ClinicRound | PersonalRound | ComparisonRound | DivisionClinicRound | StrategyRound | LearningRound | LabNoteRound; onBack: () => void; onReplay: () => void; backLabel?: string }) {
   const [state, setState] = useState(round.state);
   const [remembered,setRemembered]=useState("");
   const { task, number, status, firstRight } = state;
   const theater = round instanceof TheaterRound ? round : null;
+  const personal = round instanceof PersonalRound ? round : null;
   const marbles = round instanceof MarbleRound ? round : null;
   const corner = round instanceof ReadingRound ? round : null;
   const trip = round instanceof TripRound ? round : null;
   const school = round instanceof SchoolRound ? round : null;
   const clinic = round instanceof ComparisonRound || round instanceof ClinicRound || round instanceof DivisionClinicRound;
   const savedStrategy = round instanceof StrategyRound;
-  const title = theater ? "Sitzplan fürs Klassentheater" : marbles ? "Unsere Murmelbahn im Test" : corner ? "Wir richten eine Leseecke ein" : round instanceof LabNoteRound ? LAB_TOPICS[round.note.topic].title : round instanceof LabRound ? LAB_TOPICS[round.topic].title : round instanceof LearningRound ? learningGoals[round.goal].title :
+  const title = personal ? "Für mich üben" : theater ? "Sitzplan fürs Klassentheater" : marbles ? "Unsere Murmelbahn im Test" : corner ? "Wir richten eine Leseecke ein" : round instanceof LabNoteRound ? LAB_TOPICS[round.note.topic].title : round instanceof LabRound ? LAB_TOPICS[round.topic].title : round instanceof LearningRound ? learningGoals[round.goal].title :
     school ? "Mein Schulauftrag" : clinic ? "Mathe-Sprechstunde" : savedStrategy ? "Mein Rechenweg" : "Unser Klassenausflug";
   const heading = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
@@ -242,6 +245,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
   if (status === "done") return <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-4 bg-leaf-light p-6 text-center">
     <Check aria-hidden className="mx-auto rounded-full bg-white p-3 text-leaf-dark" size={64} />
     <h1 tabIndex={-1} ref={heading} className="font-display text-3xl">{theater ? "Die Eintrittskarten sind fertig!" : marbles ? "Euer Versuch ist ausgewertet!" : corner ? "Eure Leseecke ist geplant!" : trip ? "Euer Ausflug ist geplant!" : "Runde beendet!"}</h1>
+    {personal && <ul className="grid gap-1 rounded-xl bg-white p-3">{personal.plan.map(step=><li key={step.skill}>{step.role} · {ratingSkills[step.skill]}</li>)}</ul>}
     {theater && <TheaterNote round={theater}/>}
     {marbles && <MarbleNote round={marbles} completed={3}/>}
     {corner && <CornerNote round={corner} completed={3}/>}
@@ -268,6 +272,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
     {marbles && <MarbleNote round={marbles} completed={number-1+Number(status==="right"||status==="reveal")}/>}
     {corner && <CornerNote round={corner} completed={number-1+Number(status==="right"||status==="reveal")}/>}
     {trip && <TripNote round={trip} completed={number - 1 + Number(status === "right" || status === "reveal")} />}
+    {personal && <p className="rounded-xl bg-leaf-light p-3"><strong>{personal.plan[number-1].role} · {ratingSkills[personal.plan[number-1].skill]}</strong><br/>{personal.plan[number-1].reason}</p>}
     <h1 ref={heading} tabIndex={-1} className="font-display text-2xl leading-tight">{task.question}</h1>
     {trip && number === 1 && <table className="rounded-xl bg-white text-center">
       <caption>Fahrplan zum Museum</caption>

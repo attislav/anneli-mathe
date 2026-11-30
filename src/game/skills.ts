@@ -70,7 +70,8 @@ const plus20: Skill = {
   gen: (ctx) => {
     const { level } = ctx;
     if (level >= 3 && chance(0.3)) {
-      const bottom = level >= 4 ? [randInt(1, 6), randInt(1, 6), randInt(1, 6)] : [randInt(2, 9), randInt(1, 9)];
+      // The middle stone contributes twice to the top: 6 + 2 × 4 + 6 = 20.
+      const bottom = level >= 4 ? [randInt(1, 6), randInt(1, 4), randInt(1, 6)] : [randInt(2, 9), randInt(1, 9)];
       const w = wall(bottom, level >= 4 && chance(0.5) ? "bottom" : "top");
       return { format: "wall", question: "Welche Zahl fehlt in der Mauer?", rows: w.rows, answer: w.answer, hint: w.hint, solution: w.solution };
     }

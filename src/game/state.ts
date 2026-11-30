@@ -12,6 +12,7 @@ import { STICKERS, SHOP, type CollectionGroup, type PetSpecies } from "./collect
 import { WORLDS, starNodes, type PathNode, type World } from "./worlds";
 import { pick } from "./random";
 import { activeSeason } from "./season";
+import { normalizeRatings, ratingSkillIds, type ParentRating, type ParentRatings, type RatingSkill } from "./parentRatings";
 import { normalizeNotes, type LabNote } from "./labNotes";
 import { schoolTopics, type LabTopic } from "./schoolSelection";
 import { normalizeCards, type StrategyCard } from "./strategyCards";
@@ -55,6 +56,7 @@ export type SaveState = {
   /** Übungskiste: falsch gelöste Aufgaben, die später wiederkommen. */
   practice: PracticeItem[];
   labNotes: LabNote[];
+  parentRatings: ParentRatings;
   schoolTopics: LabTopic[];
   strategies: StrategyCard[];
   /** Adventskalender: geöffnete Türchen im Jahr `year`. */
@@ -108,6 +110,7 @@ export function emptyState(): SaveState {
     dailyChests: 0,
     practice: [],
     labNotes: [],
+    parentRatings: {},
     schoolTopics: [],
     strategies: [],
     advent: { year: 0, opened: [] },
@@ -174,7 +177,7 @@ function parseSave(raw: string | null): SaveState | null {
   if (!raw) return null;
   const parsed = JSON.parse(raw) as Partial<SaveState>;
   if (parsed.v !== 1) return null;
-  return { ...emptyState(), ...parsed, labNotes: normalizeNotes(parsed.labNotes), schoolTopics: schoolTopics(parsed.schoolTopics), strategies: normalizeCards(parsed.strategies), settings: { ...emptyState().settings, ...parsed.settings } };
+  return { ...emptyState(), ...parsed, parentRatings: normalizeRatings(parsed.parentRatings), labNotes: normalizeNotes(parsed.labNotes), schoolTopics: schoolTopics(parsed.schoolTopics), strategies: normalizeCards(parsed.strategies), settings: { ...emptyState().settings, ...parsed.settings } };
 }
 
 function load(): SaveState {
@@ -526,13 +529,22 @@ export function recordGame(game: string, score: number): void {
   update((s) => ({ ...s, games: { ...s.games, [game]: Math.max(s.games[game] ?? 0, score) } }));
 }
 
+export function setParentRating(owner:string, skill:RatingSkill, rating:ParentRating|"unknown") {
+  if(activeProfileId()!==owner || !ratingSkillIds.includes(skill) || !["familiar","practice","unknown"].includes(rating))return;
+  update(save=>{
+    const parentRatings={...save.parentRatings};
+    if(rating==="unknown")delete parentRatings[skill];else parentRatings[skill]=rating;
+    return {...save,parentRatings};
+  });
+}
+
 export function updateSettings(patch: Partial<SaveState["settings"]>): void {
   update((s) => ({ ...s, settings: { ...s.settings, ...patch } }));
 }
 
 /** Spielstand von einem anderen Gerät übernehmen (ersetzt den aktuellen). */
 export function replaceSave(incoming: Partial<SaveState>): void {
-  update(() => ({ ...emptyState(), ...incoming, v: 1, labNotes: normalizeNotes(incoming.labNotes), schoolTopics: schoolTopics(incoming.schoolTopics), strategies: normalizeCards(incoming.strategies), settings: { ...emptyState().settings, ...incoming.settings } }));
+  update(() => ({ ...emptyState(), ...incoming, v: 1, parentRatings: normalizeRatings(incoming.parentRatings), labNotes: normalizeNotes(incoming.labNotes), schoolTopics: schoolTopics(incoming.schoolTopics), strategies: normalizeCards(incoming.strategies), settings: { ...emptyState().settings, ...incoming.settings } }));
 }
 
 export function savePaint(puzzleId: string, ops: PaintOp[]): void {

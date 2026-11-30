@@ -46,7 +46,7 @@ function nodeX(i: number): number {
   return Math.round(COL / 2 + 92 * Math.sin(i * 0.95));
 }
 
-export function PathScreen({ save }: { save: SaveState }) {
+export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:()=>void }) {
   const current = currentNode(save);
   const [sheet, setSheet] = useState<{ world: World; node: PathNode } | null>(null);
   const currentRef = useRef<HTMLDivElement>(null);
@@ -83,9 +83,13 @@ export function PathScreen({ save }: { save: SaveState }) {
   return (
     <div className="min-h-dvh pb-28">
       <TopBar save={save} />
-      {school && <Link href={school.href} className="sticky top-[68px] z-20 mx-auto flex max-w-xl items-center justify-between gap-2 rounded-b-2xl bg-grape-light px-4 py-2">
-        <span><strong>Mein Schulauftrag</strong> · {school.title}</span><ChevronRight aria-hidden size={20} />
-      </Link>}
+      <div className="sticky top-[68px] z-20 mx-auto flex max-w-xl items-stretch gap-1 bg-white px-2 py-1 shadow-sm">
+        <button type="button" onClick={onPersonal} className="min-h-11 flex-1 rounded-xl bg-leaf-light px-3 text-left">
+          <strong>Für mich üben</strong><span className="block text-sm">3 Aufgaben für dich</span></button>
+        {school && <Link href={school.href} className="flex min-h-11 flex-1 items-center justify-between rounded-xl bg-grape-light px-2 py-1">
+          <span><strong>Mein Schulauftrag</strong><span className="block text-sm">{school.title}</span></span><ChevronRight aria-hidden size={18} />
+        </Link>}
+      </div>
 
       <div className="mx-3.5 mt-3 flex items-center gap-3 rounded-[20px] bg-white px-4 py-2.5 sm:mx-auto sm:max-w-[548px]">
         <div className={`relative shrink-0 ${dailyWaiting ? "anim-wiggle" : "opacity-60"}`} title={dailyWaiting ? "Tagesschatz wartet" : "Tagesschatz geöffnet"}>
