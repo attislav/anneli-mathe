@@ -1,6 +1,6 @@
 export const LAB_GROUPS = [
   { title: "Zahlen und Rechnen", topics: ["columnAdd", "columnSubtract", "targetSteps", "pairs", "dotWays", "twiceMore", "covered", "window", "pencils", "questionCards", "detective", "machine", "reverseChain", "packets", "split", "repack", "chocolate", "fractionBands", "portions", "claims", "methods", "family", "rest", "balance", "code", "swap", "numberWords", "roundReport", "estimateLine"] },
-  { title: "Raum und Formen", topics: ["viewpoint", "scaleMap", "pegs", "foldCorner", "shapeFamily", "growth", "ribbon", "folds", "tiles", "cubeNet", "rollCube", "cubes", "stamps", "tower", "route", "stairs", "map"] },
+  { title: "Raum und Formen", topics: ["paperPunch", "viewpoint", "scaleMap", "pegs", "foldCorner", "shapeFamily", "growth", "ribbon", "folds", "tiles", "cubeNet", "rollCube", "cubes", "stamps", "tower", "route", "stairs", "map"] },
   { title: "Messen, Zeit und Geld", topics: ["stopwatch", "rope", "glueStrips", "parcels", "calibration", "walk", "boxes", "fence", "equalFence", "juice", "bus", "connection", "morning", "sharedTime", "calendar", "weekly", "shopping", "shops", "groupRates", "exchange", "receipt"] },
   { title: "Daten und Sachsituationen", topics: ["weatherDiary", "attributes", "library", "wheelChance", "survey", "openVotes", "boundWords", "strips", "bag", "bagChances", "wheels", "recipe", "pictures", "crossTable", "chartScales", "questions", "ways", "clarify"] },
 ] as const;

@@ -86,6 +86,7 @@ import { Connection } from "./Connection";
 import { ColumnMath } from "./ColumnMath";
 import { ProductSteps } from "./ProductSteps";
 import { WrittenSteps } from "./WrittenSteps";
+import { PaperPunch } from "./PaperPunch";
 import { FoldCorner } from "./FoldCorner";
 import { PencilOrders } from "./PencilOrders";
 import { BoundWords } from "./BoundWords";
@@ -188,6 +189,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <ProductSteps {...props} task={task}/>;
     case "written-steps":
       return <WrittenSteps {...props} task={task}/>;
+    case "paper-punch":
+      return <PaperPunch {...props} task={task}/>;
     case "fold-corner":
       return <FoldCorner {...props} task={task} />;
     case "pencil-orders":

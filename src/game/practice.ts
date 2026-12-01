@@ -98,6 +98,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if (t.format === "column-math") return JSON.stringify([t.format,t.top,t.bottom,t.minus]);
   if (t.format === "product-steps") return JSON.stringify([t.format,t.twoDigit,t.factor,t.divide]);
   if (t.format === "written-steps") return JSON.stringify([t.format,t.start,t.amount,t.subtract]);
+  if (t.format === "paper-punch") return JSON.stringify([t.format,t.side,t.folds,t.targetPunches]);
   if (t.format === "fold-corner") return JSON.stringify([t.format,t.first,t.second]);
   if (t.format === "pencil-orders") return JSON.stringify([t.format,t.packs,t.singles,t.orders,t.optimize]);
   if (t.format === "open-votes") return JSON.stringify([t.format,t.claim,t.first,t.second,t.open]);

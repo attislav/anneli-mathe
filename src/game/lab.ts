@@ -57,6 +57,7 @@ import { weekly } from "./weekly";
 import { symbolCode } from "./symbolCode";
 import { freshLabMaterial, materialHash } from "./freshLabMaterial";
 import { targetSteps } from "./targetSteps";
+import { paperPunch } from "./paperPunch";
 import { foldCorner } from "./foldCorner";
 import { geoBoard } from "./geoBoard";
 import { storyStrips } from "./storyStrips";
@@ -150,6 +151,7 @@ export const LAB_TOPICS = {
   receipt: { title:"Stimmt der Kassenbon?", prompt:"Vergleiche Warenkorb, Preisschilder und Kassenbon.", skillId:"kassenbon", generate:receipt },
   attributes: { title:"Welche Eigenschaften passen?", prompt:"Sortiere Karten nach Form und Muster und zähle über zwei Felder.", skillId:"merkmaleSortieren", generate:attributeSort },
   targetSteps: { title: "Zielzahl in zwei Schritten", prompt: "Lege drei Karten und finde deinen Weg zur Zielzahl.", skillId: "zielzahlWege", generate: targetSteps },
+  paperPunch: { title:"Die Lochmuster-Werkstatt", prompt:"Loche dein gefaltetes Papier und finde heraus, wo die Löcher beim Öffnen liegen.", skillId:"lochmuster", generate:paperPunch },
   foldCorner: { title: "Ecken prüfen mit der Falt-Ecke", prompt: "Lege eine Papierecke an und finde rechte Winkel in einer neuen Figur.", skillId: "winkelPruefen", generate: foldCorner },
   pegs: { title: "Geobrett", prompt: "Spanne ein Rechteck und ein Quadrat mit passenden Seitenlängen.", skillId: "figurenSpannen", generate: geoBoard },
   strips: { title: "Eine Geschichte mit Streifen legen", prompt: "Lege die Angaben in einen Streifenplan und baue eine passende Rechnung.", skillId: "sachaufgaben", generate: storyStrips },

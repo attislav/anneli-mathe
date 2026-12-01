@@ -112,6 +112,7 @@ const cards = {
   receipt: { Icon: ShoppingBasket, color: "bg-coin-light" },
   attributes: { Icon: Grid3X3, color: "bg-grape-light" },
   targetSteps: { Icon: SquarePlus, color: "bg-sky-light" },
+  paperPunch: { Icon: Grid3X3, color:"bg-grape-light" },
   foldCorner: { Icon: Grid3X3, color: "bg-sky-light" },
   pegs: { Icon: Grid3X3, color: "bg-sun-light" },
   strips: { Icon: Blocks, color: "bg-grape-light" },

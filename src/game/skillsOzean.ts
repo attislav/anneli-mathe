@@ -13,6 +13,7 @@ import { tableView } from "./tableView";
 import { siteMap } from "./siteMap";
 import { tower } from "./tower";
 import type { ShapeId, ShapeItem, SolidId, TaskDraft, Visual } from "./types";
+import { paperPunch } from "./paperPunch";
 import { foldCorner } from "./foldCorner";
 import { geoBoard } from "./geoBoard";
 import { foldLines } from "./foldLines";
@@ -232,8 +233,9 @@ const figurenWachstum:Skill={ id:"figurenWachstum", title:"Wachsende Figuren unt
 const wuerfelNetze: Skill = { id: "wuerfelNetze", title: "Würfelnetze ergänzen und den Deckel finden", world: "ozean", gen: ({level}) => cubeNet(level) };
 const wuerfelKippen:Skill={ id:"wuerfelKippen", title:"Würfeldrehungen vorstellen", world:"ozean", gen:({level})=>rollCube(level) };
 const schleifen:Skill={ id:"schleifen", title:"Wege mit Wiederholungen beschreiben", world:"ozean", gen:({level})=>stairProgram(level) };
+const lochmuster: Skill = { id:"lochmuster", title:"Lochmuster falten, vorhersagen und nachbauen", world:"ozean", gen:({level})=>paperPunch(level) };
 const winkelPruefen: Skill = { id: "winkelPruefen", title: "Rechte Winkel mit einer Falt-Ecke prüfen", world: "ozean", gen: ({ level }) => foldCorner(level) };
 
 const viereckFamilien:Skill={id:"viereckFamilien",title:"Quadrate als besondere Rechtecke erkennen",world:"ozean",gen:({level})=>shapeFamily(level)};
 const koerperAbdruck:Skill={id:"koerperAbdruck",title:"Körper an den Abdrücken ihrer Flächen erkennen",world:"ozean",gen:({level})=>solidStamps(level)};
-export const OZEAN_SKILLS: Skill[] = [koerperAbdruck, viereckFamilien, wuerfelNetze, winkelPruefen, schleifen, wuerfelKippen, figurenWachstum, musterbausteine, figurenSpannen, formen, formenZaehlen, spiegeln, muster, koerper, rasterwege, flaechenLegen, standpunkte, lageplan, umbauplan];
+export const OZEAN_SKILLS: Skill[] = [lochmuster, koerperAbdruck, viereckFamilien, wuerfelNetze, winkelPruefen, schleifen, wuerfelKippen, figurenWachstum, musterbausteine, figurenSpannen, formen, formenZaehlen, spiegeln, muster, koerper, rasterwege, flaechenLegen, standpunkte, lageplan, umbauplan];
