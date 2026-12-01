@@ -84,7 +84,7 @@ export const WORLDS: World[] = [
     boss: { name: "Eulenkönig Uhu", color: "#3B2F80", shade: "#241B5C" },
     nodes: [
       { id: "wald-1", kind: "trick", title: "Zehner & Einer", skills: ["zehnerEiner", "zahlwoerter"] },
-      { id: "wald-2", kind: "lesson", title: "Zahlenstrahl", skills: ["zahlenstrahl"] },
+      { id: "wald-2", kind: "lesson", title: "Zahlenstrahl", skills: ["zahlenstrahl", "zahlenMitte"] },
       { id: "wald-3", kind: "lesson", title: "Größer, kleiner?", skills: ["vergleichen"] },
       { id: "wald-4", kind: "chest", title: "Schatzkiste", skills: [], coloring: "eule" },
       { id: "wald-5", kind: "lesson", title: "Nachbarzahlen", skills: ["nachbarn"] },
@@ -93,7 +93,7 @@ export const WORLDS: World[] = [
       { id: "wald-8", kind: "review", title: "Gemischt", skills: ["zehnerEiner", "zahlenstrahl", "vergleichen", "nachbarn", "reihen", "geradeUngerade"] },
       round2("wald-9", "Zehner, Einer und Mengengrenzen", ["zahlwoerter", "zehnerEiner", "mengengrenzen", "stifteBuendeln"]),
       chest("wald-10"),
-      round2("wald-11", "Zahlenstrahl 2", ["zahlenstrahl"]),
+      round2("wald-11", "Zahlenstrahl 2", ["zahlenstrahl", "zahlenMitte"]),
       round2("wald-12", "Zahlen vergleichen und bestimmen", ["vergleichen", "zahlHinweise", "fragenStellen"]),
       round2("wald-13", "Nachbarzahlen 2", ["nachbarn"]),
       round2("wald-14", "Zahlenreihen 2", ["reihen"]),

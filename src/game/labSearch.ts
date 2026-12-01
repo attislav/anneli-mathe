@@ -24,6 +24,7 @@ const keywords: Record<LabTopic, string> = {
   scaleMap:"Maßstab Massstab Karte Kartenplan Raster Plan vergrößern verkleinern Garten Meter umrechnen",
   twiceMore:"verdoppeln doppelt zwei mehr doppelte Menge Plättchen Vergleich Sprache zusätzlich",
   restPacking:"Teilen Geteilt Division mit Rest dividieren Packen Tüten Gruppen Quotient Rest Probe",
+  middle:"Mitte Mittelpunkt Nachbarn gleich weit Abstand Zahlenstrahl Hälfte Lücke",
   reverseChain:"Rechenmaschine Zahlenmaschine Umkehraufgabe Rückweg Startzahl Rechenketten",
   calibration:"Messskala Messbecher Waage ablesen einstellen kalibrieren Milliliter Gramm Werkzeug",
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",

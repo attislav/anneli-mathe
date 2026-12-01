@@ -9,6 +9,7 @@
 //   - Rechenweg zeigt den Weg, nicht nur das Ergebnis.
 //   - Minuszeichen ist immer „−" (U+2212), nicht der Bindestrich.
 
+import { numberMiddle } from "./numberMiddle";
 import {twiceOrMore} from './twiceOrMore';
 import { numberWords } from "./numberWords";
 import { coveredCounters } from "./coveredCounters";
@@ -172,6 +173,7 @@ const zahlAussagen: Skill = { id: "zahlAussagen", title: "Zahlenaussagen begrün
 const stifteBuendeln: Skill = { id: "stifteBuendeln", title: "Zehnerpäckchen bedarfsgerecht entbündeln", world: "wald", gen: ({ level }) => pencilOrders(level) };
 
 const zahlwoerter:Skill={id:"zahlwoerter",title:"Deutsche Zahlwörter lesen und aus Stellenwerten bilden",world:"wald",gen:({level})=>numberWords(level)};
+const zahlenMitte:Skill={id:"zahlenMitte",title:"Die genaue Mitte und gleiche Abstände zwischen Zahlen bestimmen",world:"wald",gen:({level})=>numberMiddle(level)};
 const zehnerEiner: Skill = {
   id: "zehnerEiner",
   title: "Zehner & Einer",
@@ -619,7 +621,7 @@ const rechenfamilien: Skill = { id: "rechenfamilien", title: "Rechenfamilien bil
 const gleichheit: Skill = { id: "gleichheit", title: "Gleichheit verstehen", world: "start", gen: ({level}) => balance(level) };
 
 export const SKILLS: Record<string, Skill> = Object.fromEntries(
-  [fragenStellen, zahlwoerter, vergleichMengen, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
+  [fragenStellen, zahlwoerter, vergleichMengen, zahlenMitte, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
 );
 
 export function getSkill(id: string): Skill {
