@@ -27,6 +27,7 @@ const keywords: Record<LabTopic, string> = {
   shops:"Geld Einkauf Preise sparen", exchange:"Geld Münzen Cent wechseln tauschen Kasse", receipt:"Geld Bon Kasse bezahlen", rope:"Länge Zentimeter messen",
   parcels:"Gewicht Gramm Kilogramm Paket", boxes:"Waage Gewicht schwer", fence:"Umfang Meter Rand", juice:"Liter Flüssigkeit messen",
   targetSteps:"plus minus Ziel", pairs:"Zehnerfreunde ergänzen", dotWays:"Punkte zerlegen Mengen", covered:"Menge schätzen reichen",
+  questionCards:"Geheimzahl Zahlenrätsel Ja Nein eigene Fragen stellen gerade Endziffer größer kleiner ausschließen",
   window:"Hunderterfeld Nachbarzahlen", detective:"Geheimzahl Zahlenrätsel", machine:"Regel Zahlenfolge",
   packets:"Addition Summe Summanden", split:"mal multiplizieren Einmaleins", chocolate:"teilen gerecht Hälfte Viertel",
   fractionBands:"Bruch Brüche Bruchstreifen Anteile Hälfte Drittel Sechstel Achtel Zentimeter Band",

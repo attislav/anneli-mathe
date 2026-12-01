@@ -16,6 +16,8 @@ Unter „Ich“ können Familien zusätzliche Pfadthemen suchen und für ihr Kin
 
 Die Sternen-Expedition für Klasse 3 enthält zwei weitere Stationen. Kinder berechnen Teilprodukte oder Teilquotienten, fügen sie zusammen und prüfen mit der Umkehroperation. Beide Kompetenzen erscheinen im Lernbericht und in der persönlichen Runde. In der anschließenden Station „Mal oder geteilt?“ wählen Kinder eine Rechnung zu einer Geschichte, rechnen und deuten das Ergebnis als Gesamtmenge, Gruppenanzahl oder Menge je Gruppe.
 
+Im Zahlenwald und im Labor bilden Kinder eigene Ja-Nein-Fragen zu Zahlenkarten. Sie überlegen vor der Antwort, wie viele Karten passen, und begründen danach an einer Karte, warum sie ausscheidet.
+
 Im Wettertagebuch unterscheiden Kinder die höchste Mittagstemperatur von der größten Erwärmung. Aus einer weiteren Mittagsmessung und der Veränderung rekonstruieren sie den Morgenwert. Das Thema ist in Klasse 3 und im Labor zugänglich.
 
 Im Labor und auf dem Klasse-3-Pfad planen Kinder eine Fahrt mit Zug und Bus. Sie berücksichtigen den Fußweg, die Wartezeit und den Zieltermin und passen ihren eigenen Plan bei Verspätung an.

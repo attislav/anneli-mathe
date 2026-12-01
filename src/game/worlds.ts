@@ -94,7 +94,7 @@ export const WORLDS: World[] = [
       round2("wald-9", "Zehner, Einer und Mengengrenzen", ["zahlwoerter", "zehnerEiner", "mengengrenzen", "stifteBuendeln"]),
       chest("wald-10"),
       round2("wald-11", "Zahlenstrahl 2", ["zahlenstrahl"]),
-      round2("wald-12", "Zahlen vergleichen und bestimmen", ["vergleichen", "zahlHinweise"]),
+      round2("wald-12", "Zahlen vergleichen und bestimmen", ["vergleichen", "zahlHinweise", "fragenStellen"]),
       round2("wald-13", "Nachbarzahlen 2", ["nachbarn"]),
       round2("wald-14", "Zahlenreihen 2", ["reihen"]),
       chest("wald-15"),

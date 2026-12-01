@@ -34,6 +34,7 @@ import { classSurvey, writeQuestion } from "./skillsDetektiv";
 import { exchange } from "./exchange";
 import { receipt } from "./receipt";
 import { shopList } from "./shopList";
+import { questionCards } from "./questionCards";
 import { numberDetective } from "./numberDetective";
 import { chocolate } from "./chocolate";
 import { sharedTime } from "./sharedTime";
@@ -108,6 +109,7 @@ export const LAB_TOPICS = {
   connection: { title:"Schaffe ich den Anschluss?", prompt:"Plane Zug und Bus und prüfe deinen Anschluss bei Verspätung.", skillId:"anschlussPlanen", generate:connection },
   bus: { title: "Busfahrplan", prompt: "Lies ab, wie lange du fährst.", skillId: "zeitspanne", generate: busTable },
   window: { title: "Zahlenfenster", prompt: "Ergänze die Hundertertafel.", skillId: "nachbarn", generate: hundredWindow },
+  questionCards: {title:"Meine Ja-Nein-Frage",prompt:"Baue eigene Fragen, zähle die Ja-Karten und finde die verdeckte Zahl.",skillId:"fragenStellen",generate:questionCards},
   detective: { title: "Zahlendetektiv", prompt: "Nutze Hinweise und begründe deinen Fund.", skillId: "zahlHinweise", generate: numberDetective },
   chocolate: { title: "Gerecht geteilt", prompt: "Teile Schokolade in Hälften und Viertel.", skillId: "anteile", generate: chocolate },
   sharedTime: { title: "Wann haben wir beide Zeit?", prompt: "Vergleiche zwei Pläne und vereinbare einen Lesetermin.", skillId: "gemeinsameZeit", generate: sharedTime },

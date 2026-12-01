@@ -17,6 +17,7 @@ import { digitSwap } from "./digitSwap";
 import { machine } from "./discovery";
 import { sumPacket } from "./sumPacket";
 import { hundredWindow } from "./hundredWindow";
+import { questionCards } from "./questionCards";
 import { numberDetective } from "./numberDetective";
 import { parityClaim } from "./parityClaim";
 import { targetSteps } from "./targetSteps";
@@ -159,6 +160,7 @@ const doppelt: Skill = {
 // ---------------------------------------------------------------------------
 // Welt 1 · Zahlenwald
 
+const fragenStellen: Skill = {id:"fragenStellen",title:"Zahlen durch eigene Ja-Nein-Fragen eingrenzen",world:"wald",gen:({level})=>questionCards(level)};
 const zahlHinweise: Skill = {
   id: "zahlHinweise", title: "Zahlen mit Hinweisen bestimmen", world: "wald",
   gen: ({ level }) => numberDetective(level),
@@ -615,7 +617,7 @@ const rechenfamilien: Skill = { id: "rechenfamilien", title: "Rechenfamilien bil
 const gleichheit: Skill = { id: "gleichheit", title: "Gleichheit verstehen", world: "start", gen: ({level}) => balance(level) };
 
 export const SKILLS: Record<string, Skill> = Object.fromEntries(
-  [zahlwoerter, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
+  [fragenStellen, zahlwoerter, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
 );
 
 export function getSkill(id: string): Skill {

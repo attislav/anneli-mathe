@@ -19,6 +19,7 @@ import { EstimateRope } from "./EstimateRope";
 import { SplitArray } from "./SplitArray";
 import { WriteQuestion } from "./WriteQuestion";
 import { ShopList } from "./ShopList";
+import { QuestionCards } from "./QuestionCards";
 import { NumberDetective } from "./NumberDetective";
 import { ChocolateShare } from "./ChocolateShare";
 import { MorningPlan } from "./MorningPlan";
@@ -223,6 +224,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <MorningPlan {...props} task={task} />;
     case "chocolate-share":
       return <ChocolateShare {...props} task={task} />;
+    case "question-cards":
+      return <QuestionCards {...props} task={task}/>;
     case "number-detective":
       return <NumberDetective {...props} task={task} />;
     case "shop-list":

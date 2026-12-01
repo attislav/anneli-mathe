@@ -74,6 +74,7 @@ const cards = {
   connection: { Icon: BusFront, color:"bg-sky-light" },
   bus: { Icon: BusFront, color: "bg-sun-light" },
   window: { Icon: Grid3X3, color: "bg-sky-light" },
+  questionCards: { Icon: ListChecks, color:"bg-grape-light" },
   detective: { Icon: ListChecks, color: "bg-sky-light" },
   chocolate: { Icon: Grid3X3, color: "bg-coin-light" },
   sharedTime: { Icon: CalendarDays, color: "bg-sky-light" },
