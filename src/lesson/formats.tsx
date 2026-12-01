@@ -69,6 +69,7 @@ import { ReverseChain } from "./ReverseChain";
 import { Calibration } from "./Calibration";
 import { ChartScales } from "./ChartScales";
 import { Connection } from "./Connection";
+import { ColumnMath } from "./ColumnMath";
 import { ProductSteps } from "./ProductSteps";
 import { WrittenSteps } from "./WrittenSteps";
 import { FoldCorner } from "./FoldCorner";
@@ -164,6 +165,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <GardenFence {...props} task={task} />;
     case "wheel-orders":
       return <WheelOrders {...props} task={task} />;
+    case "column-math":
+      return <ColumnMath {...props} task={task}/>;
     case "product-steps":
       return <ProductSteps {...props} task={task}/>;
     case "written-steps":

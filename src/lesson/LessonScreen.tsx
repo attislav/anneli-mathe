@@ -195,7 +195,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   };
 
   useEffect(() => {
-    if (save.settings.manualNext || status !== "right" || task.format === "cube-net" || task.format === "connection" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "product-steps") return;
+    if (save.settings.manualNext || status !== "right" || task.format === "cube-net" || task.format === "connection" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "column-math" || task.format === "product-steps") return;
     autoNext.current = setTimeout(advance, 1300);
     return () => {
       if (autoNext.current) clearTimeout(autoNext.current);

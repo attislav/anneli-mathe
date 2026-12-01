@@ -7,6 +7,7 @@ import type { TaskDraft } from "./types";
 import { calibrateScale } from "./calibrateScale";
 import { connection } from "./connection";
 import { groupStory,storyKinds } from "./groupStories";
+import { columnMath } from "./columnMath";
 import { productSteps } from "./productSteps";
 import { writtenSteps } from "./writtenSteps";
 import { chance, pick, randInt, shuffle } from "./random";
@@ -281,6 +282,8 @@ const ergaenzen1000: Skill = {
   },
 };
 
+const spaltenPlus: Skill = { id:"spaltenPlus", title:"Schriftlich addieren mit Übertrag", world:"expedition", gen:({level})=>columnMath(level,false) };
+const spaltenMinus: Skill = { id:"spaltenMinus", title:"Schriftlich subtrahieren durch Entbündeln", world:"expedition", gen:({level})=>columnMath(level,true) };
 const schriftPlus:Skill={id:"schriftPlus",title:"Halbschriftlich addieren bis 1000",world:"expedition",gen:({level})=>writtenSteps(level,false)};
 const schriftMinus:Skill={id:"schriftMinus",title:"Halbschriftlich subtrahieren bis 1000",world:"expedition",gen:({level})=>writtenSteps(level,true)};
 const teilprodukte:Skill={id:"teilprodukte",title:"Mit Teilprodukten multiplizieren",world:"expedition",gen:({level})=>productSteps(level,false)};
@@ -292,4 +295,4 @@ const malOderGeteilt: Skill = {
 const anschlussPlanen:Skill={id:"anschlussPlanen",title:"Anschlussfahrten planen",world:"expedition",gen:({level})=>connection(level)};
 const skalaKalibrieren:Skill={id:"skalaKalibrieren",title:"Messskalen ergänzen und einstellen",world:"expedition",gen:({level})=>calibrateScale(level)};
 const wanderStrecken:Skill={id:"wanderStrecken",title:"Wegstrecken in Kilometern und Metern bestimmen",world:"expedition",gen:({level})=>kilometreWalk(level)};
-export const EXPEDITION_SKILLS: Skill[] = [wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+export const EXPEDITION_SKILLS: Skill[] = [spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

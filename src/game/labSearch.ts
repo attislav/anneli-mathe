@@ -2,6 +2,7 @@ import { LAB_TOPICS } from "./lab";
 import { LAB_TOPIC_IDS, type LabTopic } from "./schoolSelection";
 
 const keywords: Record<LabTopic, string> = {
+  columnAdd:"Übertrag Stellenwerttafel schriftlich Plus Addition bündeln", columnSubtract:"schriftlich Minus Subtraktion Entbündeln ausleihen tauschen",
   foldCorner:"rechter Winkel Innenwinkel Ecken Papier Geometrie",
   pencils:"Stifte Lager Bestellung Zehner Einer bündeln entbündeln",
   openVotes:"Abstimmung Umfrage Stimmen Gleichstand gewinnen sicher möglich",

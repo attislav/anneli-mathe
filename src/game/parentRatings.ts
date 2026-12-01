@@ -17,12 +17,14 @@ export const ratingSkills = {
   malOderGeteilt:"Zu Geschichten die passende Mal- oder Geteiltaufgabe wählen und ausrechnen",
   teilprodukte:"Zweistellige Zahlen in Teilen malnehmen",
   teilquotienten:"In Teilen teilen und mit Mal prüfen",
+  spaltenPlus:"Zahlen untereinander addieren und Überträge eintragen",
+  spaltenMinus:"Beim schriftlichen Subtrahieren Stellenwerte entbündeln",
   schriftPlus:"Bis 1000 in Teilschritten addieren",
   schriftMinus:"Bis 1000 in Teilschritten subtrahieren",
 } as const;
 export type RatingSkill=keyof typeof ratingSkills;
 export const ratingSkillIds=Object.keys(ratingSkills) as RatingSkill[];
-export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","malOderGeteilt","anschlussPlanen","wanderStrecken","skalaKalibrieren"];
+export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","spaltenPlus","spaltenMinus","malOderGeteilt","anschlussPlanen","wanderStrecken","skalaKalibrieren"];
 export const gradeTwoSkills=ratingSkillIds.filter(id=>!gradeThreeSkills.includes(id));
 export type FoundationChoices = Partial<Record<RatingSkill, boolean>>;
 export function normalizeFoundationChoices(value:unknown):FoundationChoices {

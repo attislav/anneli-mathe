@@ -374,6 +374,8 @@ export const GRADE_THREE_WORLD:World={
     {id:"klasse3-anschluss",kind:"lesson",title:"Schaffe ich den Anschluss?",skills:["anschlussPlanen"]},
     {id:"klasse3-skala",kind:"lesson",title:"Die Messskala reparieren",skills:["skalaKalibrieren"]},
     {id:"klasse3-wanderung",kind:"lesson",title:"Wandern mit Kilometerpfosten",skills:["wanderStrecken"]},
+    {id:"klasse3-spalten-plus",kind:"lesson",title:"Schriftlich addieren mit Übertrag",skills:["spaltenPlus"]},
+    {id:"klasse3-spalten-minus",kind:"lesson",title:"Schriftlich subtrahieren und tauschen",skills:["spaltenMinus"]},
   ],
 };
 export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;

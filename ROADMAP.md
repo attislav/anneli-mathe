@@ -441,6 +441,8 @@ Bei „Reichen unsere Plättchen?“ entscheiden Kinder mit der kleinsten und gr
 
 Im Projekt „Unsere Murmelbahn im Test“ wählen Kinder zwei Unterlagen und messen vier Rollweiten. Sie belegen den weitesten Einzellauf und prüfen anhand des Protokolls, wo beide Läufe die Mindestweite erreichen.
 
+In der Stellenwerkstatt ordnen Kinder Zahlen in die Stellenwerttafel ein. Beim Addieren tragen sie den Übertrag selbst ein. Beim Subtrahieren entbündeln sie bei Bedarf über mehrere Spalten. Beide Verfahren sind im Lernpfad für Klasse 3 und als einzelne Labor-Themen erreichbar.
+
 In der Wechselkasse im Münzhafen und Labor tauschen Kinder denselben Betrag zweimal. Wenn eine Münzsorte ausgeht, suchen sie mit dem übrigen Vorrat die kleinste passende Münzanzahl.
 
 Bei „Welche Kiste ist leichter?“ prüfen Kinder, ob zwei Wägungen bereits die Reihenfolge von drei Kisten bestimmen. Fehlt ein Vergleich, wiegen sie das passende Paar und belegen anschließend ihre Reihenfolge. In der Mess-Werkstatt und im Labor erreichbar.
