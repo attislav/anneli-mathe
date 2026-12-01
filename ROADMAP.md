@@ -16,6 +16,8 @@ Im Detektivbüro und im Labor vergleichen Kinder zwei Diagramme mit verschiedene
 
 Auf dem Klasse-3-Pfad und im Labor reparieren Kinder Messskalen. Sie zählen die Abstände zwischen zwei Referenzwerten, bestimmen die Schrittweite und prüfen die Skala mit einem neuen Messwert.
 
+In der Bäckerei und im Labor gehen Kinder durch eine Kette von Rechenmaschinen rückwärts. Für jeden Schritt wählen sie die Maschine und ihre Umkehrregel, berechnen die Zahl vor dieser Maschine und schicken anschließend eine neue Startzahl vorwärts durch dieselbe Kette.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

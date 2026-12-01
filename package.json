@@ -13,7 +13,7 @@
     "smoke:arcade": "tsx scripts/smoke-rocket-clock.ts",
     "smoke:game": "tsx scripts/smoke-game.ts",
     "smoke:lesson": "tsx scripts/smoke-lesson.ts && tsx scripts/smoke-grade-three.ts && tsx scripts/smoke-product-steps.ts && tsx scripts/smoke-group-stories.ts && tsx scripts/smoke-connection.ts && tsx scripts/smoke-calibration.ts",
-    "smoke:lab": "tsx scripts/smoke-chart-scales.ts && tsx scripts/smoke-exchange.ts && tsx scripts/smoke-lab.ts && tsx scripts/smoke-lab-notes.ts && tsx scripts/smoke-reading-corner.ts && tsx scripts/smoke-marble-test.ts && tsx scripts/smoke-class-theater.ts && tsx scripts/smoke-comparison-clinic.ts && tsx scripts/smoke-partner-riddle.ts && tsx scripts/smoke-conference.ts && tsx scripts/smoke-personal-practice.ts",
+    "smoke:lab": "tsx scripts/smoke-reverse-chain.ts && tsx scripts/smoke-chart-scales.ts && tsx scripts/smoke-exchange.ts && tsx scripts/smoke-lab.ts && tsx scripts/smoke-lab-notes.ts && tsx scripts/smoke-reading-corner.ts && tsx scripts/smoke-marble-test.ts && tsx scripts/smoke-class-theater.ts && tsx scripts/smoke-comparison-clinic.ts && tsx scripts/smoke-partner-riddle.ts && tsx scripts/smoke-conference.ts && tsx scripts/smoke-personal-practice.ts",
     "smoke:tiles": "tsx scripts/smoke-tiles.ts",
     "smoke:school": "tsx scripts/smoke-school.ts",
     "smoke:packets": "tsx scripts/smoke-packets.ts",

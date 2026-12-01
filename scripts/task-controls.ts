@@ -8,12 +8,17 @@ function all(node:ReactNode):Props[]{
   if(!isValidElement<Props>(node))return [];
   return [node.props,...all(node.props.children)];
 }
+function buttonText(node:ReactNode):string{
+  if(typeof node==="string"||typeof node==="number")return String(node);
+  if(Array.isArray(node))return node.map(buttonText).join("");
+  return isValidElement<Props>(node)?buttonText(node.props.children):"";
+}
 /** Bedient die tatsächlich von der Aufgabenkomponente gerenderten Eingaben. */
 export function taskControls(view:ReactNode){
   const controls=all(view);
   return {
     tap(text:string){
-      const button=controls.find(p=>(p.children===text||p["aria-label"]===text)&&p.onClick);
+      const button=controls.find(p=>p.onClick&&(buttonText(p.children)===text||p["aria-label"]===text));
       assert.ok(button?.onClick&&!button.disabled,`Schaltfläche „${text}“ muss bedienbar sein`);
       button.onClick();
     },

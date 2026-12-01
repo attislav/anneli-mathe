@@ -13,6 +13,7 @@ import { updateMastery } from "./adaptive";
 import { baskets, calendar, cubeModel, machine } from "./discovery";
 import { numberPairs } from "./numberPuzzles";
 import { hundredWindow } from "./hundredWindow";
+import { reverseChain } from "./reverseChain";
 import { calibrateScale } from "./calibrateScale";
 import { chartScales } from "./chartScales";
 import { connection } from "./connection";
@@ -77,6 +78,7 @@ export const LAB_TOPICS = {
   packets: { title: "Päckchen erforschen", prompt: "Verändere Zahlen und sage die Wirkung voraus.", skillId: "rechenpaeckchen", generate: sumPacket },
   tiles: { title: "Fliesenatelier", prompt: "Drehe die Steine und fülle die Fläche.", skillId: "flaechenLegen", generate: tileFloor },
   survey: { title: "Klassenumfrage", prompt: "Sortiere Stimmen und lies die Strichliste.", skillId: "strichliste", generate: classSurvey },
+  reverseChain: {title:"Rechenketten rückwärts",prompt:"Mache die Maschinen rückgängig und finde die Startzahl.",skillId:"kettenUmkehren",generate:reverseChain},
   calibration: {title:"Die Messskala reparieren",prompt:"Bestimme den Wert einer Lücke und stelle den Zeiger ein.",skillId:"skalaKalibrieren",generate:calibrateScale},
   chartScales: {title:"Zwei Diagramme, zwei Skalen",prompt:"Lies zwei Säulen und zeichne sie auf derselben Skala.",skillId:"diagrammSkalen",generate:chartScales},
   connection: { title:"Schaffe ich den Anschluss?", prompt:"Plane Zug und Bus und prüfe deinen Anschluss bei Verspätung.", skillId:"anschlussPlanen", generate:connection },

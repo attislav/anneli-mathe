@@ -4,6 +4,7 @@
 // Aufgabe hat eine Mal-Schwester (Umkehraufgabe) — die kennt das Kind schon
 // aus dem Zirkus, darum führen alle Tipps über das Malnehmen.
 
+import { reverseChain } from "./reverseChain";
 import { portionCompare } from "./portionCompare";
 import { repack } from "./repack";
 import { groupRecipe } from "./groupRecipe";
@@ -203,4 +204,5 @@ const gruppenrezepte: Skill = { id: "gruppenrezepte", title: "Rezepte für Grupp
 const anteileVergleichen:Skill={ id:"anteileVergleichen", title:"Anteile verschiedener Ganzer vergleichen", world:"baeckerei", gen:({level})=>portionCompare(level) };
 const gleichUmpacken: Skill = { id: "gleichUmpacken", title: "Malaufgaben durch Umpacken verändern", world: "baeckerei", gen: ({ level }) => repack(level) };
 
-export const BAECKEREI_SKILLS: Skill[] = [gleichUmpacken, anteileVergleichen, gruppenrezepte, verteilen, halbieren, anteile, geteilt, umkehr, backSach, restDeuten];
+const kettenUmkehren:Skill={id:"kettenUmkehren",title:"Rechenketten schrittweise umkehren",world:"baeckerei",gen:({level})=>reverseChain(level)};
+export const BAECKEREI_SKILLS: Skill[] = [kettenUmkehren, gleichUmpacken, anteileVergleichen, gruppenrezepte, verteilen, halbieren, anteile, geteilt, umkehr, backSach, restDeuten];

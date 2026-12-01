@@ -7,6 +7,7 @@ const keywords: Record<LabTopic, string> = {
   openVotes:"Abstimmung Umfrage Stimmen Gleichstand gewinnen sicher möglich",
   repack:"Schachteln Umpacken halbieren verdoppeln Einmaleins mal Gruppen",
   equalFence:"Beet Garten Zaun Umfang Fläche Rechteck",
+  reverseChain:"Rechenmaschine Zahlenmaschine Umkehraufgabe Rückweg Startzahl Rechenketten",
   calibration:"Messskala Messbecher Waage ablesen einstellen kalibrieren Milliliter Gramm Werkzeug",
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",
   connection:"Zug Bus umsteigen Fahrplan Haltestelle Verspätung Anschluss Fußweg Bahnhof",
