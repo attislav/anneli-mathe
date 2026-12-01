@@ -24,6 +24,8 @@ Im Formen-Ozean und Labor ordnen Kinder Vierecke mit zwei Regeln ein. Auch gedre
 
 Bei „Was kostet der Gruppenkurs?“ vergleichen Kinder in der Sternen-Expedition und im Labor zwei Tarife. Eine neue Teilnehmerzahl verändert die Kinderkosten, der einmalige Gruppenpreis bleibt bestehen. Gleich teure Angebote sind eine mögliche Antwort.
 
+Im Laborprojekt „Unser Pausenturnier“ planen Kinder alle Begegnungen von vier Teams über drei Runden. Sie wählen den ersten Spielplan, berücksichtigen bereits eingeplante Gegner und legen die beiden letzten Spiele nach einer Feldsperrung mit eigener Reihenfolge und Anfangszeiten neu an.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.
