@@ -21,6 +21,7 @@ const keywords: Record<LabTopic, string> = {
   bagChances:"Chance Zufall Wahrscheinlichkeit vergleichen Beutel Stern Plättchen Anteile gleich groß",
   glueStrips:"Klebestreifen Papierband Länge kleben Zentimeter überlappen überdecken Band doppelt",
   scaleMap:"Maßstab Massstab Karte Kartenplan Raster Plan vergrößern verkleinern Garten Meter umrechnen",
+  twiceMore:"verdoppeln doppelt zwei mehr doppelte Menge Plättchen Vergleich Sprache zusätzlich",
   reverseChain:"Rechenmaschine Zahlenmaschine Umkehraufgabe Rückweg Startzahl Rechenketten",
   calibration:"Messskala Messbecher Waage ablesen einstellen kalibrieren Milliliter Gramm Werkzeug",
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",

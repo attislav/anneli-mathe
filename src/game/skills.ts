@@ -9,6 +9,7 @@
 //   - Rechenweg zeigt den Weg, nicht nur das Ergebnis.
 //   - Minuszeichen ist immer „−" (U+2212), nicht der Bindestrich.
 
+import {twiceOrMore} from './twiceOrMore';
 import { numberWords } from "./numberWords";
 import { coveredCounters } from "./coveredCounters";
 import { dotWays } from "./dotWays";
@@ -134,6 +135,7 @@ const uebergang20: Skill = {
   },
 };
 
+const vergleichMengen:Skill={id:"vergleichMengen",title:"Zwei mehr und doppelt so viele unterscheiden",world:"start",gen:({level})=>twiceOrMore(level)};
 const doppelt: Skill = {
   id: "doppelt",
   title: "Verdoppeln & Halbieren",
@@ -617,7 +619,7 @@ const rechenfamilien: Skill = { id: "rechenfamilien", title: "Rechenfamilien bil
 const gleichheit: Skill = { id: "gleichheit", title: "Gleichheit verstehen", world: "start", gen: ({level}) => balance(level) };
 
 export const SKILLS: Record<string, Skill> = Object.fromEntries(
-  [fragenStellen, zahlwoerter, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
+  [fragenStellen, zahlwoerter, vergleichMengen, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
 );
 
 export function getSkill(id: string): Skill {

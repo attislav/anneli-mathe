@@ -54,6 +54,8 @@ Bei „Papierstreifen kleben“ wählen Kinder die Breite ihrer Klebestellen, ma
 
 Auf zwei unterschiedlich skalierten Gartenplänen übertragen Kinder einen tatsächlichen Weg relativ zum Tor. Auf dem neuen Plan legen sie eine Sitzbank in einem vorgegebenen Meterabstand an und bestimmen die Länge des gesamten Wegs.
 
+Auf der Startinsel und im Labor bauen Kinder zwei Vergleichsmengen zu derselben Ausgangsmenge. An einem neuen Bild zeigen sie, ob „zwei mehr“, „doppelt so viele“, beide oder keine Aussage passt.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.
