@@ -116,7 +116,7 @@ export const LAB_TOPICS = {
   scaleMap: {title:"Der Gartenweg auf zwei Plänen",prompt:"Setze Baum und Teich am neuen Raster. Plane eine Bank im richtigen Abstand und bestimme die echte Weglänge.",skillId:"planSkala",generate:scaleMap},
   twiceMore: {title:"Zwei mehr oder doppelt so viele?",prompt:"Baue zwei verschiedene Mengen. Prüfe am neuen Bild, ob einer, beide oder keiner der Sätze stimmt.",skillId:"vergleichMengen",generate:twiceOrMore},
   restPacking: {title:"Passt noch eine volle Tüte?",prompt:"Packe mehrere Tüten auf einmal und prüfe den neuen Lieferschein auf Gesamtzahl und Rest.",skillId:"restPruefen",generate:restPacking},
-  middle: {title:"Wo treffen sich die beiden Figuren?",prompt:"Gehe von beiden Toren gleich weit. Finde beim neuen Weg das fehlende Tor zur angegebenen Mitte.",skillId:"zahlenMitte",generate:numberMiddle},
+  middle: {title:"Die Mitte zwischen zwei Zahlen",prompt:"Gehe von beiden Toren gleich weit. Finde beim neuen Weg das fehlende Tor zur angegebenen Mitte.",skillId:"zahlenMitte",generate:numberMiddle},
   reverseChain: {title:"Rechenketten rückwärts",prompt:"Mache die Maschinen rückgängig und finde die Startzahl.",skillId:"kettenUmkehren",generate:reverseChain},
   columnAdd: {title:"Stellenwerkstatt: schriftlich addieren",prompt:"Ordne die Ziffern und bündle in jeder Spalte.",skillId:"spaltenPlus",generate:level=>columnMath(level,false)},
   columnSubtract: {title:"Stellenwerkstatt: schriftlich subtrahieren",prompt:"Tausche bei Bedarf einen Hunderter oder Zehner und rechne spaltenweise.",skillId:"spaltenMinus",generate:level=>columnMath(level,true)},
