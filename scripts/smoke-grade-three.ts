@@ -77,10 +77,9 @@ async function test(){
   const finishedSave={...readSave(),nodes:Object.fromEntries(plus.world.nodes.map(node=>[node.id,{stars:[1,0,0] as [number,number,number],fails:0,plays:1}]))};
   const pathMarkup=(save:typeof finishedSave)=>renderToStaticMarkup(createElement(function PathCopy(){
     const view=PathScreen({save,onPersonal:()=>{}});
-    return view.props.children.filter((child:ReactNode)=>isValidElement<{href?:string}>(child)
-      && (child.type==="p"||child.props.href?.includes("klasse3-")));
+    return view.props.children.filter((child:ReactNode)=>isValidElement(child)&&child.type==="section");
   }));
-  assert.ok(pathMarkup(finishedSave).includes("Sternen-Expedition abgeschlossen!")&&pathMarkup(finishedSave).includes("Plus bis 1000 wiederholen"));
+  assert.ok(pathMarkup(finishedSave).includes("Sternen-Expedition abgeschlossen!")&&pathMarkup(finishedSave).includes("Frei weiterüben"));
   assert.ok(!pathMarkup({...finishedSave,nodes:{}}).includes("Sternen-Expedition abgeschlossen!"));
   setParentRating(owner,"plus20","familiar");
   const ratingMenu=()=>ParentRatingsEditor({owner,save:readSave()});

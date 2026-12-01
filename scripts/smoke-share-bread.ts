@@ -18,7 +18,8 @@ assert.equal(shareIssue(task,alternate),null);assert.equal(breadNeeds(task).each
 assert.ok(shareIssue(task,{tray:[0,0,0],plates:[[1,0,0],[2,0,0]]})?.includes("Teller 1 mit Teller 2"));
 const initial=servingStart(task);assert.equal(movePiece(initial,{type:"return",plate:0,size:0}),initial);
 for(const level of [1,2,3,4,5] as const)for(let i=0;i<80;i++){
-  const t=shareBread(level);let state=servingStart(t),weights=t.loaves*4;
+  const t=shareBread(level),weights=t.loaves*4;
+  let state=servingStart(t);
   function move(action:ServingMove){
     state=movePiece(state,action);
     assert.equal(quarterCount(state.tray)+state.plates.reduce((s,p)=>s+quarterCount(p),0),weights);

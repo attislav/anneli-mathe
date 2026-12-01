@@ -3,17 +3,17 @@
 // Die Weltkarte: alle Welten untereinander, jede mit ihrem gewundenen Pfad.
 
 import { greet } from "@/game/voice";
-import { schoolRecommendation } from "@/game/schoolAssignment";
+import { pathStart } from "@/game/pathStart";
+import { schoolRecommendation, SCHOOL_PATH } from "@/game/schoolAssignment";
 import { activeSeason, adventDay } from "@/game/season";
 import { duePractice, PRACTICE_ID } from "@/game/practice";
 import { claimBadges } from "@/game/badges";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Archive, Calculator, Gift, Check, ChevronRight, Lightbulb, Lock, Shuffle } from "lucide-react";
+import { Archive, Gift, Check, ChevronRight, Lightbulb, Lock, Shuffle } from "lucide-react";
 import { TIER_NAMES, type Tier } from "@/game/adaptive";
 import { petStage } from "@/game/collection";
 import {
-  currentNode,
   DAILY_GOAL,
   dailyChestWaiting,
   readSave,
@@ -47,22 +47,10 @@ function nodeX(i: number): number {
 }
 
 export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:()=>void }) {
-  const current = currentNode(save);
-  const productStations = [
-    {id:"klasse3-mal",label:"Mit Mal starten"},
-    {id:"klasse3-teilen",label:"Weiter zum Teilen"},
-    {id:"klasse3-mal-oder-geteilt",label:"Weiter zu „Mal oder geteilt?“"},
-  ];
-  const nextProduct = productStations.find(station => !nodeStars(save,station.id).some(stars => stars>0));
-  const nextStation = nextProduct ?? (current
-    ? {id:current.node.id,label:`Weiter mit „${current.node.title}“`}
-    : {id:"klasse3-mal",label:"Mal wiederholen"});
+  const start = pathStart(save);
+  const current = start.current;
   const [sheet, setSheet] = useState<{ world: World; node: PathNode } | null>(null);
   const currentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    currentRef.current?.scrollIntoView({ block: "center" });
-  }, []);
 
   // Einmal pro Besuch begrüßen (pro Kind). Blockt der Browser den Ton,
   // weil noch nicht getippt wurde, versuchen wir es beim nächsten Mal.
@@ -92,13 +80,20 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
   return (
     <div className="min-h-dvh pb-28">
       <TopBar save={save} />
-      <div className="sticky top-[68px] z-20 mx-auto flex max-w-xl items-stretch gap-1 bg-white px-2 py-1 shadow-sm">
-        <button type="button" onClick={onPersonal} className="min-h-11 flex-1 rounded-xl bg-leaf-light px-3 text-left">
-          <strong>Für mich üben</strong><span className="block text-sm">3 Aufgaben für dich</span></button>
-        {school && <Link href={school.href} className="flex min-h-11 flex-1 items-center justify-between rounded-xl bg-grape-light px-2 py-1">
-          <span><strong>Mein Schulauftrag</strong><span className="block text-sm">{school.title}</span></span><ChevronRight aria-hidden size={18} />
-        </Link>}
-      </div>
+      <section aria-label="Dein Lernstart" className="mx-3.5 mt-4 rounded-[26px] border-2 border-grape/15 bg-white p-4 shadow-sm sm:mx-auto sm:max-w-[548px]">
+        <div className="flex items-center gap-3">
+          {save.profile&&<div className="shrink-0 rounded-2xl bg-grape-light p-1"><Pet species={save.profile.pet} stage={petStage(levelInfo(save.xp).level)} equipped={save.equipped} size={66}/></div>}
+          <div className="min-w-0"><h1 className="break-words font-display text-2xl font-semibold leading-tight">{name?"Hallo, "+name+"!":"Dein Lernpfad"}</h1>
+            <p className="mt-1 text-sm font-bold text-ink-soft">{start.description}</p></div>
+        </div>
+        <div className="mt-3">{start.href?<LinkButton size="md" href={start.href} className="w-full">{start.label} <ChevronRight size={20} aria-hidden/></LinkButton>:
+          current&&<Button size="md" aria-label={start.label} className="w-full" onClick={()=>setSheet(current)}>{start.label} <ChestArt size={26}/></Button>}</div>
+        <nav aria-label="Andere Übungswege" className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
+          <button type="button" className="min-h-11 rounded-xl bg-leaf-light px-3" onClick={onPersonal}>3 Aufgaben für mich</button>
+          {start.href!=="/labor/thema/"&&<Link className="inline-flex min-h-11 items-center rounded-xl bg-sky-light px-3" href="/labor/thema/">Thema wählen</Link>}
+          {school&&<Link href={SCHOOL_PATH+"?start=1"} className="inline-flex min-h-11 items-center rounded-xl bg-sun-light px-3">Mein Schulauftrag</Link>}
+        </nav>
+      </section>
 
       <div className="mx-3.5 mt-3 flex items-center gap-3 rounded-[20px] bg-white px-4 py-2.5 sm:mx-auto sm:max-w-[548px]">
         <div className={`relative shrink-0 ${dailyWaiting ? "anim-wiggle" : "opacity-60"}`} title={dailyWaiting ? "Tagesschatz wartet" : "Tagesschatz geöffnet"}>
@@ -132,20 +127,20 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
         </Link>
       )}
 
-      <Link href="/labor/thema/" className="mx-3.5 mt-2.5 block rounded-[20px] bg-sky-light px-4 py-3 font-bold sm:mx-auto sm:max-w-[548px]">Thema frei üben</Link>
-      <Link href="/training/" className="mx-3.5 mt-2.5 flex items-center gap-3 rounded-[20px] bg-white px-4 py-2.5 sm:mx-auto sm:max-w-[548px]">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-leaf-light text-leaf-dark">
-          <Calculator size={20} strokeWidth={2.4} />
-        </span>
-        <span className="flex-1 font-extrabold">Kopfrechen-Training</span>
-        <ChevronRight size={20} className="text-ink-soft" />
-      </Link>
-
-      {save.grade===3&&!current&&<p className="mx-auto my-2 max-w-xl rounded-xl bg-leaf-light p-3"><strong>Sternen-Expedition abgeschlossen!</strong> Du kannst jede Station zum Wiederholen auswählen.</p>}
-      {save.grade===3&&<Link href="/lektion/?n=klasse3-plus&t=0" className="mx-auto my-2 block max-w-xl rounded-xl bg-sky-light p-3">
-        <strong>Halbschriftlich rechnen</strong> · {current?"Mit Plus bis 1000 starten":"Plus bis 1000 wiederholen"}</Link>}
-      {save.grade===3&&<Link href={`/lektion/?n=${nextStation.id}&t=0`} className="mx-auto my-2 block max-w-xl rounded-xl bg-leaf-light p-3">
-        <strong>{!nextProduct&&current?"Deine Sternen-Expedition":"Mal und geteilt"}</strong> · {nextStation.label}</Link>}
+      <details className="mx-3.5 mt-2 rounded-[20px] bg-white px-4 py-2 sm:mx-auto sm:max-w-[548px]">
+        <summary className="min-h-11 cursor-pointer py-2 font-bold">Weitere Übungen</summary>
+        <nav aria-label="Weitere Übungen" className="grid gap-1 pb-2 text-sm font-bold">
+          <Link className="p-2 text-grape" href="/training/">Kopfrechen-Training</Link>
+          {save.grade===3&&<>
+            <Link className="p-2 text-grape" href="/labor/thema/?k=schriftPlus">Halbschriftlich addieren</Link>
+            <Link className="p-2 text-grape" href="/labor/thema/?k=schriftMinus">Halbschriftlich subtrahieren</Link>
+            <Link className="p-2 text-grape" href="/labor/thema/?k=teilprodukte">Halbschriftlich multiplizieren</Link>
+            <Link className="p-2 text-grape" href="/labor/thema/?k=teilquotienten">Halbschriftlich dividieren</Link>
+            <Link className="p-2 text-grape" href="/labor/thema/?k=malOderGeteilt">Mal oder geteilt?</Link></>}
+          {school&&school.href.startsWith("/lektion/")&&<Link href={school.href} className="p-2 text-grape">Passend zum Schulauftrag · {school.title}</Link>}
+        </nav>
+      </details>
+      {current&&<div className="mx-auto mt-3 max-w-[548px] text-center"><button type="button" className="min-h-11 rounded-xl px-3 font-bold text-grape" onClick={()=>currentRef.current?.scrollIntoView({block:"center"})}>Auf Karte zeigen</button></div>}
       {gradeWorlds(save.grade).map((world) => (
         <WorldSection key={world.id} world={world} save={save} current={current?.node.id ?? null} currentRef={currentRef} onPick={(node) => setSheet({ world, node })} />
       ))}
@@ -211,9 +206,9 @@ function WorldSection({
           </div>
         </div>
       ) : (
-        <div className="relative">
+        <div className="relative overflow-x-clip">
           <Scenery world={world} height={height} />
-          <div className="relative mx-auto" style={{ width: COL, height }}>
+          <div className="relative left-1/2 -translate-x-1/2" style={{ width: COL, height }}>
           {!art && <Decor world={world} height={height} />}
           <svg width={COL} height={height} className="absolute inset-0" aria-hidden="true">
             {art && <path d={d} fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="38" strokeLinecap="round" />}
@@ -305,7 +300,7 @@ function NodeButton({ save, world, node, open, current, onPick }: { save: SaveSt
         )}
       </button>
       {(current || (open && !done)) && (
-        <div className="mt-2 whitespace-nowrap rounded-full bg-white px-3 py-1 text-sm font-extrabold shadow-[0_3px_0_rgba(31,35,71,0.1)]">{node.title}</div>
+        <div className="mt-2 w-max max-w-[116px] break-words rounded-2xl bg-white px-2 py-1 text-center text-sm font-extrabold leading-tight shadow-[0_3px_0_rgba(31,35,71,0.1)]">{node.title}</div>
       )}
     </div>
   );

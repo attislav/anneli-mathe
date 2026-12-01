@@ -90,6 +90,8 @@ Klasse 2 · Ist jedes Plättchen gezählt? Kinder bündeln eine ungeordnete Meng
 
 Klasse 3 · Wann holt der Bodenroboter auf? Kinder vergleichen zwei Bewegungen Signal für Signal und begründen beim neuen Vorsprung das erste Aufholen oder das Ausbleiben innerhalb der Beobachtungszeit.
 
+Der Startbildschirm zeigt die offene Station des aktiven Kindes. Die persönliche Dreier-Runde, freie Themenwahl und ein aktiver Schulauftrag liegen direkt daneben. Die Karte springt erst auf Wunsch zur nächsten Station.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

@@ -85,24 +85,16 @@ function test(){
   assert.deepEqual(GRADE_THREE_WORLD.nodes.slice(0,7).map(n=>n.id),oldIds);
   const completed=Object.fromEntries(oldIds.map(id=>[id,{stars:[3,0,0] as [number,number,number],plays:1,fails:0}]));
   const allIds=GRADE_THREE_WORLD.nodes.map(n=>n.id);
-  const directLink=(ids:string[])=>renderToStaticMarkup(createElement(function Entry(){
-    const save={...readSave(),nodes:Object.fromEntries(ids.map(id=>[id,completed[oldIds[0]]]))};
-    const screen=PathScreen({save,onPersonal:()=>{}});
-    return screen.props.children.find((child:ReactNode)=>isValidElement<{href?:string;children?:ReactNode[]}>(child)
-      && child.props.href?.includes("/lektion/") && Array.isArray(child.props.children)
-      && child.props.children.some(item=>isValidElement<{children?:string}>(item)
-        && (item.props.children==="Mal und geteilt"||item.props.children==="Deine Sternen-Expedition")));
+  const startCard=(ids:string[])=>renderToStaticMarkup(createElement(function Entry(){
+    const save={...readSave(),profile:null,nodes:Object.fromEntries(ids.map(id=>[id,completed[oldIds[0]]]))};
+    return PathScreen({save,onPersonal:()=>{}}).props.children.filter((child:ReactNode)=>isValidElement(child)&&(child.type==="section"||child.type==="details"));
   }));
-  for(const [ids,target,label] of [
-    [[],"klasse3-mal","Mit Mal starten"],
-    [["klasse3-mal"],"klasse3-teilen","Weiter zum Teilen"],
-    [allIds.slice(0,9),"klasse3-mal-oder-geteilt","Weiter zu „Mal oder geteilt?“"],
-    [allIds.slice(7),"klasse3-zahlen","Weiter mit „Hunderter, Zehner, Einer“"],
-    [allIds,"klasse3-mal","Mal wiederholen"],
-  ] as [string[],string,string][]){
-    const link=directLink(ids);
-    assert.ok(link.includes(`?n=${target}&amp;t=0"`)&&link.includes(label),link);
+  for(const [ids,target] of [[[],"klasse3-zahlen"],[allIds.slice(0,7),"klasse3-mal"],[allIds.slice(0,8),"klasse3-teilen"],[allIds.slice(0,9),"klasse3-mal-oder-geteilt"],[allIds.slice(7),"klasse3-zahlen"]] as [string[],string][]){
+    const html=startCard(ids);
+    assert.ok(html.includes("?n="+target+"&amp;t=0"),html);
+    assert.ok(html.includes("?k=teilprodukte")&&html.includes("?k=teilquotienten"));
   }
+  assert.ok(startCard(allIds).includes("Frei weiterüben"));
   const mal=findNode("klasse3-mal",3)!,teilen=findNode("klasse3-teilen",3)!;
   assert.ok(isNodeOpen(readSave(),mal.world,mal.index)&&!isNodeOpen(readSave(),teilen.world,teilen.index));
   replaceSave({...readSave(),nodes:completed});
