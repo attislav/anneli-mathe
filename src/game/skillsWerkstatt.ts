@@ -1,5 +1,6 @@
 // Welt 9 · Mess-Werkstatt — Längen: Lineal, cm und m, schätzen, rechnen.
 
+import { glueStrips } from "./glueStrips";
 import { boxOrder } from "./boxOrder";
 import { parcelMass } from "./parcelMass";
 import { equalFence } from "./equalFence";
@@ -202,4 +203,5 @@ const paeckchenWiegen: Skill = { id: "paeckchenWiegen", title: "Massen wiegen un
 const gewichteOrdnen:Skill={ id:"gewichteOrdnen", title:"Gewichte durch Vergleichen ordnen", world:"werkstatt", gen:({level})=>boxOrder(level) };
 const beetflaechen: Skill = { id: "beetflaechen", title: "Flächen bei gleichem Umfang vergleichen", world: "werkstatt", gen: ({ level }) => equalFence(level) };
 
-export const WERKSTATT_SKILLS: Skill[] = [beetflaechen, gewichteOrdnen, paeckchenWiegen, zaunlaengen, lineal, einheiten, schaetzen, schaetzungPruefen, laengenRechnen, laengenVergleichen, fuellmengen];
+const klebestrecken:Skill={id:"klebestrecken",title:"Überlappende Längen beim Zusammenfügen berücksichtigen",world:"werkstatt",gen:({level})=>glueStrips(level)};
+export const WERKSTATT_SKILLS: Skill[] = [klebestrecken, beetflaechen, gewichteOrdnen, paeckchenWiegen, zaunlaengen, lineal, einheiten, schaetzen, schaetzungPruefen, laengenRechnen, laengenVergleichen, fuellmengen];

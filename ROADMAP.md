@@ -46,6 +46,8 @@ Im Zahlenwald und Labor entschlüsseln Kinder deutsche Zahlwörter mit einer Ste
 
 Bei „In welchem Beutel ziehst du eher einen Stern?“ legen Kinder ganze Kopien zweier verschieden großer Beutel aus. Sie begründen den Vergleich über gleich viele Plättchen und untersuchen anschließend den Tausch eines einzelnen Plättchens.
 
+Bei „Papierstreifen kleben“ wählen Kinder die Breite ihrer Klebestellen, markieren alle doppelt belegten Zentimeter und berechnen die Länge ihres eigenen Bands. Beim Verlängern bestimmen sie einen neuen Streifen einschließlich Klebestelle.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

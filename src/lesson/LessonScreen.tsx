@@ -196,7 +196,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   };
 
   useEffect(() => {
-    if (save.settings.manualNext || status !== "right" || task.format === "cube-net" || task.format === "connection" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "column-math" || task.format === "product-steps") return;
+    if (save.settings.manualNext || status !== "right" || task.format === "cube-net" || task.format === "connection" || task.format === "glue-strips" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "column-math" || task.format === "product-steps") return;
     autoNext.current = setTimeout(advance, 1300);
     return () => {
       if (autoNext.current) clearTimeout(autoNext.current);
@@ -329,7 +329,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
 
 function Feedback({ status, task, hint, praise, onNext, onHelp }: { status: Status; task: Task; hint?: string; praise: string; onNext: () => void; onHelp: () => void }) {
   const reveal = status === "reveal";
-  const placement=task.format==="connection"&&status!=="wrong"?"relative mt-3":"fixed inset-x-0 bottom-0";
+  const placement=(task.format==="connection"||task.format==="glue-strips")&&status!=="wrong"?"relative mt-3":"fixed inset-x-0 bottom-0";
   const feedback = reveal ? task.solution : hint ?? task.hint;
   // Erst lesen, dann weiter: Bei Tipp und Lösung wird der Knopf erst nach kurzer
   // Pause aktiv — so kann man sie nicht einfach wegklicken.

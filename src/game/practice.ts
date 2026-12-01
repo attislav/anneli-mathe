@@ -43,6 +43,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if(t.format==="cross-table")return JSON.stringify([t.format,t.values,t.holes,t.askRow,t.askCols]);
   if(t.format==="number-words")return JSON.stringify([t.format,t.read,t.build]);
   if(t.format==="bag-chances")return JSON.stringify([t.format,t.bags,t.changedBag,t.delta]);
+  if(t.format==="glue-strips")return JSON.stringify([t.format,t.lengths,t.extension,t.nextGlue]);
   if(t.format==="reverse-chain")return JSON.stringify([t.format,t.machines,t.start,t.newStart]);
   if(t.format==="calibrate-scale")return JSON.stringify([t.format,t.unit,t.start,t.step,t.intervals,t.left,t.right,t.missing,t.pointer]);
   if(t.format==="chart-scales")return JSON.stringify([t.format,t.charts,t.target]);
