@@ -69,6 +69,7 @@ import { KilometreWalk } from "./KilometreWalk";
 import { ShapeFamily } from "./ShapeFamily";
 import { GroupRates } from "./GroupRates";
 import { RoundedReport } from "./RoundedReport";
+import { SolidStamps } from "./SolidStamps";
 import { ReverseChain } from "./ReverseChain";
 import { Calibration } from "./Calibration";
 import { ChartScales } from "./ChartScales";
@@ -246,6 +247,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <GroupRates {...props} task={task}/>;
     case "rounded-report":
       return <RoundedReport {...props} task={task}/>;
+    case "solid-stamps":
+      return <SolidStamps {...props} task={task}/>;
     case "reverse-chain":
       return <ReverseChain {...props} task={task}/>;
     case "calibrate-scale":

@@ -30,6 +30,8 @@ Im Laborprojekt „Unser Pausenturnier“ planen Kinder alle Begegnungen von vie
 
 Bei „Was verrät eine gerundete Zahl?“ bilden Kinder einen Überschlag mit zwei Tageszahlen. Für eine neue gerundete Meldung untersuchen sie mit eigenen Zahlen, welche kleinste und größte genaue Anzahl noch passen.
 
+In der Körper-Stempelwerkstatt prüfen Kinder, welche Körper denselben flachen Abdruck hinterlassen können. Mit einem zweiten Hinweis und eigenen Stempelproben untersuchen sie das gesuchte Modell.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

@@ -13,6 +13,7 @@ const keywords: Record<LabTopic, string> = {
   shapeFamily:"Viereck Quadrat Rechteck Raute Familie Winkel Seiten Gegenbeispiel sortieren",
   groupRates:"Preis Tarif Angebote Gruppenkurs Gruppe Kosten Geld einmalig pro Kind Euro günstiger Modellieren",
   roundReport:"runden gerundet Überschlag schätzen ungefähr rund Nachbarzehner Nachbarhunderter Grenze",
+  stamps:"Körper geometrisch Fläche rund Stempel Abdruck Würfel Kugel Zylinder Kegel Pyramide Quader Kreis Quadrat Druck",
   reverseChain:"Rechenmaschine Zahlenmaschine Umkehraufgabe Rückweg Startzahl Rechenketten",
   calibration:"Messskala Messbecher Waage ablesen einstellen kalibrieren Milliliter Gramm Werkzeug",
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",

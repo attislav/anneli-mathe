@@ -19,6 +19,7 @@ import { kilometreWalk } from "./kilometreWalk";
 import { shapeFamily } from "./shapeFamily";
 import { groupRates } from "./groupRates";
 import { roundedReport } from "./roundedReport";
+import { solidStamps } from "./solidStamps";
 import { reverseChain } from "./reverseChain";
 import { columnMath } from "./columnMath";
 import { calibrateScale } from "./calibrateScale";
@@ -90,6 +91,7 @@ export const LAB_TOPICS = {
   shapeFamily: {title:"Gehört das Quadrat zur Rechteck-Familie?",prompt:"Prüfe Ecken und Seiten. Finde ein Rechteck, das kein Quadrat ist.",skillId:"viereckFamilien",generate:shapeFamily},
   groupRates: {title:"Was kostet der Gruppenkurs?",prompt:"Vergleiche zwei Angebote. Was ändert sich, wenn ein paar Kinder hinzukommen oder fehlen?",skillId:"gruppenTarife",generate:groupRates},
   roundReport: {title:"Was verrät eine gerundete Zahl?",prompt:"Runde zwei Tageszahlen für einen Überschlag. Finde die kleinste und größte Anzahl zu einer neuen Meldung.",skillId:"rundenDeuten",generate:roundedReport},
+  stamps: {title:"Die Körper-Stempelwerkstatt",prompt:"Stemple mit verschiedenen Seiten. Welche Körper passen zu den Abdrücken?",skillId:"koerperAbdruck",generate:solidStamps},
   reverseChain: {title:"Rechenketten rückwärts",prompt:"Mache die Maschinen rückgängig und finde die Startzahl.",skillId:"kettenUmkehren",generate:reverseChain},
   columnAdd: {title:"Stellenwerkstatt: schriftlich addieren",prompt:"Ordne die Ziffern und bündle in jeder Spalte.",skillId:"spaltenPlus",generate:level=>columnMath(level,false)},
   columnSubtract: {title:"Stellenwerkstatt: schriftlich subtrahieren",prompt:"Tausche bei Bedarf einen Hunderter oder Zehner und rechne spaltenweise.",skillId:"spaltenMinus",generate:level=>columnMath(level,true)},
