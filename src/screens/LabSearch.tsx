@@ -1,6 +1,7 @@
 import { LAB_TOPICS, type LabTopic } from "@/game/lab";
 import { findLabTopics, suggestedTerms } from "@/game/labSearch";
 import { TopicStartLink } from "./TopicLink";
+import Link from "next/link";
 
 export function RoundSize({size, onChange}: {size:1|5; onChange:(size:1|5)=>void}) {
   return <fieldset className="mb-2 flex flex-wrap gap-2"><legend className="text-sm font-bold">Umfang für die Einzelthemen</legend>
@@ -29,5 +30,8 @@ export function LabSearch({query, setQuery, size, setSize, start, back}: {
     <p role="status">{!query.trim() ? "Tippe ein Wort an oder gib dein eigenes ein." : matches.length ?
       matches.length + (matches.length===1?" passende Aufgabe":" passende Aufgaben") : "Keine passende Einzelaufgabe gefunden. Probiere ein anderes Wort."}</p>
     {matches.length>0 && <ul className="grid gap-2">{matches.map(topic=><li key={topic}><SearchHit topic={topic} size={size} start={start}/></li>)}</ul>}
+    {query.trim() && <Link className="min-h-11 rounded-xl bg-white px-3 py-2 font-bold" href={"/labor/thema/?suche="+encodeURIComponent(query.trim().slice(0,100))}>
+      In meinen Pfadthemen weitersuchen
+    </Link>}
   </main>;
 }

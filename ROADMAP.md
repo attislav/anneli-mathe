@@ -10,6 +10,8 @@
 
 ## Neue Lernangebote im Dezember 2026
 
+Über „Thema frei üben“ können Kinder jede Kompetenz ihrer Klassenstufe einzeln oder in einer Fünferrunde ausprobieren, auch aus späteren Welten. Die Versuche fließen in den persönlichen Lernbericht ein. Pfadsterne gibt es weiterhin in den Lektionen.
+
 Die Sternen-Expedition für Klasse 3 enthält zwei weitere Stationen. Kinder berechnen Teilprodukte oder Teilquotienten, fügen sie zusammen und prüfen mit der Umkehroperation. Beide Kompetenzen erscheinen im Lernbericht und in der persönlichen Runde. In der anschließenden Station „Mal oder geteilt?“ wählen Kinder eine Rechnung zu einer Geschichte, rechnen und deuten das Ergebnis als Gesamtmenge, Gruppenanzahl oder Menge je Gruppe.
 
 Im Labor und auf dem Klasse-3-Pfad planen Kinder eine Fahrt mit Zug und Bus. Sie berücksichtigen den Fußweg, die Wartezeit und den Zieltermin und passen ihren eigenen Plan bei Verspätung an.

@@ -132,6 +132,7 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
         </Link>
       )}
 
+      <Link href="/labor/thema/" className="mx-3.5 mt-2.5 block rounded-[20px] bg-sky-light px-4 py-3 font-bold sm:mx-auto sm:max-w-[548px]">Thema frei üben</Link>
       <Link href="/training/" className="mx-3.5 mt-2.5 flex items-center gap-3 rounded-[20px] bg-white px-4 py-2.5 sm:mx-auto sm:max-w-[548px]">
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-leaf-light text-leaf-dark">
           <Calculator size={20} strokeWidth={2.4} />

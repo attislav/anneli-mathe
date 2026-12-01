@@ -38,14 +38,14 @@ const keywords: Record<LabTopic, string> = {
   questions:"Sachaufgabe Textaufgabe Frage erfinden", ways:"kombinieren Möglichkeiten Wege", clarify:"Sachaufgabe Textaufgabe Angaben",
 };
 export const suggestedTerms = ["Treffen", "Uhr", "Würfel", "fair", "Falten", "Geld"];
-function normalize(text: string) {
+export function normalizeSearch(text: string) {
   return text.normalize("NFC").toLowerCase().replaceAll("ä","ae").replaceAll("ö","oe").replaceAll("ü","ue")
     .replaceAll("ß","ss").replace(/[^a-z0-9]+/g," ").trim();
 }
-const index = LAB_TOPIC_IDS.map(topic => ({ topic, title: normalize(LAB_TOPICS[topic].title),
-  words: [LAB_TOPICS[topic].title, keywords[topic], LAB_TOPICS[topic].prompt].map(text => normalize(text).split(" ")) }));
+const index = LAB_TOPIC_IDS.map(topic => ({ topic, title: normalizeSearch(LAB_TOPICS[topic].title),
+  words: [LAB_TOPICS[topic].title, keywords[topic], LAB_TOPICS[topic].prompt].map(text => normalizeSearch(text).split(" ")) }));
 export function findLabTopics(query: string): LabTopic[] {
-  const normalized = normalize(query);
+  const normalized = normalizeSearch(query);
   if (!normalized) return [];
   const terms = normalized.split(" ");
   return index.map(({topic,title,words}) => {

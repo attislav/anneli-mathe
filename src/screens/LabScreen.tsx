@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SCHOOL_PATH, SchoolRound } from "@/game/schoolAssignment";
+import { PathSkillRound } from "@/game/pathPractice";
+import { getSkill } from "@/game/skills";
 import { ReportPracticeRound } from "@/game/reportPractice";
 import { LAB_GROUPS } from "@/game/schoolSelection";
 import { TopicLink, TopicStartLink } from "./TopicLink";
@@ -242,7 +244,7 @@ function TripNote({ round, completed }: { round: TripRound; completed: number })
   </section>;
 }
 
-export function LabActivity({ round, onBack, onReplay, backLabel }: { round: LabRound | TournamentRound | TheaterRound | MarbleRound | ReadingRound | TripRound | SchoolRound | ClinicRound | PersonalRound | ComparisonRound | DivisionClinicRound | StrategyRound | LearningRound | LabNoteRound; onBack: () => void; onReplay: () => void; backLabel?: string }) {
+export function LabActivity({ round, onBack, onReplay, backLabel }: { round: LabRound | PathSkillRound | TournamentRound | TheaterRound | MarbleRound | ReadingRound | TripRound | SchoolRound | ClinicRound | PersonalRound | ComparisonRound | DivisionClinicRound | StrategyRound | LearningRound | LabNoteRound; onBack: () => void; onReplay: () => void; backLabel?: string }) {
   const [state, setState] = useState(round.state);
   const [remembered,setRemembered]=useState("");
   const { task, number, status, firstRight } = state;
@@ -255,7 +257,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
   const school = round instanceof SchoolRound ? round : null;
   const clinic = round instanceof ComparisonRound || round instanceof ClinicRound || round instanceof DivisionClinicRound;
   const savedStrategy = round instanceof StrategyRound;
-  const title = tournament ? "Unser Pausenturnier" : personal ? "Für mich üben" : theater ? "Sitzplan fürs Klassentheater" : marbles ? "Unsere Murmelbahn im Test" : corner ? "Wir richten eine Leseecke ein" : round instanceof LabNoteRound ? LAB_TOPICS[round.note.topic].title : round instanceof LabRound ? LAB_TOPICS[round.topic].title : round instanceof LearningRound ? learningGoals[round.goal].title :
+  const title = round instanceof PathSkillRound ? getSkill(round.skill).title : tournament ? "Unser Pausenturnier" : personal ? "Für mich üben" : theater ? "Sitzplan fürs Klassentheater" : marbles ? "Unsere Murmelbahn im Test" : corner ? "Wir richten eine Leseecke ein" : round instanceof LabNoteRound ? LAB_TOPICS[round.note.topic].title : round instanceof LabRound ? LAB_TOPICS[round.topic].title : round instanceof LearningRound ? learningGoals[round.goal].title :
     school ? "Mein Schulauftrag" : clinic ? "Mathe-Sprechstunde" : savedStrategy ? "Mein Rechenweg" : "Unser Klassenausflug";
   const heading = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
@@ -282,7 +284,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
     {round instanceof ReportPracticeRound ? <Button onClick={onBack}>Zum Mathe-Labor</Button> :
       round instanceof LabNoteRound ? <><Button onClick={()=>{round.finish(true);onBack();}}>Auf meinem Merkzettel behalten</Button>
       <Button tone="white" onClick={()=>{round.finish(false);onBack();}}>Abhaken und vom Merkzettel nehmen</Button></> :
-      <><Button onClick={onReplay}>{round instanceof LabRound && round.size===1 ? "Noch eine neue Aufgabe zu diesem Thema" : tournament ? "Neues Turnier planen" : theater ? "Neu buchen" : marbles ? "Neuen Versuch starten" : corner ? "Neue Leseecke planen" : trip ? "Neuen Ausflug planen" : clinic || savedStrategy ? "Mit anderen Zahlen üben" : "Noch eine Runde"}</Button>
+      <><Button onClick={onReplay}>{(round instanceof LabRound || round instanceof PathSkillRound) && round.size===1 ? "Noch eine neue Aufgabe zu diesem Thema" : tournament ? "Neues Turnier planen" : theater ? "Neu buchen" : marbles ? "Neuen Versuch starten" : corner ? "Neue Leseecke planen" : trip ? "Neuen Ausflug planen" : clinic || savedStrategy ? "Mit anderen Zahlen üben" : "Noch eine Runde"}</Button>
     <Button tone="white" onClick={onBack}>{backLabel ?? (school ? "Auftrag ansehen und ändern" : trip || corner || marbles || theater || tournament ? "Zurück zum Labor" : clinic ? "Zur Sprechstunde" : savedStrategy ? "Zu meinen Rechenwegen" : "Anderes Thema wählen")}</Button></>}
   </main>;
 
