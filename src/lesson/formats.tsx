@@ -72,6 +72,7 @@ import { WeatherDiary } from "./WeatherDiary";
 import { RoundedReport } from "./RoundedReport";
 import { SolidStamps } from "./SolidStamps";
 import { CrossTable } from "./CrossTable";
+import { NumberWords } from "./NumberWords";
 import { ReverseChain } from "./ReverseChain";
 import { Calibration } from "./Calibration";
 import { ChartScales } from "./ChartScales";
@@ -255,6 +256,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <SolidStamps {...props} task={task}/>;
     case "cross-table":
       return <CrossTable {...props} task={task}/>;
+    case "number-words":
+      return <NumberWords {...props} task={task}/>;
     case "reverse-chain":
       return <ReverseChain {...props} task={task}/>;
     case "calibrate-scale":

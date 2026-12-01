@@ -22,6 +22,7 @@ import { weatherDiary } from "./weatherDiary";
 import { roundedReport } from "./roundedReport";
 import { solidStamps } from "./solidStamps";
 import { crossTable } from "./crossTable";
+import { numberWords } from "./numberWords";
 import { reverseChain } from "./reverseChain";
 import { columnMath } from "./columnMath";
 import { calibrateScale } from "./calibrateScale";
@@ -96,6 +97,7 @@ export const LAB_TOPICS = {
   roundReport: {title:"Was verrät eine gerundete Zahl?",prompt:"Runde zwei Tageszahlen für einen Überschlag. Finde die kleinste und größte Anzahl zu einer neuen Meldung.",skillId:"rundenDeuten",generate:roundedReport},
   stamps: {title:"Die Körper-Stempelwerkstatt",prompt:"Stemple mit verschiedenen Seiten. Welche Körper passen zu den Abdrücken?",skillId:"koerperAbdruck",generate:solidStamps},
   crossTable: {title:"Die Lücken in der AG-Liste",prompt:"Wähle passende Zeilen oder Spalten. Ergänze die AG-Wünsche und plane Plätze für zwei Gruppen.",skillId:"kreuztabellen",generate:crossTable},
+  numberWords: {title:"Zahlwörter legen und lesen",prompt:"Lies ein langes Zahlwort in die Stellentafel. Lege zum neuen Material das passende Wort.",skillId:"zahlwoerter",generate:numberWords},
   reverseChain: {title:"Rechenketten rückwärts",prompt:"Mache die Maschinen rückgängig und finde die Startzahl.",skillId:"kettenUmkehren",generate:reverseChain},
   columnAdd: {title:"Stellenwerkstatt: schriftlich addieren",prompt:"Ordne die Ziffern und bündle in jeder Spalte.",skillId:"spaltenPlus",generate:level=>columnMath(level,false)},
   columnSubtract: {title:"Stellenwerkstatt: schriftlich subtrahieren",prompt:"Tausche bei Bedarf einen Hunderter oder Zehner und rechne spaltenweise.",skillId:"spaltenMinus",generate:level=>columnMath(level,true)},

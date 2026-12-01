@@ -83,7 +83,7 @@ export const WORLDS: World[] = [
     theme: { ground: "#CFF5D6", band: "#2BB673", bandShade: "#1E8F57", deco: "#8FDCA0", decoDark: "#5FBF77" },
     boss: { name: "Eulenkönig Uhu", color: "#3B2F80", shade: "#241B5C" },
     nodes: [
-      { id: "wald-1", kind: "trick", title: "Zehner & Einer", skills: ["zehnerEiner"] },
+      { id: "wald-1", kind: "trick", title: "Zehner & Einer", skills: ["zehnerEiner", "zahlwoerter"] },
       { id: "wald-2", kind: "lesson", title: "Zahlenstrahl", skills: ["zahlenstrahl"] },
       { id: "wald-3", kind: "lesson", title: "Größer, kleiner?", skills: ["vergleichen"] },
       { id: "wald-4", kind: "chest", title: "Schatzkiste", skills: [], coloring: "eule" },
@@ -91,7 +91,7 @@ export const WORLDS: World[] = [
       { id: "wald-6", kind: "lesson", title: "Zahlenreihen", skills: ["reihen"] },
       { id: "wald-7", kind: "lesson", title: "Gerade & ungerade", skills: ["geradeUngerade", "zahlAussagen"] },
       { id: "wald-8", kind: "review", title: "Gemischt", skills: ["zehnerEiner", "zahlenstrahl", "vergleichen", "nachbarn", "reihen", "geradeUngerade"] },
-      round2("wald-9", "Zehner, Einer und Mengengrenzen", ["zehnerEiner", "mengengrenzen", "stifteBuendeln"]),
+      round2("wald-9", "Zehner, Einer und Mengengrenzen", ["zahlwoerter", "zehnerEiner", "mengengrenzen", "stifteBuendeln"]),
       chest("wald-10"),
       round2("wald-11", "Zahlenstrahl 2", ["zahlenstrahl"]),
       round2("wald-12", "Zahlen vergleichen und bestimmen", ["vergleichen", "zahlHinweise"]),

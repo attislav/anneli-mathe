@@ -38,6 +38,8 @@ In der Körper-Stempelwerkstatt prüfen Kinder, welche Körper denselben flachen
 
 In der Klasse-3-AG-Liste rekonstruieren Kinder fehlende Anmeldungen aus Zeilen- und Spaltensummen. Auch bei mehreren Lücken sind unterschiedliche Lösungsreihenfolgen möglich. Danach markieren sie die konkreten Zellen für eine neue Frage zum Platzbedarf.
 
+Im Zahlenwald und Labor entschlüsseln Kinder deutsche Zahlwörter mit einer Stellentafel. Aus einem neuen Bild mit Zehnerstangen und Einern bauen sie selbst ein Zahlwort. Eine aufklappbare Lesehilfe trennt die Wortteile optisch.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.
