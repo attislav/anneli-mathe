@@ -31,5 +31,10 @@ function Visit(){
  if(frame<actions.length){actions[frame++]();return null;}return view;
 }
 const html=renderToStaticMarkup(createElement(Visit));assert.deepEqual(outcomesUI,[true]);assert.match(html,/Unterschied beträgt 0/);
+const singular={...t,larger:1 as const,gap:4,gift:2};
+const reveal=renderToStaticMarkup(createElement(SumGap,{task:singular,status:"reveal",onAnswer:()=>{}}));
+assert.match(reveal,/Mina hat jetzt 1 Karte\./);assert.doesNotMatch(reveal,/\b1 Karten\b/);
+function OneCard(){const [added,setAdded]=useState(false);const view=SumGap({task:t,status:"ask",onAnswer:()=>{}});if(!added){taskControls(view).tap("Mina plus 1");setAdded(true);return null;}return view;}
+const live=renderToStaticMarkup(createElement(OneCard));assert.match(live,/aria-label="1 Karte"/);assert.match(live,/Mina · 1 Karte/);
 assert.equal(makeLabTask("sumGap").format,"sum-gap");assert.ok(findNode("klasse3-umschlaege",3)?.node.skills.includes(t.skillId));
 console.log("Umschläge: eindeutige Zahlenpaare aus Summe und Abstand, freie Verteilung, beide Geschenkrichtungen, Gleichstand und Verlauf geprüft.");

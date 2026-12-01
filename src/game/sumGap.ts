@@ -1,6 +1,7 @@
 import {pick,randInt,shuffle} from "./random";
 import type {Level,SumGapTask} from "./types";
 export type SumGapProblem={names:[string,string];total:number;gap:number;larger:0|1;giver:0|1;gift:number};
+export function cardAmount(n:number){return n+" "+(n===1?"Karte":"Karten");}
 export function originalAmounts(t:SumGapProblem):[number,number]{
   const small=(t.total-t.gap)/2,large=small+t.gap;
   return t.larger===0?[large,small]:[small,large];
@@ -18,7 +19,7 @@ export function allocationIssue(t:SumGapProblem,amounts:number[]){
   const used=amounts[0]+amounts[1];
   if(used!==t.total)return "Schau in die Mitte. Alle "+t.total+" Karten sollen in den zwei Umschlägen liegen.";
   if(amounts[t.larger]-amounts[1-t.larger]!==t.gap)return t.gap===0?"Beide Umschläge sollen gleich viele Karten enthalten.":
-    t.names[t.larger]+" soll "+t.gap+" "+(t.gap===1?"Karte":"Karten")+" mehr bekommen. Vergleiche beide Mengen und schiebe Karten um.";
+    t.names[t.larger]+" soll "+cardAmount(t.gap)+" mehr bekommen. Vergleiche beide Mengen und schiebe Karten um.";
   return null;
 }
 export function sumGap(level:Level):Omit<SumGapTask,"id"|"skillId"|"level">{
