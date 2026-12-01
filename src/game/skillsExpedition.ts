@@ -2,6 +2,7 @@
 // Zahlen bis 1000. Hunderter, Zehner, Einer; Zahlenstrahl bis 1000;
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
+import { weatherDiary } from "./weatherDiary";
 import { roundedReport } from "./roundedReport";
 import { groupRates } from "./groupRates";
 import { kilometreWalk } from "./kilometreWalk";
@@ -301,4 +302,5 @@ const wanderStrecken:Skill={id:"wanderStrecken",title:"Wegstrecken in Kilometern
 const bruchstreifen: Skill = { id:"bruchstreifen",title:"Gleich große Anteile legen und ihre Länge bestimmen",world:"expedition",gen:({level})=>fractionBands(level) };
 const gruppenTarife:Skill={id:"gruppenTarife",title:"Gruppenpreise und Preise pro Kind vergleichen",world:"expedition",gen:({level})=>groupRates(level)};
 const rundenDeuten:Skill={id:"rundenDeuten",title:"Auf Zehner und Hunderter runden und gerundete Zahlen deuten",world:"expedition",gen:({level})=>roundedReport(level)};
-export const EXPEDITION_SKILLS: Skill[] = [rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const wetterdaten: Skill = {id:"wetterdaten",title:"Temperaturen und ihre Veränderungen vergleichen",world:"expedition",gen:({level})=>weatherDiary(level)};
+export const EXPEDITION_SKILLS: Skill[] = [wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

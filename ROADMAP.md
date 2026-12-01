@@ -14,6 +14,8 @@
 
 Die Sternen-Expedition für Klasse 3 enthält zwei weitere Stationen. Kinder berechnen Teilprodukte oder Teilquotienten, fügen sie zusammen und prüfen mit der Umkehroperation. Beide Kompetenzen erscheinen im Lernbericht und in der persönlichen Runde. In der anschließenden Station „Mal oder geteilt?“ wählen Kinder eine Rechnung zu einer Geschichte, rechnen und deuten das Ergebnis als Gesamtmenge, Gruppenanzahl oder Menge je Gruppe.
 
+Im Wettertagebuch unterscheiden Kinder die höchste Mittagstemperatur von der größten Erwärmung. Aus einer weiteren Mittagsmessung und der Veränderung rekonstruieren sie den Morgenwert. Das Thema ist in Klasse 3 und im Labor zugänglich.
+
 Im Labor und auf dem Klasse-3-Pfad planen Kinder eine Fahrt mit Zug und Bus. Sie berücksichtigen den Fußweg, die Wartezeit und den Zieltermin und passen ihren eigenen Plan bei Verspätung an.
 
 Im Detektivbüro und im Labor vergleichen Kinder zwei Diagramme mit verschiedenen Skalen. Sie lesen die tatsächlichen Mengen ab und zeichnen eine Säule mit der anderen Skala neu.
