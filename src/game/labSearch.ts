@@ -17,7 +17,7 @@ const keywords: Record<LabTopic, string> = {
   stamps:"Körper geometrisch Fläche rund Stempel Abdruck Würfel Kugel Zylinder Kegel Pyramide Quader Kreis Quadrat Druck",
   crossTable:"Kreuztabelle Tabelle Statistik Zeilen Spalten Summen fehlen AG Liste Klasse zählen",
   numberWords:"Zahlwort Zahlwörter lesen Deutsch schreiben Zahlendreher Einer Zehner Wortkarten Zahlenwörter",
-  bagChances:"Chance Zufall Wahrscheinlichkeit vergleichen Beutel Stern Plättchen Anteile fair gleich groß",
+  bagChances:"Chance Zufall Wahrscheinlichkeit vergleichen Beutel Stern Plättchen Anteile gleich groß",
   reverseChain:"Rechenmaschine Zahlenmaschine Umkehraufgabe Rückweg Startzahl Rechenketten",
   calibration:"Messskala Messbecher Waage ablesen einstellen kalibrieren Milliliter Gramm Werkzeug",
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",
