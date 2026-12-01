@@ -58,6 +58,7 @@ import { wheelOrders } from "./wheelOrders";
 import { repack } from "./repack";
 import { groupRecipe } from "./groupRecipe";
 import { pencilOrders } from "./pencilOrders";
+import { boundWords } from "./boundWords";
 import { openVotes } from "./openVotes";
 import { pictogram } from "./pictogram";
 import { tileFloor } from "./tileFloor";
@@ -137,6 +138,7 @@ export const LAB_TOPICS = {
   repack: { title: "Anders gepackt, gleich viele", prompt: "Teile gleich volle Schachteln oder packe sie paarweise zusammen.", skillId: "gleichUmpacken", generate: repack },
   recipe: { title: "Rezept für unsere Tischgruppe", prompt: "Plane die Portionen und ergänze den Vorrat.", skillId: "gruppenrezepte", generate: groupRecipe },
   pencils: { title: "Bestellungen aus dem Stiftelager", prompt: "Packe zwei Bestellungen mit Zehnerpäckchen und losen Stiften.", skillId: "stifteBuendeln", generate: pencilOrders },
+  boundWords: {title:"Zählt die Grenze mit?",prompt:"Lies die Regel, wähle passende Karten und ändere ein Wort.",skillId:"grenzwoerter",generate:boundWords},
   openVotes: { title: "Was wissen wir über die ganze Klasse?", prompt: "Verteile offene Stimmen und belege, welche Ergebnisse möglich oder sicher sind.", skillId: "offeneStimmen", generate: openVotes },
   pictures: { title: "Bilddiagramm entschlüsseln", prompt: "Lies die Legende, lege Kreise und vergleiche Stimmen.", skillId: "bilddiagramme", generate: pictogram },
   machine: { title: "Rechenmaschine", prompt: "Finde die geheime Rechenregel.", skillId: "reihen", generate: machine },

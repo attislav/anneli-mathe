@@ -3,6 +3,7 @@ import {busTime} from "@/game/busTable";
 import {changedPlanIssue,firstPlanIssue,possibleBuses,waitingMinutes,type Ticket,type Trip} from "@/game/connection";
 import type {ConnectionTask} from "@/game/types";
 import {Button} from "@/ui/Button";
+import {WordHelp} from "./WordHelp";
 import type {FormatProps} from "./formats";
 
 function Timetable({name,from,to,trips,selected,disabled,onSelect,late}:{name:string;from:string;to:string;trips:Trip[];
@@ -56,6 +57,7 @@ export function Connection({task,status,onAnswer}:FormatProps<ConnectionTask>){
       <strong>{ticket?"Dein erster Plan":"Ein möglicher erster Plan"}</strong>
       <p>Zug {chosen.train+1}, dann Bus {chosen.bus+1}. Nach dem Weg bleiben {waitingMinutes(task,chosen)} Minuten bis zur Abfahrt.</p>
       <p>Unterwegs hat dein Zug <strong>{task.delay} Minuten Verspätung</strong>. Die Busse fahren nach Plan.</p>
+      <WordHelp text="Verspätung"/>
     </div>:null}
     <Timetable name="Bus" from="Bahnhof" to={task.destination} trips={task.buses}
       selected={done?finalBus:ticket?alternative:bus} disabled={locked}

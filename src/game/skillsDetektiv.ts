@@ -15,6 +15,7 @@ import { storyStrips } from "./storyStrips";
 import { drawBag } from "./drawBag";
 import { symbolCode } from "./symbolCode";
 import { wheelOrders } from "./wheelOrders";
+import { boundWords } from "./boundWords";
 import { openVotes } from "./openVotes";
 import { pictogram } from "./pictogram";
 import { chance, pick, randInt, shuffle } from "./random";
@@ -545,4 +546,5 @@ const faireChancen:Skill={ id:"faireChancen", title:"Gleiche Chancen begründen"
 const offeneStimmen: Skill = { id: "offeneStimmen", title: "Mögliche Abstimmungsergebnisse begründen", world: "detektiv", gen: ({ level }) => openVotes(level) };
 
 const diagrammSkalen:Skill={id:"diagrammSkalen",title:"Säulen mit verschiedenen Skalen vergleichen",world:"detektiv",gen:({level})=>chartScales(level)};
-export const DETEKTIV_SKILLS: Skill[] = [diagrammSkalen, offeneStimmen, faireChancen, bestandBuchen, merkmaleSortieren, zufallBeutel, zeichencodes, bilddiagramme, strichliste, diagramm, sachaufgaben, sachfragenKlaeren, kombinatorik, fehlerDetektiv];
+const grenzwoerter: Skill = { id:"grenzwoerter",title:"Grenzwörter in Sachaufgaben verstehen",world:"detektiv",gen:({level})=>boundWords(level) };
+export const DETEKTIV_SKILLS: Skill[] = [grenzwoerter, diagrammSkalen, offeneStimmen, faireChancen, bestandBuchen, merkmaleSortieren, zufallBeutel, zeichencodes, bilddiagramme, strichliste, diagramm, sachaufgaben, sachfragenKlaeren, kombinatorik, fehlerDetektiv];

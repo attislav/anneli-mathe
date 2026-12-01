@@ -5,6 +5,7 @@ const keywords: Record<LabTopic, string> = {
   columnAdd:"Übertrag Stellenwerttafel schriftlich Plus Addition bündeln", columnSubtract:"schriftlich Minus Subtraktion Entbündeln ausleihen tauschen",
   foldCorner:"rechter Winkel Innenwinkel Ecken Papier Geometrie",
   pencils:"Stifte Lager Bestellung Zehner Einer bündeln entbündeln",
+  boundWords:"mindestens höchstens weniger als mehr als Grenze Zahlwort Mathewörter Sprache",
   openVotes:"Abstimmung Umfrage Stimmen Gleichstand gewinnen sicher möglich",
   repack:"Schachteln Umpacken halbieren verdoppeln Einmaleins mal Gruppen",
   equalFence:"Beet Garten Zaun Umfang Fläche Rechteck",

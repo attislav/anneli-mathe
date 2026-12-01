@@ -28,6 +28,7 @@ import { ResultView, type Outcome } from "./ResultView";
 import { rememberExample, type LessonExample } from "./recap";
 import { TrickIntro } from "./TrickIntro";
 import { HelpSheet } from "./HelpSheet";
+import { WordHelp } from "./WordHelp";
 import { jumpsFor } from "@/game/jumps";
 import { tricksFor } from "@/game/tricks";
 import { NumberJump } from "@/ui/NumberJump";
@@ -302,6 +303,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
       </div>
 
       <div className="px-4">
+        <WordHelp key={"words-"+task.id} text={task.question}/>
         <TaskView key={task.format === "input" || task.format === "wall" ? `${task.id}-${retry}` : task.id} task={task} status={status} onAnswer={onAnswer} />
       </div>
 

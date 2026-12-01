@@ -25,6 +25,7 @@ import { busTime } from "@/game/busTable";
 import { fmtMoney } from "@/game/money";
 import { activeProfileId, needsProfilePick, useSave } from "@/game/state";
 import { TaskView } from "@/lesson/formats";
+import { WordHelp } from "@/lesson/WordHelp";
 import { Button } from "@/ui/Button";
 import { BottomNav, Splash } from "@/ui/chrome";
 import { Onboarding } from "./Onboarding";
@@ -108,6 +109,7 @@ const cards = {
   repack: { Icon: Blocks, color: "bg-leaf-light" },
   recipe: { Icon: ShoppingBasket, color: "bg-leaf-light" },
   pencils: { Icon: Blocks, color: "bg-sun-light" },
+  boundWords: {Icon:ListChecks,color:"bg-leaf-light"},
   openVotes: { Icon: ListChecks, color: "bg-grape-light" },
   pictures: { Icon: ListChecks, color: "bg-grape-light" },
   machine: { Icon: Cpu, color: "bg-leaf-light" },
@@ -286,6 +288,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
     {trip && <TripNote round={trip} completed={number - 1 + Number(status === "right" || status === "reveal")} />}
     {personal && <p className="rounded-xl bg-leaf-light p-3"><strong>{personal.plan[number-1].role} · {ratingSkills[personal.plan[number-1].skill]}</strong><br/>{personal.plan[number-1].reason}</p>}
     <h1 ref={heading} tabIndex={-1} className="font-display text-2xl leading-tight">{task.question}</h1>
+    <WordHelp key={"words-"+task.id} text={task.question}/>
     {trip && number === 1 && <table className="rounded-xl bg-white text-center">
       <caption>Fahrplan zum Museum</caption>
       <thead><tr><th scope="col">Bus</th><th scope="col">Abfahrt Schule</th><th scope="col">Ankunft Museum</th></tr></thead>

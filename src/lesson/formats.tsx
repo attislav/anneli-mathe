@@ -75,6 +75,7 @@ import { ProductSteps } from "./ProductSteps";
 import { WrittenSteps } from "./WrittenSteps";
 import { FoldCorner } from "./FoldCorner";
 import { PencilOrders } from "./PencilOrders";
+import { BoundWords } from "./BoundWords";
 import { OpenVotes } from "./OpenVotes";
 import { Repack } from "./Repack";
 import { GroupRecipe } from "./GroupRecipe";
@@ -176,6 +177,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <FoldCorner {...props} task={task} />;
     case "pencil-orders":
       return <PencilOrders {...props} task={task} />;
+    case "bound-words":
+      return <BoundWords {...props} task={task}/>;
     case "open-votes":
       return <OpenVotes {...props} task={task} />;
     case "repack":
