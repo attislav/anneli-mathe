@@ -25,6 +25,7 @@ import { Pet, type Mood } from "@/ui/Pet";
 import { advanceTask, firstAnswer, lateRight, nextTask, noteGuess, passedRun, MAX_GUESSES, startRun, taskCount, BOSS_HP, GUESS_MS, type Run } from "./engine";
 import { TaskView, type Status } from "./formats";
 import { ResultView, type Outcome } from "./ResultView";
+import { rememberExample, type LessonExample } from "./recap";
 import { TrickIntro } from "./TrickIntro";
 import { HelpSheet } from "./HelpSheet";
 import { jumpsFor } from "@/game/jumps";
@@ -88,6 +89,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   const [praise, setPraise] = useState("");
   const [answerHint, setAnswerHint] = useState<string>();
   const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const example = useRef<LessonExample | undefined>(undefined);
   const [quit, setQuit] = useState(false);
   // Hilfe: Feststecken erkennen (2× hintereinander falsch oder lange keine Antwort).
   const [wrongInRow, setWrongInRow] = useState(0);
@@ -134,9 +136,10 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
       const before = levelInfo(s.xp);
       recordLesson({ node, world, tier, stars, coins, xp, tasks: r.done, firstTry: r.firstTry, mastery: r.mastery, rewards, passed });
       if (passed) rewards.push(...claimBadges(readSave()));
-      const after = levelInfo(readSave().xp);
+      const saved = readSave();
+      const after = levelInfo(saved.xp);
       if (passed) sfx.fanfare();
-      setOutcome({ stars, coins, xp, firstTry: r.firstTry, done: r.done, rewards, levelBefore: before.level, levelAfter: after, bestStreak: r.bestStreak, guessed: r.guesses >= MAX_GUESSES });
+      setOutcome({ stars, coins: saved.coins - s.coins, xp, example: example.current, firstTry: r.firstTry, done: r.done, rewards, levelBefore: before.level, levelAfter: after, bestStreak: r.bestStreak, guessed: r.guesses >= MAX_GUESSES });
       setPhase("result");
     },
     [isBoss, node, world, tier, owner, grade],
@@ -153,6 +156,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
       setRetry((n) => n + 1);
       return;
     }
+    if (status === "right") example.current = rememberExample(example.current, task, attempt > 0);
     const { run: r, task: upcoming } = advanceTask(run, task, status);
     setRun(r);
     if (!upcoming) {
@@ -163,7 +167,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
     setTask(upcoming);
     setAttempt(0);
     setStatus("ask");
-  }, [status, run, finish, task]);
+  }, [status, run, finish, task, attempt]);
 
   useEffect(() => {
     advancing.current = false;

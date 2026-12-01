@@ -2,20 +2,22 @@
 
 // Ergebnis einer Lektion: Sterne, Werte, Level-Balken, Truhe zum Antippen.
 
-import { useEffect, useState } from "react";
-import { Check, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { RotateCcw } from "lucide-react";
 import { PASS_SHARE, type Tier } from "@/game/adaptive";
 import { petStage } from "@/game/collection";
 import { isNodeOpen, type Reward, type SaveState } from "@/game/state";
 import { sfx } from "@/game/sound";
 import { say } from "@/game/voice";
 import { findNode, type PathNode, type World } from "@/game/worlds";
-import { ChestArt, CoinIcon, StarIcon } from "@/ui/art";
+import { ChestArt, StarIcon } from "@/ui/art";
 import { Button, LinkButton } from "@/ui/Button";
 import { Confetti, useBackdrop } from "@/ui/chrome";
 import { BossArt } from "@/ui/Creatures";
 import { Pet } from "@/ui/Pet";
 import { RewardCards } from "@/ui/RewardCards";
+import { lessonHighlight, type LessonExample } from "./recap";
+import { ExamplePractice } from "./ExamplePractice";
 
 export type Outcome = {
   stars: number;
@@ -29,15 +31,18 @@ export type Outcome = {
   bestStreak: number;
   /** Viel zu schnell falsch getippt — geraten statt gerechnet. */
   guessed?: boolean;
+  example?: LessonExample;
 };
 
 const TITLES = ["", "Geschafft!", "Super gemacht!", "Perfekt!"];
 
 export function ResultView({ outcome, node, world, save, onReplay }: { outcome: Outcome; node: PathNode; world: World; tier: Tier; save: SaveState; onReplay: (easier: boolean) => void }) {
   const [open, setOpen] = useState(false);
+  const fund = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (open) fund.current?.focus(); }, [open]);
   useBackdrop("#7B4DFF");
   const levelUp = outcome.levelAfter.level > outcome.levelBefore;
-  const page = outcome.rewards.find((r) => r.kind === "page");
+  const highlight = lessonHighlight(outcome.rewards, outcome.coins);
   const isBoss = node.kind === "boss";
 
   useEffect(() => {
@@ -66,13 +71,15 @@ export function ResultView({ outcome, node, world, save, onReplay }: { outcome: 
         ))}
       </div>
 
-      <div className="grid w-full grid-cols-3 gap-2.5">
-        <Stat icon={<CoinIcon size={26} />} value={`+${outcome.coins}`} label="Münzen" />
-        <Stat icon={<Check size={26} strokeWidth={3.5} className="text-leaf" />} value={`${outcome.firstTry} / ${outcome.done}`} label="gleich richtig" />
-        <Stat icon={<span className="font-display text-xl text-sky-dark">XP</span>} value={`+${outcome.xp}`} label="Erfahrung" />
-      </div>
+      <section className="grid w-full gap-1 rounded-[22px] bg-white p-4 text-ink">
+        <h2 className="font-display text-xl font-semibold">{node.title}</h2>
+        <p>{outcome.firstTry} von {outcome.done} Aufgaben hast du gleich beim ersten Versuch gelöst.</p>
+        {outcome.example && <ExamplePractice example={outcome.example} />}
+      </section>
 
-      <div className="w-full">
+      <details className="w-full">
+        <summary className="cursor-pointer py-2 font-bold">Mein Punktestand</summary>
+        <p className="mb-1">+{outcome.coins} Münzen · +{outcome.xp} Erfahrung</p>
         <div className="mb-1.5 flex justify-between text-sm font-extrabold">
           <span>{levelUp ? `Level ${outcome.levelAfter.level} erreicht!` : `Level ${outcome.levelAfter.level}`}</span>
           <span>
@@ -82,8 +89,6 @@ export function ResultView({ outcome, node, world, save, onReplay }: { outcome: 
         <div className="h-3.5 overflow-hidden rounded-full bg-grape-dark">
           <div className="h-full rounded-full bg-sun transition-all duration-700" style={{ width: `${(outcome.levelAfter.into / outcome.levelAfter.need) * 100}%` }} />
         </div>
-      </div>
-
       {levelUp && save.profile && (
         <div className="anim-pop flex items-center gap-3 rounded-[22px] bg-white/15 px-4 py-2">
           <Pet species={save.profile.pet} stage={petStage(outcome.levelAfter.level)} mood="joy" equipped={save.equipped} size={52} />
@@ -93,9 +98,10 @@ export function ResultView({ outcome, node, world, save, onReplay }: { outcome: 
           </div>
         </div>
       )}
+      </details>
 
       <div className="flex w-full flex-1 flex-col items-center justify-center">
-        {!open ? (
+        {highlight && !open && (
           <button
             onClick={() => {
               sfx.chest();
@@ -107,14 +113,15 @@ export function ResultView({ outcome, node, world, save, onReplay }: { outcome: 
             <ChestArt size={120} className="anim-shake" />
             <span className="font-display text-2xl font-semibold">Tippe auf die Truhe!</span>
           </button>
-        ) : (
-          <RewardCards rewards={outcome.rewards} />
         )}
+        <div className="w-full" role="status" aria-atomic="true">
+          {highlight && open && <div ref={fund} tabIndex={-1}><RewardCards rewards={[highlight]} /></div>}
+        </div>
       </div>
 
       <div className="flex w-full flex-col gap-3">
-        {open && page && (
-          <LinkButton href={`/ausmalen?b=${page.id}`} tone="sun">
+        {open && highlight?.kind === "page" && (
+          <LinkButton href={`/ausmalen?b=${highlight.id}`} tone="sun">
             Jetzt ausmalen
           </LinkButton>
         )}
@@ -190,14 +197,4 @@ function previousLesson(nodeId: string,save: SaveState): PathNode | null {
     if (n.kind !== "chest" && n.kind !== "boss" && isNodeOpen(save,found.world,i)) return n;
   }
   return null;
-}
-
-function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
-  return (
-    <div className="flex flex-col items-center gap-0.5 rounded-[20px] bg-white px-1.5 py-3 text-ink shadow-[0_5px_0_#5A2FE0]">
-      <div className="flex h-7 items-center">{icon}</div>
-      <div className="font-display text-2xl font-semibold">{value}</div>
-      <div className="text-xs font-extrabold text-ink-soft">{label}</div>
-    </div>
-  );
 }

@@ -341,7 +341,7 @@ export type Reward =
   /** Ein Teil eines Puzzle-Ausmalbilds (0–8). */
   | { kind: "piece"; puzzle: string; piece: number; duplicate: boolean };
 
-const DUPLICATE_COINS = 5;
+export const DUPLICATE_COINS = 5;
 
 /** Würfelt einen Sticker der Welt — neue sind wahrscheinlicher, seltene seltener. */
 export function rollSticker(s: SaveState, world: CollectionGroup, allowRare: boolean): Reward {

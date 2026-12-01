@@ -2,7 +2,7 @@
 
 import { STICKERS } from "@/game/collection";
 import { getPage } from "@/game/coloring";
-import { readSave, type Reward } from "@/game/state";
+import { DUPLICATE_COINS, readSave, type Reward } from "@/game/state";
 import { ChestArt, CoinIcon } from "./art";
 import { StickerArt } from "./Creatures";
 import { ColoringSvg } from "./ColoringSvg";
@@ -12,7 +12,7 @@ import { getPuzzle, PIECE_DUPLICATE_COINS, PIECES } from "@/game/puzzles";
 import { PuzzlePiece } from "./PuzzleArt";
 
 export function RewardCards({ rewards }: { rewards: Reward[] }) {
-  const coins = rewards.reduce((a, r) => a + (r.kind === "coins" ? r.amount : r.kind === "sticker" && r.duplicate ? 15 : r.kind === "piece" && r.duplicate ? PIECE_DUPLICATE_COINS : 0), 0);
+  const coins = rewards.reduce((a, r) => a + (r.kind === "coins" ? r.amount : r.kind === "sticker" && r.duplicate ? DUPLICATE_COINS : r.kind === "piece" && r.duplicate ? PIECE_DUPLICATE_COINS : 0), 0);
   // Viele Abzeichen auf einmal (z. B. nach einem Update): nur zwei zeigen, Rest zusammenfassen.
   const badgeIds = rewards.filter((r) => r.kind === "badge").map((r) => r.id);
   const hiddenBadges = Math.max(0, badgeIds.length - 2);
@@ -93,7 +93,7 @@ export function RewardCards({ rewards }: { rewards: Reward[] }) {
                   {r.duplicate ? "STICKER (HAST DU SCHON)" : st.rare ? "SELTENER STICKER" : "NEUER STICKER"}
                 </div>
                 <div className="font-display text-xl font-semibold">{st.name}</div>
-                {r.duplicate && <div className="text-sm text-ink-soft">wird zu 15 Münzen</div>}
+                {r.duplicate && <div className="text-sm text-ink-soft">wird zu {DUPLICATE_COINS} Münzen</div>}
               </div>
             </Card>
           );

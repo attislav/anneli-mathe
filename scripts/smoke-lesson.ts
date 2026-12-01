@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import type { Task } from "../src/game/types";
 import type { PathNode } from "../src/game/worlds";
 import { advanceTask, firstAnswer, lateRight, startRun, taskCount, type Run } from "../src/lesson/engine";
+import { lessonHighlight, rememberExample } from "../src/lesson/recap";
 
 const node: PathNode = { id: "mix", title: "Gemischt", kind: "lesson", skills: ["freunde10", "laengenRechnen"] };
 const material: Task = { id: "band", skillId: "laengenRechnen", level: 4, format: "length-strips",
@@ -51,4 +52,11 @@ const practice = startRun({ ...node, practice: [material, stored] }, 0, {});
 const upcoming = advanceTask(practice, material, "reveal");
 assert.equal(upcoming.task?.question, stored.question);
 assert.equal(upcoming.run.usedSupportTask, false);
+const corrected = rememberExample(undefined, material, true);
+assert.equal(corrected.task, material);
+assert.equal(rememberExample(corrected, { ...material, solution: "Eine andere Lösung" }, false), corrected);
+const newBadge = { kind: "badge", id: "erstes" } as const;
+assert.equal(lessonHighlight([{kind:"daily"}, {kind:"coins", amount:10}, {kind:"page",id:"schiff"}, newBadge], 37), newBadge);
+assert.deepEqual(lessonHighlight([{kind:"coins",amount:10},{kind:"sticker",id:"alt",duplicate:true}], 19), {kind:"coins",amount:19});
+assert.equal(lessonHighlight([], 0), undefined);
 console.log("Hilfsaufgabe, Transfer, Rundengrenzen, Übungskiste, Review und Boss geprüft.");
