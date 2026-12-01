@@ -58,20 +58,23 @@ export function Onboarding() {
       )}
       {step === "name" && (
         <>
-          <h1 className="font-display text-4xl font-semibold">Hallo!</h1>
-          <p className="text-xl">Wie heißt du?</p>
-          <input
-            autoFocus
-            value={name}
-            maxLength={16}
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && name.trim() && setStep("egg")}
-            aria-label="Dein Name"
-            className="h-16 w-full max-w-sm rounded-[22px] border-4 border-white/40 bg-white px-5 text-center font-display text-3xl font-semibold text-ink outline-none focus:border-sun"
-          />
-          <Button tone="sun" className="w-full max-w-sm" disabled={!name.trim()} onClick={() => setStep("egg")}>
-            Weiter
-          </Button>
+          <div className="grid justify-items-center gap-2">
+            <Egg species="funkel" size={76} />
+            <h1 className="font-display text-4xl font-semibold">Dein Mathe-Sternenpfad</h1>
+            <p className="max-w-sm text-lg">Hier übst du Mathe für Klasse 2 oder 3. Ein kleines Tier begleitet dich.</p>
+          </div>
+          <form className="grid w-full max-w-sm gap-3" onSubmit={event=>{event.preventDefault();if(name.trim())setStep("egg");}}>
+            <label htmlFor="child-name" className="text-xl">Wie heißt du?</label>
+            <input id="child-name" placeholder="Name oder Spitzname"
+              value={name}
+              maxLength={16}
+              onChange={(e) => setName(e.target.value)}
+              className="h-16 w-full rounded-[22px] border-4 border-white/40 bg-white px-3 text-center font-display text-2xl font-semibold text-ink outline-none focus:border-sun"
+            />
+            <Button type="submit" tone="sun" className="w-full" disabled={!name.trim()}>
+              Begleiter aussuchen
+            </Button>
+          </form>
         </>
       )}
 
@@ -79,10 +82,10 @@ export function Onboarding() {
         <>
           <h1 className="font-display text-3xl font-semibold">Such dir ein Ei aus, {name.trim()}!</h1>
           <p className="text-lg text-white/85">Daraus schlüpft dein Begleiter. Er wächst mit, wenn du rechnest.</p>
-          <div className="flex w-full justify-center gap-3">
+          <div className="grid w-full max-w-sm grid-cols-3 gap-2">
             {(Object.keys(PETS) as PetSpecies[]).map((s, i) => (
-              <button key={s} onClick={() => chooseEgg(s)} aria-label={`Ei ${i + 1}`} className="anim-bob rounded-[28px] bg-white/10 p-3" style={{ animationDelay: `${i * 0.3}s` }}>
-                <Egg species={s} size={88} />
+              <button key={s} onClick={() => chooseEgg(s)} aria-label={`Ei ${i + 1}`} className="anim-bob grid min-w-0 place-items-center rounded-[28px] bg-white/10 py-2" style={{ animationDelay: `${i * 0.3}s` }}>
+                <Egg species={s} size={68} />
               </button>
             ))}
           </div>
@@ -124,12 +127,12 @@ export function Onboarding() {
       {step === "start" && species && (
         <>
           <Pet species={species} size={110} />
-          <h1 className="font-display text-3xl font-semibold">Bereit?</h1>
-          <fieldset><legend>In welcher Klasse übst du?</legend>{([2,3] as const).map(n=><label key={n} className="mr-3 inline-flex min-h-11 items-center gap-2">
+          <h1 className="font-display text-3xl font-semibold">In welcher Klasse übst du?</h1>
+          <fieldset><legend className="sr-only">Deine Klasse</legend>{([2,3] as const).map(n=><label key={n} className="mr-3 inline-flex min-h-11 items-center gap-2">
             <input type="radio" name="klasse" checked={grade===n} onChange={()=>setGrade(n)}/>Klasse {n}</label>)}</fieldset>
-          <p className="text-lg text-white/85">{grade===3?"Ihr startet direkt auf der Sternen-Expedition.":"Ihr startet auf der Startinsel – zum Warmwerden und Kennenlernen."}</p>
+          <p className="text-lg text-white/85">{grade===3?"Auf der Sternen-Expedition rechnest du bis 1.000.":"Auf der Startinsel beginnst du mit Zahlenfreunden bis 10."}</p>
           <Button tone="sun" className="w-full max-w-sm" onClick={() => finish(0)}>
-            Los geht&apos;s!
+            Mit Klasse {grade} starten
           </Button>
           {grade===2&&<button onClick={() => setStep("placement")} className="mt-2 text-sm font-extrabold text-white/75 underline">
             Ich kann schon viel – kurzer Einstufungstest
