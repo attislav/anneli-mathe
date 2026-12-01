@@ -15,7 +15,8 @@ function Inner() {
   if (!save) return <Splash />;
   if (needsProfilePick())return <ProfilePicker/>;
   if (!save.profile) return <Onboarding />;
-  const tier = Math.min(2, Math.max(0, Number(params.get("t") ?? 0))) as Tier;
+  const requested = Number(params.get("t"));
+  const tier = (Number.isInteger(requested) ? Math.min(2, Math.max(0, requested)) : 0) as Tier;
   return <LessonScreen key={activeProfileId()+"-"+save.grade} save={save} nodeId={params.get("n") ?? ""} tier={tier} />;
 }
 

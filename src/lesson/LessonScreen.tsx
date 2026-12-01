@@ -63,7 +63,7 @@ export function LessonScreen({ save, nodeId, tier }: { save: SaveState; nodeId: 
       </main>
     );
   }
-  return <Replayable key={nodeId} save={save} node={found.node} world={found.world} tier={tier} />;
+  return <Replayable key={nodeId+"-"+tier} save={save} node={found.node} world={found.world} tier={tier} />;
 }
 
 function Replayable(props: { save: SaveState; node: PathNode; world: World; tier: Tier }) {
