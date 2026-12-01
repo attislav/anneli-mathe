@@ -18,6 +18,8 @@ In der Eltern-Ecke können Erwachsene zu jedem Pfadthema echte Beispielaufgaben 
 
 Im eigenen Lernheft unter „Ich“ können Kinder zu heute, gestern oder den letzten sieben Tagen nachsehen, welche Themen sie bearbeitet haben, und gezielt ein Thema wieder aufgreifen.
 
+Die Pausentaste in Pfadlektionen hält die aktuelle Aufgabe und das automatische Weitergehen an. Auch beim Wechsel in einen anderen Tab pausiert die geöffnete Lektion. Die Pause zählt nicht zur Antwortzeit im Lernbericht.
+
 Pfad- und Laboraufgaben haben ein freiwilliges Rechenblatt. Kinder können Plättchen legen, Einer, Zehner und Hunderter tauschen oder eine Zwischenrechnung notieren. Beim Aufgabenwechsel erhalten sie ein leeres Blatt.
 
 Schulaufträge lassen sich als Link mit zwei oder drei Themen weitergeben. Ein anderes Kind kann die Runde ausprobieren oder die Themen ausdrücklich als eigenen Schulauftrag übernehmen. Der Link enthält nur die Themenauswahl.

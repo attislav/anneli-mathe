@@ -6,7 +6,7 @@ import { claimBadges } from "@/game/badges";
 import { notePractice, practiceNode, PRACTICE_ID, reviewPractice } from "@/game/practice";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lightbulb, Volume2, X } from "lucide-react";
+import { Lightbulb, Pause, Volume2 } from "lucide-react";
 import { starsFor, type Tier } from "@/game/adaptive";
 import { petStage } from "@/game/collection";
 import { getSkill } from "@/game/skills";
@@ -93,6 +93,10 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const example = useRef<LessonExample | undefined>(undefined);
   const [quit, setQuit] = useState(false);
+  const pausedSince=useRef<number|null>(null);
+  const previousFocus=useRef<HTMLElement|null>(null);
+  const resumeButton=useRef<HTMLButtonElement>(null);
+  const pauseButton=useRef<HTMLButtonElement>(null);
   // Hilfe: Feststecken erkennen (2× hintereinander falsch oder lange keine Antwort).
   const [wrongInRow, setWrongInRow] = useState(0);
   const [idleAt, setIdleAt] = useState<string | null>(null);
@@ -101,6 +105,38 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   const autoNext = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Sperre gegen doppeltes Weiterschalten (Auto-Weiter und Tippen gleichzeitig).
   const advancing = useRef(false);
+
+  const pause=useCallback(()=>{
+    if(phase!=="play"||pausedSince.current!==null)return;
+    pausedSince.current=Date.now();
+    previousFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    if(autoNext.current)clearTimeout(autoNext.current);
+    autoNext.current=null;
+    stopReading();stopSpeaking();stopVoice();
+    setQuit(true);
+  },[phase]);
+  function resume(){
+    if(pausedSince.current===null)return;
+    const duration=Math.max(0,Date.now()-pausedSince.current);
+    shownAt.current+=duration;
+    if(askAt.current)askAt.current+=duration;
+    pausedSince.current=null;
+    setQuit(false);
+  }
+  useEffect(()=>{
+    function visibility(){if(document.hidden)pause();}
+    document.addEventListener("visibilitychange",visibility);
+    return ()=>document.removeEventListener("visibilitychange",visibility);
+  },[pause]);
+  useEffect(()=>{
+    if(quit){resumeButton.current?.focus();return;}
+    if(previousFocus.current){
+      const target=previousFocus.current;
+      previousFocus.current=null;
+      if(target.isConnected&&target!==document.body)target.focus();
+      else pauseButton.current?.focus();
+    }
+  },[quit]);
 
   const isBoss = node.kind === "boss";
   useBackdrop(isBoss ? "#24275E" : "#F4F1FF");
@@ -148,7 +184,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   );
 
   const advance = useCallback(() => {
-    if (advancing.current || status === "ask") return;
+    if (pausedSince.current!==null || advancing.current || status === "ask") return;
     advancing.current = true;
     if (autoNext.current) clearTimeout(autoNext.current);
     autoNext.current = null;
@@ -178,13 +214,13 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   // Lange keine Antwort? Dann bietet das Haustier Hilfe an.
   const idleKey = `${task.id}-${retry}`;
   useEffect(() => {
-    if (status !== "ask" || phase !== "play") return;
+    if (quit || status !== "ask" || phase !== "play") return;
     const t = setTimeout(() => setIdleAt(idleKey), 45000);
     return () => clearTimeout(t);
-  }, [idleKey, status, phase]);
+  }, [idleKey, status, phase, quit]);
   const idle = idleAt === idleKey;
 
-  const stuck = status === "ask" && (wrongInRow >= 2 || idle) && helpTask !== task.id;
+  const stuck = !quit && status === "ask" && (wrongInRow >= 2 || idle) && helpTask !== task.id;
   useEffect(() => {
     if (stuck) void say("help");
   }, [stuck]);
@@ -197,15 +233,15 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   };
 
   useEffect(() => {
-    if (save.settings.manualNext || status !== "right" || task.format === "cube-net" || task.format === "connection" || task.format === "shadow-build" || task.format === "glue-strips" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "column-math" || task.format === "product-steps") return;
+    if (quit || help || save.settings.manualNext || status !== "right" || task.format === "cube-net" || task.format === "connection" || task.format === "shadow-build" || task.format === "glue-strips" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "column-math" || task.format === "product-steps") return;
     autoNext.current = setTimeout(advance, 1300);
     return () => {
       if (autoNext.current) clearTimeout(autoNext.current);
     };
-  }, [status, advance, task.format, save.settings.manualNext]);
+  }, [status, advance, task.format, save.settings.manualNext, quit, help]);
 
   const onAnswer = (correct: boolean, hint?: string) => {
-    if (status !== "ask" || activeProfileId() !== owner || readSave().grade !== grade) return;
+    if (pausedSince.current!==null || status !== "ask" || activeProfileId() !== owner || readSave().grade !== grade) return;
     setAnswerHint(hint);
     stopReading();
     // Falsch in Windeseile = geraten. Das merkt sich die Runde (zu viel → keine Belohnung).
@@ -250,9 +286,10 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
 
   return (
     <main className={`mx-auto flex min-h-dvh max-w-xl flex-col pb-60 ${isBoss ? "bg-night" : "bg-mist"}`}>
+      <div inert={quit} className="contents">
       <div className="flex items-center gap-3 px-4 pb-2 pt-4">
-        <button aria-label="Lektion beenden" onClick={() => setQuit(true)} className="chunky flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white" style={{ ["--shade" as string]: "#DCD6F5", ["--depth" as string]: "4px" }}>
-          <X size={22} strokeWidth={3} className="text-ink-soft" />
+        <button ref={pauseButton} aria-label="Lektion pausieren oder beenden" onClick={pause} className="chunky flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white" style={{ ["--shade" as string]: "#DCD6F5", ["--depth" as string]: "4px" }}>
+          <Pause size={22} strokeWidth={3} className="text-ink-soft" />
         </button>
         <div className={`h-4 flex-1 overflow-hidden rounded-full ${isBoss ? "bg-night-light" : "bg-[#E4E0F5]"}`}>
           <div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.max(4, progress * 100)}%`, background: isBoss ? "#FF5D9E" : "#2BB673" }} />
@@ -313,15 +350,16 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
 
       {help && <HelpSheet task={task} save={save} showHint={status !== "reveal"} onClose={() => setHelp(false)} />}
 
-      <Sheet open={quit} onClose={() => setQuit(false)}>
-        <div className="flex flex-col gap-3 text-center">
-          <h2 className="font-display text-2xl font-semibold">Wirklich aufhören?</h2>
-          <p className="text-ink-soft">Wer mittendrin aufhört, bekommt für diese Runde nichts.</p>
-          <Button tone="leaf" onClick={() => setQuit(false)}>
-            Weiterspielen
+      </div>
+      <Sheet open={quit} onClose={resume}>
+        <div role="dialog" aria-modal="true" aria-labelledby="lesson-pause-heading" className="flex flex-col gap-3 text-center">
+          <h2 id="lesson-pause-heading" className="font-display text-2xl font-semibold">Lektion pausiert</h2>
+          <p className="text-ink-soft">Deine Aufgabe wartet hier, solange diese Lektion geöffnet bleibt.</p>
+          <Button ref={resumeButton} tone="leaf" onClick={resume}>
+            Weiterlernen
           </Button>
           <LinkButton href="/" tone="white">
-            Aufhören
+            Lektion beenden und zum Pfad
           </LinkButton>
         </div>
       </Sheet>
