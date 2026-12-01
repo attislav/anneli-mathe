@@ -40,6 +40,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if(t.format==="weather-diary")return JSON.stringify([t.format,t.days,t.thursdayNoon,t.thursdayChange]);
   if(t.format==="rounded-report")return JSON.stringify([t.format,t.unit,t.counts,t.reported]);
   if(t.format==="solid-stamps")return JSON.stringify([t.format,t.target,[...t.tray].sort()]);
+  if(t.format==="cross-table")return JSON.stringify([t.format,t.values,t.holes,t.askRow,t.askCols]);
   if(t.format==="reverse-chain")return JSON.stringify([t.format,t.machines,t.start,t.newStart]);
   if(t.format==="calibrate-scale")return JSON.stringify([t.format,t.unit,t.start,t.step,t.intervals,t.left,t.right,t.missing,t.pointer]);
   if(t.format==="chart-scales")return JSON.stringify([t.format,t.charts,t.target]);

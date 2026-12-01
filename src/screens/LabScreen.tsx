@@ -64,6 +64,7 @@ const cards = {
   weatherDiary: { Icon: ListChecks, color:"bg-sky-light" },
   roundReport: { Icon: ListChecks, color:"bg-sky-light" },
   stamps: { Icon: Blocks, color:"bg-sky-light" },
+  crossTable: { Icon: Grid3X3, color:"bg-sky-light" },
   reverseChain: { Icon: Cpu, color:"bg-grape-light" },
   columnAdd: { Icon: SquarePlus, color: "bg-sky-light" },
   columnSubtract: { Icon: Grid3X3, color: "bg-grape-light" },

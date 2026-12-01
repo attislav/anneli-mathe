@@ -36,6 +36,8 @@ Bei „Was verrät eine gerundete Zahl?“ bilden Kinder einen Überschlag mit z
 
 In der Körper-Stempelwerkstatt prüfen Kinder, welche Körper denselben flachen Abdruck hinterlassen können. Mit einem zweiten Hinweis und eigenen Stempelproben untersuchen sie das gesuchte Modell.
 
+In der Klasse-3-AG-Liste rekonstruieren Kinder fehlende Anmeldungen aus Zeilen- und Spaltensummen. Auch bei mehreren Lücken sind unterschiedliche Lösungsreihenfolgen möglich. Danach markieren sie die konkreten Zellen für eine neue Frage zum Platzbedarf.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

@@ -2,7 +2,7 @@ export const LAB_GROUPS = [
   { title: "Zahlen und Rechnen", topics: ["columnAdd", "columnSubtract", "targetSteps", "pairs", "dotWays", "covered", "window", "pencils", "detective", "machine", "reverseChain", "packets", "split", "repack", "chocolate", "fractionBands", "portions", "claims", "methods", "family", "rest", "balance", "code", "swap", "roundReport", "estimateLine"] },
   { title: "Raum und Formen", topics: ["viewpoint", "pegs", "foldCorner", "shapeFamily", "growth", "ribbon", "folds", "tiles", "cubeNet", "rollCube", "cubes", "stamps", "tower", "route", "stairs", "map"] },
   { title: "Messen, Zeit und Geld", topics: ["rope", "parcels", "calibration", "walk", "boxes", "fence", "equalFence", "juice", "bus", "connection", "morning", "sharedTime", "calendar", "weekly", "shopping", "shops", "groupRates", "exchange", "receipt"] },
-  { title: "Daten und Sachsituationen", topics: ["weatherDiary", "attributes", "library", "wheelChance", "survey", "openVotes", "boundWords", "strips", "bag", "wheels", "recipe", "pictures", "chartScales", "questions", "ways", "clarify"] },
+  { title: "Daten und Sachsituationen", topics: ["weatherDiary", "attributes", "library", "wheelChance", "survey", "openVotes", "boundWords", "strips", "bag", "wheels", "recipe", "pictures", "crossTable", "chartScales", "questions", "ways", "clarify"] },
 ] as const;
 export type LabTopic = typeof LAB_GROUPS[number]["topics"][number];
 export const LAB_TOPIC_IDS = LAB_GROUPS.flatMap<LabTopic>(group => group.topics);
