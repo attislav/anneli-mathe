@@ -1,6 +1,7 @@
 // Welt 8 · Formen-Ozean — Formen, Körper, Spiegeln, Muster.
 
 import { stairProgram } from "./stairProgram";
+import { cubeNet } from "./cubeNet";
 import { rollCube } from "./rollCube";
 import { growingFigure } from "./growingFigure";
 import { patternRibbon } from "./patternRibbon";
@@ -226,8 +227,9 @@ const umbauplan: Skill = { id: "umbauplan", title: "Baupläne und Seitenansichte
 const figurenSpannen: Skill = { id:"figurenSpannen", title:"Figuren mit vorgegebenen Seiten spannen", world:"ozean", gen:({level})=>geoBoard(level) };
 const musterbausteine:Skill={ id:"musterbausteine", title:"Musterbausteine erkennen", world:"ozean", gen:({level})=>patternRibbon(level) };
 const figurenWachstum:Skill={ id:"figurenWachstum", title:"Wachsende Figuren untersuchen", world:"ozean", gen:({level})=>growingFigure(level) };
+const wuerfelNetze: Skill = { id: "wuerfelNetze", title: "Würfelnetze ergänzen und den Deckel finden", world: "ozean", gen: ({level}) => cubeNet(level) };
 const wuerfelKippen:Skill={ id:"wuerfelKippen", title:"Würfeldrehungen vorstellen", world:"ozean", gen:({level})=>rollCube(level) };
 const schleifen:Skill={ id:"schleifen", title:"Wege mit Wiederholungen beschreiben", world:"ozean", gen:({level})=>stairProgram(level) };
 const winkelPruefen: Skill = { id: "winkelPruefen", title: "Rechte Winkel mit einer Falt-Ecke prüfen", world: "ozean", gen: ({ level }) => foldCorner(level) };
 
-export const OZEAN_SKILLS: Skill[] = [winkelPruefen, schleifen, wuerfelKippen, figurenWachstum, musterbausteine, figurenSpannen, formen, formenZaehlen, spiegeln, muster, koerper, rasterwege, flaechenLegen, standpunkte, lageplan, umbauplan];
+export const OZEAN_SKILLS: Skill[] = [wuerfelNetze, winkelPruefen, schleifen, wuerfelKippen, figurenWachstum, musterbausteine, figurenSpannen, formen, formenZaehlen, spiegeln, muster, koerper, rasterwege, flaechenLegen, standpunkte, lageplan, umbauplan];

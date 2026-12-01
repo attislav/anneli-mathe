@@ -22,7 +22,8 @@ export function testLabSearch(owner:string) {
   assert.deepEqual(findLabTopics("Wuerfel"),findLabTopics("WÜRFEL"));
   assert.deepEqual(findLabTopics("groß"),findLabTopics("gross"));
   assert.deepEqual(findLabTopics("fair"),["wheelChance"]);
-  assert.deepEqual(findLabTopics("Falten"),["folds"]);
+  assert.ok(findLabTopics("Falten").includes("folds"));
+  assert.ok(findLabTopics("Falten").includes("cubeNet"));
   assert.ok(findLabTopics("Geld").includes("shopping"));
   for(const term of ["  ","???","Rückgeld","Mondrakete"]) assert.deepEqual(findLabTopics(term),[]);
   const empty=renderToStaticMarkup(createElement(LabSearch,{query:"Mondrakete",setQuery(){},size:1,setSize(){},start(){},back(){}}));

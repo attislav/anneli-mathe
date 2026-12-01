@@ -79,6 +79,7 @@ const cards = {
   library: { Icon: ListChecks, color: "bg-sun-light" },
   covered: { Icon: Blocks, color: "bg-sun-light" },
   boxes: { Icon: Blocks, color: "bg-sun-light" },
+  cubeNet: { Icon: Blocks, color: "bg-sky-light" },
   rollCube: { Icon: Blocks, color: "bg-grape-light" },
   dotWays: { Icon: Grid3X3, color: "bg-leaf-light" },
   portions: { Icon: Grid3X3, color: "bg-coin-light" },

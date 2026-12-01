@@ -62,6 +62,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if (t.format === "library-duty") return JSON.stringify([t.format,t.initial,t.bookings,t.afterMissing]);
   if (t.format === "covered-counters") return JSON.stringify([t.format,t.bowls,t.needed]);
   if (t.format === "box-order") return JSON.stringify([t.format,t.order,t.observations]);
+  if (t.format === "cube-net") return JSON.stringify([t.format, t.pieces, t.floor, t.choices]);
   if (t.format === "roll-cube") return JSON.stringify([t.format,t.practice,t.transfer]);
   if (t.format === "dot-ways") return JSON.stringify([t.format,t.cols,[...t.dots].sort((a,b)=>a-b)]);
   if (t.format === "portion-compare") return JSON.stringify([t.format,t.boards]);

@@ -42,6 +42,7 @@ import { FairWheel } from "./FairWheel";
 import { LibraryDuty } from "./LibraryDuty";
 import { CoveredCounters } from "./CoveredCounters";
 import { BoxOrder } from "./BoxOrder";
+import { CubeNet } from "./CubeNet";
 import { RollCube } from "./RollCube";
 import { DotWays } from "./DotWays";
 import { PortionCompare } from "./PortionCompare";
@@ -118,6 +119,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <CoveredCounters {...props} task={task} />;
     case "box-order":
       return <BoxOrder {...props} task={task} />;
+    case "cube-net":
+      return <CubeNet {...props} task={task} />;
     case "roll-cube":
       return <RollCube {...props} task={task} />;
     case "dot-ways":

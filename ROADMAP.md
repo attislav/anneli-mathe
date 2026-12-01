@@ -443,6 +443,8 @@ In der Wechselkasse im Münzhafen und Labor tauschen Kinder denselben Betrag zwe
 
 Bei „Welche Kiste ist leichter?“ prüfen Kinder, ob zwei Wägungen bereits die Reihenfolge von drei Kisten bestimmen. Fehlt ein Vergleich, wiegen sie das passende Paar und belegen anschließend ihre Reihenfolge. In der Mess-Werkstatt und im Labor erreichbar.
 
+In „Die Würfelschachtel“ kleben Kinder die sechste Fläche an ein Netz, sagen den Deckel vorher und falten ihren eigenen Würfel. Das Modell zeigt auch eine halb gefaltete Schachtel. Im Formen-Ozean und Labor erreichbar.
+
 Bei „Würfel kippen“ sagen Kinder die Lage einer Sternfläche voraus und verfolgen die Kippbewegungen einzeln. Auf einem neuen Weg bestimmen sie die Endlage selbst. Im Formen-Ozean und Labor erreichbar.
 
 Bei „Wie hast du die Punkte gesehen?“ zerlegen Kinder eine Punktmenge auf zwei Arten. Im zweiten Bild können sie die Punkte frei umlegen. Ihre markierten Gruppen und Rechnungen stehen am Ende nebeneinander.

@@ -3,6 +3,7 @@ import { fairWheel } from "./fairWheel";
 import { libraryDuty } from "./libraryDuty";
 import { coveredCounters } from "./coveredCounters";
 import { boxOrder } from "./boxOrder";
+import { cubeNet } from "./cubeNet";
 import { rollCube } from "./rollCube";
 import { dotWays } from "./dotWays";
 import { portionCompare } from "./portionCompare";
@@ -105,6 +106,7 @@ export const LAB_TOPICS = {
   library: { title:"Dienst in der Klassenbücherei", prompt:"Buche Bücher um und finde den fehlenden Beleg.", skillId:"bestandBuchen", generate:libraryDuty },
   covered: { title:"Reichen unsere Plättchen?", prompt:"Bestimme die kleinste und größte mögliche Menge.", skillId:"mengengrenzen", generate:coveredCounters },
   boxes: { title:"Welche Kiste ist leichter?", prompt:"Wiege Kisten und begründe ihre Reihenfolge.", skillId:"gewichteOrdnen", generate:boxOrder },
+  cubeNet: { title: "Die Würfelschachtel", prompt: "Ergänze das Netz und finde den Deckel beim Falten.", skillId: "wuerfelNetze", generate: cubeNet },
   rollCube: { title:"Würfel kippen", prompt:"Verfolge den Stern und bestimme seine Endlage.", skillId:"wuerfelKippen", generate:rollCube },
   dotWays: { title:"Wie hast du die Punkte gesehen?", prompt:"Zeige zwei verschiedene Zerlegungen derselben Punktmenge.", skillId:"punktZerlegen", generate:dotWays },
   portions: { title:"Ist eine Hälfte immer gleich groß?", prompt:"Markiere Anteile auf zwei Tafeln und vergleiche sie.", skillId:"anteileVergleichen", generate:portionCompare },
