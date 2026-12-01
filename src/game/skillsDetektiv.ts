@@ -4,6 +4,7 @@
 import { chartScales } from "./chartScales";
 import { fairWheel } from "./fairWheel";
 import { libraryDuty } from "./libraryDuty";
+import { flagChain } from "./flagChain";
 import { attributeSort } from "./attributeSort";
 import { plausible } from "./discovery";
 import type { DataIcon, DataRow, Level, SurveyTask, TaskDraft, WriteQuestionTask } from "./types";
@@ -540,6 +541,7 @@ const sachfragenKlaeren: Skill = { id: "sachfragenKlaeren", title: "Sachaufgaben
 const bilddiagramme: Skill = { id: "bilddiagramme", title: "Bilddiagramme lesen und legen", world: "detektiv", gen: ({level}) => pictogram(level) };
 const zeichencodes: Skill = { id: "zeichencodes", title: "Zeichenwerte erschließen", world: "detektiv", gen: ({level}) => symbolCode(level) };
 const zufallBeutel: Skill = { id:"zufallBeutel", title:"Zufall beim Ziehen untersuchen", world:"detektiv", gen:({level})=>drawBag(level) };
+const wimpelOrdnen: Skill={id:"wimpelOrdnen",title:"Reihenfolgen mit Hinweisen untersuchen",world:"detektiv",gen:({level})=>flagChain(level)};
 const merkmaleSortieren:Skill={ id:"merkmaleSortieren", title:"Nach zwei Eigenschaften sortieren", world:"detektiv", gen:({level})=>attributeSort(level) };
 const bestandBuchen:Skill={ id:"bestandBuchen", title:"Bestände und Buchungen nachvollziehen", world:"detektiv", gen:({level})=>libraryDuty(level) };
 const faireChancen:Skill={ id:"faireChancen", title:"Gleiche Chancen begründen", world:"detektiv", gen:({level})=>fairWheel(level) };
@@ -547,4 +549,4 @@ const offeneStimmen: Skill = { id: "offeneStimmen", title: "Mögliche Abstimmung
 
 const diagrammSkalen:Skill={id:"diagrammSkalen",title:"Säulen mit verschiedenen Skalen vergleichen",world:"detektiv",gen:({level})=>chartScales(level)};
 const grenzwoerter: Skill = { id:"grenzwoerter",title:"Grenzwörter in Sachaufgaben verstehen",world:"detektiv",gen:({level})=>boundWords(level) };
-export const DETEKTIV_SKILLS: Skill[] = [grenzwoerter, diagrammSkalen, offeneStimmen, faireChancen, bestandBuchen, merkmaleSortieren, zufallBeutel, zeichencodes, bilddiagramme, strichliste, diagramm, sachaufgaben, sachfragenKlaeren, kombinatorik, fehlerDetektiv];
+export const DETEKTIV_SKILLS: Skill[] = [wimpelOrdnen, grenzwoerter, diagrammSkalen, offeneStimmen, faireChancen, bestandBuchen, merkmaleSortieren, zufallBeutel, zeichencodes, bilddiagramme, strichliste, diagramm, sachaufgaben, sachfragenKlaeren, kombinatorik, fehlerDetektiv];

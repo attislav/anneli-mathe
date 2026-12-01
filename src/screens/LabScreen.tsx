@@ -116,6 +116,7 @@ const cards = {
   ribbon: { Icon: Blocks, color: "bg-grape-light" },
   exchange: { Icon: ShoppingBasket, color: "bg-coin-light" },
   receipt: { Icon: ShoppingBasket, color: "bg-coin-light" },
+  flagChain: { Icon: Grid3X3, color:"bg-sky-light" },
   attributes: { Icon: Grid3X3, color: "bg-grape-light" },
   targetSteps: { Icon: SquarePlus, color: "bg-sky-light" },
   paperPunch: { Icon: Grid3X3, color:"bg-grape-light" },

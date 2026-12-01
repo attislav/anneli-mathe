@@ -2,7 +2,7 @@ export const LAB_GROUPS = [
   { title: "Zahlen und Rechnen", topics: ["columnAdd", "columnSubtract", "targetSteps", "pairs", "dotWays", "twiceMore", "covered", "window", "middle", "pencils", "questionCards", "detective", "machine", "reverseChain", "wallLab", "packets", "split", "repack", "chocolate", "fractionBands", "bread", "portions", "claims", "methods", "family", "rest", "restPacking", "balance", "code", "swap", "numberWords", "roundReport", "estimateLine"] },
   { title: "Raum und Formen", topics: ["paperPunch", "viewpoint", "scaleMap", "pegs", "foldCorner", "shapeFamily", "growth", "ribbon", "folds", "tiles", "cubeNet", "rollCube", "cubes", "stamps", "tower", "route", "stairs", "map"] },
   { title: "Messen, Zeit und Geld", topics: ["stopwatch", "rope", "glueStrips", "parcels", "calibration", "walk", "boxes", "fence", "equalFence", "juice", "bus", "connection", "morning", "sharedTime", "calendar", "weekly", "monthLoan", "shopping", "shops", "groupRates", "exchange", "receipt"] },
-  { title: "Daten und Sachsituationen", topics: ["weatherDiary", "attributes", "library", "wheelChance", "survey", "openVotes", "boundWords", "strips", "bag", "bagChances", "wheels", "recipe", "pictures", "crossTable", "chartScales", "questions", "ways", "clarify"] },
+  { title: "Daten und Sachsituationen", topics: ["weatherDiary", "attributes", "flagChain", "library", "wheelChance", "survey", "openVotes", "boundWords", "strips", "bag", "bagChances", "wheels", "recipe", "pictures", "crossTable", "chartScales", "questions", "ways", "clarify"] },
 ] as const;
 export type LabTopic = typeof LAB_GROUPS[number]["topics"][number];
 export const LAB_TOPIC_IDS = LAB_GROUPS.flatMap<LabTopic>(group => group.topics);

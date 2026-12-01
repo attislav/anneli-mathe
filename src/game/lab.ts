@@ -10,6 +10,7 @@ import { fractionBands } from "./fractionBands";
 import { portionCompare } from "./portionCompare";
 import { growingFigure } from "./growingFigure";
 import { patternRibbon } from "./patternRibbon";
+import { flagChain } from "./flagChain";
 import { attributeSort } from "./attributeSort";
 import { updateMastery } from "./adaptive";
 import { baskets, calendar, cubeModel, machine } from "./discovery";
@@ -159,6 +160,7 @@ export const LAB_TOPICS = {
   ribbon: { title:"Musterband erfinden", prompt:"Lege ein Band und finde seinen kürzesten Baustein.", skillId:"musterbausteine", generate:patternRibbon },
   exchange: { title: "Die Wechselkasse", prompt: "Wechsle denselben Betrag mit den Münzen in deiner Kasse.", skillId: "muenzenWechseln", generate: exchange },
   receipt: { title:"Stimmt der Kassenbon?", prompt:"Vergleiche Warenkorb, Preisschilder und Kassenbon.", skillId:"kassenbon", generate:receipt },
+  flagChain: {title:"Die Wimpelkette",prompt:"Ordne Tierwimpel nach Hinweisen. Welche Plätze werden möglich, wenn eine Karte wegfällt?",skillId:"wimpelOrdnen",generate:flagChain},
   attributes: { title:"Welche Eigenschaften passen?", prompt:"Sortiere Karten nach Form und Muster und zähle über zwei Felder.", skillId:"merkmaleSortieren", generate:attributeSort },
   targetSteps: { title: "Zielzahl in zwei Schritten", prompt: "Lege drei Karten und finde deinen Weg zur Zielzahl.", skillId: "zielzahlWege", generate: targetSteps },
   paperPunch: { title:"Die Lochmuster-Werkstatt", prompt:"Loche dein gefaltetes Papier und finde heraus, wo die Löcher beim Öffnen liegen.", skillId:"lochmuster", generate:paperPunch },

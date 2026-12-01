@@ -47,6 +47,7 @@ const keywords: Record<LabTopic, string> = {
   growth:"Figurenfolge Muster wachsen", ribbon:"Muster wiederholen", folds:"Falten spiegeln Symmetrie",
   tiles:"Fläche legen drehen", cubeNet:"Würfel Netz Würfelnetz faltbare Schachtel Deckel Geometrie", rollCube:"Würfel rollen drehen", cubes:"Würfel bauen Bauplan", tower:"Würfel Turm Seitenansicht",
   route:"Raster Pfeile Richtung", stairs:"Programmieren Schleife Pfeile", map:"Koordinaten Plan Legende",
+  flagChain:"Wimpel Reihenfolge Logik Hinweis Möglichkeiten ordnen kombinieren links neben Position Platz",
   attributes:"sortieren Eigenschaften Formen", library:"Bücher ausleihen Bestand", wheelChance:"fair Glücksrad Wahrscheinlichkeit",
   survey:"Umfrage Stimmen zählen", strips:"Textaufgabe Sachaufgabe Streifen", bag:"Zufall Wahrscheinlichkeit Beutel",
   wheels:"Fahrrad Dreirad kombinieren", recipe:"Kochen Zutaten Portionen", pictures:"Diagramm Stimmen Bilder",

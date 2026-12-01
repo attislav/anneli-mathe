@@ -54,6 +54,7 @@ import { GrowingFigure } from "./GrowingFigure";
 import { PatternRibbon } from "./PatternRibbon";
 import { CoinExchange } from "./CoinExchange";
 import { Receipt } from "./Receipt";
+import { FlagChain } from "./FlagChain";
 import { AttributeSort } from "./AttributeSort";
 import { TargetSteps } from "./TargetSteps";
 import { GeoBoard } from "./GeoBoard";
@@ -160,6 +161,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <CoinExchange {...props} task={task} />;
     case "receipt":
       return <Receipt {...props} task={task} />;
+    case "flag-chain":
+      return <FlagChain {...props} task={task}/>;
     case "attribute-sort":
       return <AttributeSort {...props} task={task} />;
     case "target-steps":
