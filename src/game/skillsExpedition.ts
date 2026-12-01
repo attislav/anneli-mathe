@@ -8,6 +8,7 @@ import { restPacking } from "./restPacking";
 import { scaleMap } from "./scaleMap";
 import { bagChances } from "./bagChances";
 import { crossTable } from "./crossTable";
+import { tareScale } from "./tareScale";
 import { stopwatch } from "./stopwatch";
 import { weatherDiary } from "./weatherDiary";
 import { roundedReport } from "./roundedReport";
@@ -317,4 +318,5 @@ const planSkala:Skill={id:"planSkala",title:"Orte auf Pläne mit einer anderen S
 const restPruefen:Skill={id:"restPruefen",title:"In Teilmengen dividieren und einen Rest prüfen",world:"expedition",gen:({level})=>restPacking(level)};
 const brotAnteile:Skill={id:"brotAnteile",title:"Mehrere Ganze gerecht in Hälften und Vierteln verteilen",world:"expedition",gen:({level})=>shareBread(level)};
 const schattenBauen:Skill={id:"schattenBauen",title:"Aus zwei Ansichten verschiedene Würfelbauten konstruieren",world:"expedition",gen:({level})=>shadowBuild(level)};
-export const EXPEDITION_SKILLS: Skill[] = [schattenBauen, brotAnteile, restPruefen, planSkala, stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const taraWiegen:Skill={id:"taraWiegen",title:"Leergewicht und Zutaten auf der K?chenwaage unterscheiden",world:"expedition",gen:({level})=>tareScale(level)};
+export const EXPEDITION_SKILLS: Skill[] = [taraWiegen,schattenBauen, brotAnteile, restPruefen, planSkala, stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

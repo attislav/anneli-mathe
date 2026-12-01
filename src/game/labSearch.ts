@@ -13,6 +13,7 @@ const keywords: Record<LabTopic, string> = {
   walk:"Kilometer Meter Wandern Entfernung Umleitung Weg Strecke Messrad",
   shapeFamily:"Viereck Quadrat Rechteck Raute Familie Winkel Seiten Gegenbeispiel sortieren",
   groupRates:"Preis Tarif Angebote Gruppenkurs Gruppe Kosten Geld einmalig pro Kind Euro günstiger Modellieren",
+  tareScale:"Küchenwaage Waage Tara tarieren Gramm Gewicht Masse Zutaten Schüssel Schuessel Leergewicht Inhalt",
   stopwatch:"Stoppuhr Staffel Sport Lauf Laufzeit Zeitdauer Zwischenzeit Teilstrecke Minuten Sekunden Zeitunterschied Zeitspanne",
   weatherDiary:"Wetter Temperatur Thermometer Grad Celsius kälter wärmer Wärme Erwärmung Abkühlung Tabelle Daten Messung",
   roundReport:"runden gerundet Überschlag schätzen ungefähr rund Nachbarzehner Nachbarhunderter Grenze",

@@ -32,6 +32,8 @@ Am Rechenstrand und im Labor verändern Kinder einen selbst gewählten Grundstei
 
 Bei der Wimpelkette in der Detektivstadt gilt jede Reihenfolge, die alle Hinweise erfüllt. Fällt ein Hinweis weg, untersuchen Kinder mit eigenen Probeketten, welche Plätze für ihren Wimpel möglich sind.
 
+Die Küchenwaage in Klasse 3 und im Labor lässt Kinder eine Schüssel selbst wählen und mit oder ohne Tara abwiegen. Danach vergleichen sie den Inhalt zweier Schüsseln mit unterschiedlichen Leergewichten.
+
 Im Wettertagebuch unterscheiden Kinder die höchste Mittagstemperatur von der größten Erwärmung. Aus einer weiteren Mittagsmessung und der Veränderung rekonstruieren sie den Morgenwert. Das Thema ist in Klasse 3 und im Labor zugänglich.
 
 Im Labor und auf dem Klasse-3-Pfad planen Kinder eine Fahrt mit Zug und Bus. Sie berücksichtigen den Fußweg, die Wartezeit und den Zieltermin und passen ihren eigenen Plan bei Verspätung an.

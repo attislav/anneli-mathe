@@ -38,6 +38,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if(t.format==="kilometre-walk")return JSON.stringify([t.format,t.startPost,t.middlePost,t.oldLast,t.detourLeg,t.detourFirst,t.measured]);
   if(t.format==="shape-family")return JSON.stringify([t.format,t.figures]);
   if(t.format==="group-rates")return JSON.stringify([t.format,t.rates,t.initial,t.changed]);
+  if(t.format==="tare-scale")return JSON.stringify([t.format,t.bowls,t.portion,t.difference,t.ingredient]);
   if(t.format==="stopwatch")return JSON.stringify([t.format,t.runs,t.changed,t.correctedFinish]);
   if(t.format==="weather-diary")return JSON.stringify([t.format,t.days,t.thursdayNoon,t.thursdayChange]);
   if(t.format==="rounded-report")return JSON.stringify([t.format,t.unit,t.counts,t.reported]);

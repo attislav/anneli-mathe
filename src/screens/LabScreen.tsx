@@ -63,6 +63,7 @@ const cards = {
   walk: { Icon: Route, color:"bg-sky-light" },
   shapeFamily: { Icon: Grid3X3, color:"bg-sky-light" },
   groupRates: { Icon: ShoppingBasket, color:"bg-sky-light" },
+  tareScale: { Icon: ListChecks, color:"bg-leaf-light" },
   stopwatch: { Icon: ListChecks, color:"bg-sun-light" },
   weatherDiary: { Icon: ListChecks, color:"bg-sky-light" },
   roundReport: { Icon: ListChecks, color:"bg-sky-light" },

@@ -15,6 +15,7 @@ export const ratingSkills = {
   ergaenzen1000:"Zum Hunderter oder Tausender ergänzen",
   wanderStrecken:"Kilometerpfosten lesen und eine geänderte Wegstrecke berechnen",
   gruppenTarife:"Gruppenpreise und Kinderpreise unterscheiden und für eine neue Gruppengröße vergleichen",
+  taraWiegen:"Schüsseln tarieren und das Gewicht von Zutaten bestimmen",
   stoppzeiten:"Aus Zwischenstand und Zielzeit die Dauer einer Teilstrecke berechnen und Laufzeiten vergleichen",
   wetterdaten:"Temperaturen vergleichen und fehlende Messwerte erschließen",
   rundenDeuten:"Zahlen runden, Überschläge bilden und gerundete Angaben deuten",
@@ -37,7 +38,7 @@ export const ratingSkills = {
 } as const;
 export type RatingSkill=string;
 const featuredSkills=Object.keys(ratingSkills);
-export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","spaltenPlus","spaltenMinus","malOderGeteilt","anschlussPlanen","wanderStrecken","gruppenTarife","stoppzeiten","wetterdaten","rundenDeuten","kreuztabellen","chancenVergleichen","planSkala","restPruefen","bruchstreifen","brotAnteile","schattenBauen","skalaKalibrieren"];
+export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","spaltenPlus","spaltenMinus","malOderGeteilt","anschlussPlanen","wanderStrecken","gruppenTarife","stoppzeiten","wetterdaten","rundenDeuten","kreuztabellen","chancenVergleichen","planSkala","restPruefen","bruchstreifen","brotAnteile","taraWiegen","schattenBauen","skalaKalibrieren"];
 export const gradeTwoSkills=featuredSkills.filter(id=>!gradeThreeSkills.includes(id));
 function pathIds(grade:Grade){
   return new Set(gradeWorlds(grade).flatMap(world=>world.nodes.flatMap(node=>node.skills)));

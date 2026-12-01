@@ -387,6 +387,8 @@ export const GRADE_THREE_WORLD:World={
     {id:"klasse3-bruchstreifen",kind:"lesson",title:"Gleich viel Farbe auf zwei Bändern",skills:["bruchstreifen"]},
     {id:"klasse3-fladenbrot",kind:"lesson",title:"Fladenbrote gerecht verteilen",skills:["brotAnteile"]},
     {id:"klasse3-schatten",kind:"lesson",title:"Zwei Schatten, zwei Bauten",skills:["schattenBauen"]},
+
+    {id:"klasse3-kuechenwaage",kind:"lesson",title:"Die Tarataste der Küchenwaage",skills:["taraWiegen"]},
   ],
 };
 export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;
