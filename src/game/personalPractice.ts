@@ -10,11 +10,11 @@ export const ratingTitle=(id:string)=>Object.hasOwn(ratingSkills,id)?ratingSkill
 export function personalPlan(save:SaveState,now=Date.now()):PersonalStep[] {
   const featured=save.grade===3?[...gradeThreeSkills,...gradeTwoSkills.filter(skill=>foundationSelected(save,skill))]:gradeTwoSkills;
   const since=now/1000-42*86400;
-  const observed=save.log.filter(row=>!row.p && row.t>=since && row.t<=Math.ceil(now/1000)).map(row=>row.s);
+  const observed=save.log.filter(row=>!row.p && !row.challenge && row.t>=since && row.t<=Math.ceil(now/1000)).map(row=>row.s);
   const extra=[...Object.keys(save.parentRatings),...observed].filter(id=>rateableForGrade(save.grade,id));
   const shuffled=shuffle([...new Set([...featured,...extra])]);
   const candidates=shuffled.map(skill=>{
-    const history=save.log.filter(entry=>entry.s===skill&&!entry.p);
+    const history=save.log.filter(entry=>entry.s===skill&&!entry.p&&!entry.challenge);
     const recent=history.filter(entry=>entry.t>=since && entry.t<=Math.ceil(now/1000)).slice(-6);
     const latest=recent.slice(-3);
     const latestMisses=latest.filter(entry=>entry.ok===0).length;

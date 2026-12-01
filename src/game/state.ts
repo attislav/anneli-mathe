@@ -7,7 +7,7 @@
 // später (Roadmap Phase 4) — dann wird dieses Objekt nur woanders gespeichert.
 
 import { useSyncExternalStore } from "react";
-import { START_MASTERY, type Tier } from "./adaptive";
+import { START_MASTERY, type PracticeChallenge, type Tier } from "./adaptive";
 import { STICKERS, SHOP, type CollectionGroup, type PetSpecies } from "./collection";
 import { GRADE_THREE_WORLD, gradeWorlds, type Grade, WORLDS, starNodes, type PathNode, type World } from "./worlds";
 import { pick } from "./random";
@@ -76,9 +76,9 @@ export type PaintOp = [number, number, string];
 /**
  * Eine erste Antwort. Kurz gehalten, weil es viele werden:
  * t = Zeitpunkt (Sekunden), s = Kompetenz, l = Stufe, ok = 1/0,
- * ms = Antwortzeit, p = 1 in der Übungskiste.
+ * ms = Antwortzeit, p = 1 in der Übungskiste, challenge = selbst gewählte Schwierigkeit.
  */
-export type AnswerLog = { t: number; s: string; l: number; ok: 0 | 1; ms: number; p?: 1 };
+export type AnswerLog = { t: number; s: string; l: number; ok: 0 | 1; ms: number; p?: 1; challenge?: Exclude<PracticeChallenge,"auto"> };
 export const LOG_MAX = 1500;
 
 /** Eine Aufgabe in der Übungskiste. `box` 0–2: nach 1, 3, 7 Tagen wieder dran. */

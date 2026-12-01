@@ -41,6 +41,7 @@ export function testShortLab(owner:string) {
       assert.ok(end.includes("von 1 Aufgabe") && end.includes("Noch eine neue Aufgabe zu diesem Thema") && end.includes("Anderes Thema wählen"));
     }
     const replay=round.replay();
+    assert.ok(replay);
     assert.equal(replay.count,1);assert.equal(replay.topic,topic);
     assert.equal(replay.state.task.format,task.format);
     assert.notEqual(replay.state.task.id,task.id);

@@ -1,10 +1,11 @@
+import { practiceLevel, type PracticeChallenge } from "./adaptive";
 import { LabSession } from "./lab";
 import { freshLabMaterial, materialHash } from "./freshLabMaterial";
 import { normalizeSearch } from "./labSearch";
 import { uid } from "./random";
 import { getSkill } from "./skills";
 import { activeProfileId, masteryOf, needsProfilePick, readSave } from "./state";
-import type { Format, Level, Task } from "./types";
+import type { Format, Task } from "./types";
 import { gradeWorlds, type Grade } from "./worlds";
 
 const arithmeticWords = [
@@ -43,26 +44,26 @@ export const isPathSkill=(grade:Grade,id:string)=>gradeWorlds(grade).some(w=>w.n
 
 export class PathSkillRound extends LabSession {
   private closed=false;
-  private constructor(owner:string, readonly grade:Grade, readonly skill:string, readonly size:1|5, previous?:number) {
+  private constructor(owner:string, readonly grade:Grade, readonly skill:string, readonly size:1|5, challenge:PracticeChallenge, previous?:number) {
     const history:Format[]=[];
     super(owner,size,number=>{
-      const level=Math.min(5,Math.max(1,Math.round(masteryOf(readSave(),skill)))) as Level;
+      const level=practiceLevel(masteryOf(readSave(),skill),challenge);
       const create=():Task=>({...getSkill(skill).gen({level,position:size===1?undefined:number-1,avoid:history.slice(-2)}),id:uid(),skillId:skill,level});
       const task=previous===undefined?create():freshLabMaterial(create,previous);
       history.push(task.format);
       previous=materialHash(task);
       return task;
-    });
+    },challenge);
   }
-  static start(owner:string,skill:string,size:1|5) {
+  static start(owner:string,skill:string,size:1|5,challenge:PracticeChallenge="auto") {
     const save=readSave();
     if(activeProfileId()!==owner || needsProfilePick() || !save.profile ||
       !isPathSkill(save.grade,skill)) return null;
-    return new PathSkillRound(owner,save.grade,skill,size);
+    return new PathSkillRound(owner,save.grade,skill,size,challenge);
   }
   close(){this.closed=true;}
   private current(){return !this.closed && activeProfileId()===this.owner && readSave().grade===this.grade;}
   override answer(id:string,ok:boolean,hint?:string){return this.current()?super.answer(id,ok,hint):this.state;}
   override advance(id:string){return this.current()?super.advance(id):this.state;}
-  replay(){return this.current()?new PathSkillRound(this.owner,this.grade,this.skill,this.size,materialHash(this.state.task)):null;}
+  replay(){return this.current()?new PathSkillRound(this.owner,this.grade,this.skill,this.size,this.challenge,materialHash(this.state.task)):null;}
 }

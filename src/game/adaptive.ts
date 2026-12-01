@@ -14,6 +14,12 @@
 
 import type { Level } from "./types";
 
+export type PracticeChallenge = "auto" | "easier" | "harder";
+export function practiceLevel(mastery: number, challenge: PracticeChallenge = "auto"): Level {
+  const offset = challenge === "easier" ? -1 : challenge === "harder" ? 1 : 0;
+  return Math.max(1, Math.min(5, Math.round(mastery) + offset)) as Level;
+}
+
 export const START_MASTERY = 2;
 const UP = 0.2;
 const DOWN = 0.8;

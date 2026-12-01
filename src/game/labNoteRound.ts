@@ -12,12 +12,12 @@ export function freshNoteTask(note:LabNote,generate=makeLabTask) {
 }
 export class LabNoteRound extends LabSession {
   constructor(private readonly child:string,readonly note:LabNote) {
-    super(child,1,()=>freshNoteTask(note));
+    super(child,1,()=>freshNoteTask(note),note.challenge);
   }
   finish(keep:boolean) {
     if(this.child!==activeProfileId() || this.state.status!=="done")return;
     update(save=>({...save,labNotes:save.labNotes.flatMap(n=>{
-      if(n.topic!==this.note.topic || n.level!==this.note.level || n.source!==this.note.source || n.last!==this.note.last)return [n];
+      if(n.topic!==this.note.topic || n.level!==this.note.level || n.source!==this.note.source || n.last!==this.note.last || n.challenge!==this.note.challenge)return [n];
       return keep?[{...n,last:noteHash(this.state.task)}]:[];
     })}));
   }

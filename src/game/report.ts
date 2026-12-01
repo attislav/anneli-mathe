@@ -17,6 +17,8 @@ export type SkillReport = {
   seconds: number;
   /** Durchschnittliche Stufe (1–5) der letzten Antworten. */
   level: number;
+  ratingAccuracy: number | null;
+  lastChoice?: { level:number; mode:"easier"|"harder" };
   lastDay: string;
   status: "stark" | "übt" | "hakt";
 };
@@ -42,18 +44,24 @@ export function skillReports(s: SaveState): SkillReport[] {
   const out: SkillReport[] = [];
   for (const [id, list] of by) {
     const recent = list.slice(-RECENT);
-    const before = list.slice(-2 * RECENT, -RECENT);
+    const assessed = list.filter(entry => !entry.challenge);
+    const assessedRecent = assessed.slice(-RECENT);
+    const before = assessed.slice(-2 * RECENT, -RECENT);
+    const assessedAcc = assessedRecent.length ? assessedRecent.filter(e=>e.ok).length / assessedRecent.length : 0;
+    const lastChoice = list.filter(entry=>entry.challenge).at(-1);
     const acc = recent.filter((e) => e.ok).length / recent.length;
     const prev = before.length >= 5 ? before.filter((e) => e.ok).length / before.length : null;
     const skill = getSkill(id);
-    const status = recent.length >= 8 && acc >= 0.85 ? "stark" : recent.length >= 5 && acc < 0.6 ? "hakt" : "übt";
+    const status = assessedRecent.length >= 8 && assessedAcc >= 0.85 ? "stark" : assessedRecent.length >= 5 && assessedAcc < 0.6 ? "hakt" : "übt";
     out.push({
       id,
       title: skill.title,
       world: skill.world,
       count: list.length,
       acc,
-      trend: prev === null ? null : acc - prev,
+      ratingAccuracy: assessedRecent.length ? assessedAcc : null,
+      trend: prev === null ? null : assessedAcc - prev,
+      ...(lastChoice?.challenge ? {lastChoice:{level:lastChoice.l,mode:lastChoice.challenge}} : {}),
       seconds: Math.round(median(recent.map((e) => e.ms)) / 100) / 10,
       level: recent.reduce((a, e) => a + e.l, 0) / recent.length,
       lastDay: dayOf(list[list.length - 1].t),
@@ -141,7 +149,7 @@ export function weeklyProgress(s: SaveState, weeks = 8): WeekPoint[] {
     end.setDate(end.getDate() + 7);
     const from = start.getTime() / 1000;
     const to = end.getTime() / 1000;
-    const list = s.log.filter((e) => e.t >= from && e.t < to && !e.p);
+    const list = s.log.filter((e) => e.t >= from && e.t < to && !e.p && !e.challenge);
     out.push({
       start: todayKey(start),
       label: `${start.getDate()}.${start.getMonth() + 1}.`,
@@ -157,7 +165,7 @@ export function weeklyProgress(s: SaveState, weeks = 8): WeekPoint[] {
 export function skillGrowth(s: SaveState): { id: string; title: string; from: number; to: number }[] {
   const by = new Map<string, SaveState["log"]>();
   for (const e of s.log) {
-    if (!SKILLS[e.s] || e.p) continue;
+    if (!SKILLS[e.s] || e.p || e.challenge) continue;
     by.set(e.s, [...(by.get(e.s) ?? []), e]);
   }
   const avg = (xs: SaveState["log"]) => xs.reduce((a, e) => a + e.l, 0) / xs.length;

@@ -12,7 +12,7 @@ import { growingFigure } from "./growingFigure";
 import { patternRibbon } from "./patternRibbon";
 import { flagChain } from "./flagChain";
 import { attributeSort } from "./attributeSort";
-import { updateMastery } from "./adaptive";
+import { practiceLevel, updateMastery, type PracticeChallenge } from "./adaptive";
 import { baskets, calendar, cubeModel, machine } from "./discovery";
 import { numberPairs } from "./numberPuzzles";
 import { hundredWindow } from "./hundredWindow";
@@ -194,7 +194,7 @@ export const LAB_TOPICS = {
 
 export function makeLabTask(topic: LabTopic, requestedLevel?:Level, generateOverride?:Topic["generate"]): Task {
   const { skillId, generate } = LAB_TOPICS[topic];
-  const level = requestedLevel ?? Math.min(5, Math.max(1, Math.round(masteryOf(readSave(), skillId)))) as Level;
+  const level = requestedLevel ?? practiceLevel(masteryOf(readSave(), skillId));
   return { ...(generateOverride??generate)(level), skillId, level, id: uid() };
 }
 
@@ -208,7 +208,7 @@ export class LabSession {
   state: LabState;
   private shownAt = Date.now();
 
-  constructor(protected readonly owner: string, readonly count: number, private readonly taskAt: (number: number) => Task) {
+  constructor(protected readonly owner: string, readonly count: number, private readonly taskAt: (number: number) => Task, readonly challenge: PracticeChallenge = "auto") {
     this.state = { task: taskAt(1), number: 1, status: "ask", retry: false, firstRight: 0 };
   }
 
@@ -219,10 +219,10 @@ export class LabSession {
       firstRight: firstRight + Number(!retry && correct), hint };
     if (!retry) {
       const now = Date.now();
-      const entry = { t: Math.round(now / 1000), s: task.skillId, l: task.level,
+      const entry = { ...(this.challenge === "auto" ? {} : {challenge:this.challenge}), t: Math.round(now / 1000), s: task.skillId, l: task.level,
         ok: correct ? 1 as const : 0 as const, ms: Math.max(0, Math.min(600000, now - this.shownAt)) };
       update(save => ({ ...save, log: [...save.log, entry].slice(-LOG_MAX),
-        mastery: { ...save.mastery, [task.skillId]: updateMastery(masteryOf(save, task.skillId), correct) } }));
+        mastery: this.challenge === "auto" ? { ...save.mastery, [task.skillId]: updateMastery(masteryOf(save, task.skillId), correct) } : save.mastery }));
     }
     return this.state;
   }
@@ -243,50 +243,64 @@ export class LabSession {
 }
 
 export class LabRound extends LabSession {
+  private retired = false;
+  private readonly startGrade = readSave().grade;
+  private canContinue() {
+    return !this.retired && this.owner === activeProfileId() && this.startGrade === readSave().grade;
+  }
+  close() { this.retired = true; }
+  override answer(taskId: string, correct: boolean, hint?: string) {
+    return this.canContinue() ? super.answer(taskId,correct,hint) : this.state;
+  }
+  override advance(taskId: string) {
+    return this.canContinue() ? super.advance(taskId) : this.state;
+  }
   remember(taskId:string) {
     const {task,status}=this.state;
-    if(this.owner!==activeProfileId() || taskId!==task.id || (status!=="right" && status!=="reveal"))return false;
-    const note={topic:this.topic,level:task.level,source:materialHash(task)};
+    if(!this.canContinue() || taskId!==task.id || (status!=="right" && status!=="reveal"))return false;
+    const note={topic:this.topic,level:task.level,source:materialHash(task),...(this.challenge==="auto"?{}:{challenge:this.challenge})};
     update(save=>({...save,labNotes:[...save.labNotes.filter(n=>n.topic!==this.topic),note]}));
     return true;
   }
-  constructor(readonly topic: LabTopic, owner: string, readonly size:1|5=LAB_COUNT, previous?:number) {
+  constructor(readonly topic: LabTopic, owner: string, readonly size:1|5=LAB_COUNT, previous?:number, challenge:PracticeChallenge="auto") {
     const usedBeds: import("./equalFence").BedInvestigation[]=[];
     const usedPacks: import("./repack").Packing[]=[];
     const usedOrders: import("./pencilOrders").PencilOrder[]=[];
     const usedCorners: import("./foldCorner").CornerStudy[]=[];
     const usedVotes: import("./openVotes").VoteSituation[]=[];
     super(owner, size, () => {
-      if(size===1 && previous!==undefined) return freshLabMaterial(()=>makeLabTask(topic),previous);
-      if(size===5 && topic==="pencils") return makeLabTask(topic,undefined,level=>{
+      const chosenLevel = practiceLevel(masteryOf(readSave(), LAB_TOPICS[topic].skillId), challenge);
+      const make = (generator?: Topic["generate"]) => makeLabTask(topic, chosenLevel, generator);
+      if(size===1 && previous!==undefined) return freshLabMaterial(()=>make(),previous);
+      if(size===5 && topic==="pencils") return make(level=>{
         const job=pencilOrders(level,usedOrders);
         usedOrders.push(job);
         return job;
       });
-      if(size===5 && topic==="foldCorner") return makeLabTask(topic,undefined,level=>{
+      if(size===5 && topic==="foldCorner") return make(level=>{
         const job=foldCorner(level,usedCorners);
         usedCorners.push(job);
         return job;
       });
-      if(size===5 && topic==="openVotes") return makeLabTask(topic,undefined,level=>{
+      if(size===5 && topic==="openVotes") return make(level=>{
         const job=openVotes(level,usedVotes);
         usedVotes.push(job);
         return job;
       });
-      if(size===5 && topic==="repack") return makeLabTask(topic,undefined,level=>{
+      if(size===5 && topic==="repack") return make(level=>{
         const job=repack(level,usedPacks);
         usedPacks.push(job.first);
         return job;
       });
-      if(size===5 && topic==="equalFence") return makeLabTask(topic,undefined,level=>{
+      if(size===5 && topic==="equalFence") return make(level=>{
         const job=equalFence(level,usedBeds);
         usedBeds.push(job);
         return job;
       });
-      return makeLabTask(topic);
-    });
+      return make();
+    },challenge);
   }
   replay() {
-    return new LabRound(this.topic,this.owner,this.size,this.size===1?materialHash(this.state.task):undefined);
+    return this.canContinue() ? new LabRound(this.topic,this.owner,this.size,this.size===1?materialHash(this.state.task):undefined,this.challenge) : null;
   }
 }

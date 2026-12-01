@@ -57,7 +57,7 @@ function WeakTopic({ save, report, activeProfile }: { save: SaveState; report: S
   const lesson = suggestedLesson(save, report, activeProfile);
   return (
     <li className="rounded-xl bg-white p-2.5 text-sm">
-      <div className="font-extrabold">{report.title} · {pct(report.acc)} gleich richtig</div>
+      <div className="font-extrabold">{report.title} · {pct(report.ratingAccuracy ?? report.acc)} gleich richtig{report.lastChoice?" bei der Einstufung":""}</div>
       {mistakesFor(save, report.id).map((m, i) => <div key={i} className="mt-0.5 text-ink-soft">• {m}</div>)}
       {lesson && <div className="mt-2 border-t border-mist pt-2">
         <p>In „{lesson.node.title}“ ({lesson.world}) übt {save.profile?.name ?? "dein Kind"} {lesson.node.skills.length === 1 ? "gezielt dieses Thema" : "dieses Thema zusammen mit weiteren Aufgaben"}.</p>
@@ -87,7 +87,7 @@ export function ReportScreen({ save: own }: { save: SaveState }) {
   const week = days.slice(-7).reduce((a, d) => a + d.minutes, 0);
   const maxMin = Math.max(5, ...days.map((d) => d.minutes));
   const strong = reports.filter((r) => r.status === "stark");
-  const weak = reports.filter((r) => r.status === "hakt").sort((a, b) => a.acc - b.acc);
+  const weak = reports.filter((r) => r.status === "hakt").sort((a, b) => (a.ratingAccuracy ?? a.acc) - (b.ratingAccuracy ?? b.acc));
   const weeks = weeklyProgress(save);
   const growth = skillGrowth(save);
   const withData = weeks.filter((w) => w.level !== null);
@@ -135,11 +135,12 @@ export function ReportScreen({ save: own }: { save: SaveState }) {
           <section className="mt-4 rounded-[22px] bg-white p-4">
             <h2 className="font-display text-xl font-semibold">Fortschritt über die Zeit</h2>
             <p className="text-sm text-ink-soft">
-              Die App hält die Aufgaben so schwer, dass etwa 80 % gleich klappen. Lernfortschritt zeigt sich deshalb daran, dass die <b>Stufe steigt</b> (1 = leicht, 5 = Meister).
+              Bei automatisch gewählten Stufen hält die App die Aufgaben so schwer, dass etwa 80 % gleich klappen. Lernfortschritt zeigt sich deshalb daran, dass die <b>Stufe steigt</b> (1 = leicht, 5 = Meister).
               {levelChange !== null && (levelChange > 0.15 ? ` Seit ${withData[0].label}: +${levelChange.toFixed(1)} Stufen.` : levelChange < -0.15 ? ` Seit ${withData[0].label}: ${levelChange.toFixed(1)} Stufen (oft bei neuen, schwereren Themen).` : " Die Stufe ist zuletzt ungefähr gleich geblieben.")}
             </p>
             <h3 className="mt-3 text-sm font-extrabold">Ø Stufe pro Woche</h3>
             <LevelChart weeks={weeks} />
+            {reports.some(r=>r.lastChoice)&&<p className="text-sm text-ink-soft">Selbst gewählte Stufen stehen unten beim jeweiligen Thema. Für die Fortschrittskurven zählen automatisch gewählte Aufgaben.</p>}
             <h3 className="mt-2 text-sm font-extrabold">Gleich richtig pro Woche (%)</h3>
             <AccuracyChart weeks={weeks} />
             {growth.length > 0 && (
@@ -180,7 +181,7 @@ export function ReportScreen({ save: own }: { save: SaveState }) {
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {strong.map((r) => (
                     <li key={r.id} className="rounded-full bg-white px-3 py-1 text-sm font-extrabold">
-                      {r.title} · {pct(r.acc)}
+                      {r.title} · {pct(r.ratingAccuracy ?? r.acc)}{r.lastChoice?" bei der Einstufung":""}
                     </li>
                   ))}
                 </ul>
@@ -220,6 +221,7 @@ export function ReportScreen({ save: own }: { save: SaveState }) {
                       <span className="hidden w-10 text-right text-ink-soft sm:inline">St. {r.level.toFixed(1)}</span>
                       <span className="w-10 text-right text-ink-soft">{r.count}×</span>
                       </span></summary>
+                      {r.lastChoice&&<p className="my-1 text-sm">Zuletzt selbst gewählt: {r.lastChoice.mode==="easier"?"leichter":"kniffliger"} üben auf Stufe {r.lastChoice.level} von 5. Diese Versuche zählen zur Übezeit und Trefferquote. Die Einstufung beruht auf automatisch gewählten Aufgaben.</p>}
                       <ReportPracticeChoice owner={other===null?activeProfileId():null} skill={r.id}/>
                     </details>
                   ))}
