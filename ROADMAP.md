@@ -8,7 +8,7 @@
 
 ---
 
-Die Sternen-Expedition für Klasse 3 enthält zwei weitere Stationen. Kinder berechnen Teilprodukte oder Teilquotienten, fügen sie zusammen und prüfen mit der Umkehroperation. Beide Kompetenzen erscheinen im Lernbericht und in der persönlichen Runde.
+Die Sternen-Expedition für Klasse 3 enthält zwei weitere Stationen. Kinder berechnen Teilprodukte oder Teilquotienten, fügen sie zusammen und prüfen mit der Umkehroperation. Beide Kompetenzen erscheinen im Lernbericht und in der persönlichen Runde. In der anschließenden Station „Mal oder geteilt?“ wählen Kinder eine Rechnung zu einer Geschichte, rechnen und deuten das Ergebnis als Gesamtmenge, Gruppenanzahl oder Menge je Gruppe.
 
 ## Warum der Neustart
 
@@ -430,6 +430,8 @@ In der Partnerwerkstatt bauen Kinder Zahlenrätsel mit eigenen Hinweisen. Sie pr
 Bei „Reichen unsere Plättchen?“ entscheiden Kinder mit der kleinsten und größten möglichen Menge. Nur bei offenem Ausgang wählen sie einen Deckel und prüfen danach neu. Im Zahlenwald und Labor erreichbar.
 
 Im Projekt „Unsere Murmelbahn im Test“ wählen Kinder zwei Unterlagen und messen vier Rollweiten. Sie belegen den weitesten Einzellauf und prüfen anhand des Protokolls, wo beide Läufe die Mindestweite erreichen.
+
+In der Wechselkasse im Münzhafen und Labor tauschen Kinder denselben Betrag zweimal. Wenn eine Münzsorte ausgeht, suchen sie mit dem übrigen Vorrat die kleinste passende Münzanzahl.
 
 Bei „Welche Kiste ist leichter?“ prüfen Kinder, ob zwei Wägungen bereits die Reihenfolge von drei Kisten bestimmen. Fehlt ein Vergleich, wiegen sie das passende Paar und belegen anschließend ihre Reihenfolge. In der Mess-Werkstatt und im Labor erreichbar.
 

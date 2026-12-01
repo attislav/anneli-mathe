@@ -10,6 +10,7 @@ import {findNode,GRADE_THREE_WORLD} from "../src/game/worlds";
 import {advanceTask,firstAnswer,nextTask,startRun} from "../src/lesson/engine";
 import {ProductSteps} from "../src/lesson/ProductSteps";
 import {ParentRatingsEditor} from "../src/screens/ParentRatings";
+import {PathScreen} from "../src/screens/PathScreen";
 
 type Control = {children?:ReactNode;"aria-label"?:string;disabled?:boolean;onClick?:()=>void;onChange?:(e:{target:{value:string}})=>void};
 function controls(node:ReactNode): Control[] {
@@ -83,6 +84,25 @@ function test(){
   const oldIds=["klasse3-zahlen","klasse3-zahlenstrahl","klasse3-ergaenzen","klasse3-plus","klasse3-minus","klasse3-rechnen","klasse3-pruefung"];
   assert.deepEqual(GRADE_THREE_WORLD.nodes.slice(0,7).map(n=>n.id),oldIds);
   const completed=Object.fromEntries(oldIds.map(id=>[id,{stars:[3,0,0] as [number,number,number],plays:1,fails:0}]));
+  const allIds=GRADE_THREE_WORLD.nodes.map(n=>n.id);
+  const directLink=(ids:string[])=>renderToStaticMarkup(createElement(function Entry(){
+    const save={...readSave(),nodes:Object.fromEntries(ids.map(id=>[id,completed[oldIds[0]]]))};
+    const screen=PathScreen({save,onPersonal:()=>{}});
+    return screen.props.children.find((child:ReactNode)=>isValidElement<{href?:string;children?:ReactNode[]}>(child)
+      && child.props.href?.includes("/lektion/") && Array.isArray(child.props.children)
+      && child.props.children.some(item=>isValidElement<{children?:string}>(item)
+        && (item.props.children==="Mal und geteilt"||item.props.children==="Deine Sternen-Expedition")));
+  }));
+  for(const [ids,target,label] of [
+    [[],"klasse3-mal","Mit Mal starten"],
+    [["klasse3-mal"],"klasse3-teilen","Weiter zum Teilen"],
+    [allIds.slice(0,9),"klasse3-mal-oder-geteilt","Weiter zu „Mal oder geteilt?“"],
+    [allIds.slice(7),"klasse3-zahlen","Weiter mit „Hunderter, Zehner, Einer“"],
+    [allIds,"klasse3-mal","Mal wiederholen"],
+  ] as [string[],string,string][]){
+    const link=directLink(ids);
+    assert.ok(link.includes(`?n=${target}&amp;t=0"`)&&link.includes(label),link);
+  }
   const mal=findNode("klasse3-mal",3)!,teilen=findNode("klasse3-teilen",3)!;
   assert.ok(isNodeOpen(readSave(),mal.world,mal.index)&&!isNodeOpen(readSave(),teilen.world,teilen.index));
   replaceSave({...readSave(),nodes:completed});
@@ -123,7 +143,7 @@ function test(){
     assert.equal(personal.state.task.format,"product-steps");assert.equal(personal.state.task.skillId,skill);
     personal.close();setParentRating(activeProfileId(),skill,"unknown");
   }
-  assert.equal(currentNode(readSave()),null);
+  assert.equal(currentNode(readSave())?.node.id,"klasse3-mal-oder-geteilt");
   for(const id of oldIds)assert.deepEqual(readSave().nodes[id],completed[id]);
   const editor=renderToStaticMarkup(createElement(ParentRatingsEditor,{owner:activeProfileId(),save:readSave()}));
   assert.ok(editor.includes("Zweistellige Zahlen in Teilen malnehmen")&&editor.includes("In Teilen teilen und mit Mal prüfen"));

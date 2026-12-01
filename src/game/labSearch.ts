@@ -9,7 +9,7 @@ const keywords: Record<LabTopic, string> = {
   equalFence:"Beet Garten Zaun Umfang Fläche Rechteck",
   sharedTime:"Treffen verabreden Uhr Uhrzeit Freizeit", morning:"Uhr Uhrzeit Tagesplan Pause", bus:"Uhr Uhrzeit Fahrzeit Abfahrt",
   weekly:"Woche Termin Datum", calendar:"Datum Monate Tage", shopping:"Geld einkaufen Cent bezahlen",
-  shops:"Geld Einkauf Preise sparen", receipt:"Geld Bon Kasse bezahlen", rope:"Länge Zentimeter messen",
+  shops:"Geld Einkauf Preise sparen", exchange:"Geld Münzen Cent wechseln tauschen Kasse", receipt:"Geld Bon Kasse bezahlen", rope:"Länge Zentimeter messen",
   parcels:"Gewicht Gramm Kilogramm Paket", boxes:"Waage Gewicht schwer", fence:"Umfang Meter Rand", juice:"Liter Flüssigkeit messen",
   targetSteps:"plus minus Ziel", pairs:"Zehnerfreunde ergänzen", dotWays:"Punkte zerlegen Mengen", covered:"Menge schätzen reichen",
   window:"Hunderterfeld Nachbarzahlen", detective:"Geheimzahl Zahlenrätsel", machine:"Regel Zahlenfolge",

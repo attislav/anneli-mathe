@@ -11,6 +11,7 @@ export const ratingSkills = {
   hunderter:"Hunderter, Zehner und Einer bis 1000 bestimmen",
   zahlenstrahl1000:"Zahlen bis 1000 am Zahlenstrahl finden",
   ergaenzen1000:"Zum Hunderter oder Tausender ergänzen",
+  malOderGeteilt:"Zu Geschichten die passende Mal- oder Geteiltaufgabe wählen und ausrechnen",
   teilprodukte:"Zweistellige Zahlen in Teilen malnehmen",
   teilquotienten:"In Teilen teilen und mit Mal prüfen",
   schriftPlus:"Bis 1000 in Teilschritten addieren",
@@ -18,7 +19,7 @@ export const ratingSkills = {
 } as const;
 export type RatingSkill=keyof typeof ratingSkills;
 export const ratingSkillIds=Object.keys(ratingSkills) as RatingSkill[];
-export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten"];
+export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","malOderGeteilt"];
 export const gradeTwoSkills=ratingSkillIds.filter(id=>!gradeThreeSkills.includes(id));
 export type FoundationChoices = Partial<Record<RatingSkill, boolean>>;
 export function normalizeFoundationChoices(value:unknown):FoundationChoices {

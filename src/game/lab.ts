@@ -15,6 +15,7 @@ import { numberPairs } from "./numberPuzzles";
 import { hundredWindow } from "./hundredWindow";
 import { busTable } from "./busTable";
 import { classSurvey, writeQuestion } from "./skillsDetektiv";
+import { exchange } from "./exchange";
 import { receipt } from "./receipt";
 import { shopList } from "./shopList";
 import { numberDetective } from "./numberDetective";
@@ -101,6 +102,7 @@ export const LAB_TOPICS = {
   portions: { title:"Ist eine Hälfte immer gleich groß?", prompt:"Markiere Anteile auf zwei Tafeln und vergleiche sie.", skillId:"anteileVergleichen", generate:portionCompare },
   growth: { title:"Wie wächst die Figur?", prompt:"Baue die nächste Figur und berechne eine spätere.", skillId:"figurenWachstum", generate:growingFigure },
   ribbon: { title:"Musterband erfinden", prompt:"Lege ein Band und finde seinen kürzesten Baustein.", skillId:"musterbausteine", generate:patternRibbon },
+  exchange: { title: "Die Wechselkasse", prompt: "Wechsle denselben Betrag mit den Münzen in deiner Kasse.", skillId: "muenzenWechseln", generate: exchange },
   receipt: { title:"Stimmt der Kassenbon?", prompt:"Vergleiche Warenkorb, Preisschilder und Kassenbon.", skillId:"kassenbon", generate:receipt },
   attributes: { title:"Welche Eigenschaften passen?", prompt:"Sortiere Karten nach Form und Muster und zähle über zwei Felder.", skillId:"merkmaleSortieren", generate:attributeSort },
   targetSteps: { title: "Zielzahl in zwei Schritten", prompt: "Lege drei Karten und finde deinen Weg zur Zielzahl.", skillId: "zielzahlWege", generate: targetSteps },

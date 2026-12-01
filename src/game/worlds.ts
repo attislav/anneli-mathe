@@ -148,7 +148,7 @@ export const WORLDS: World[] = [
       { id: "hafen-7", kind: "lesson", title: "Einkaufen", skills: ["einkaufen"] },
       { id: "hafen-8", kind: "review", title: "Gemischt", skills: ["geldZaehlen", "geldLegen", "euroCent", "geldVergleichen", "einkaufen"] },
       round2("hafen-9", "Geld zählen 2", ["geldZaehlen"]),
-      round2("hafen-10", "Geld legen 2", ["geldLegen"]),
+      round2("hafen-10", "Geld legen und Münzen wechseln", ["geldLegen", "muenzenWechseln"]),
       chest("hafen-11"),
       round2("hafen-12", "Euro und Cent 2", ["euroCent"]),
       round2("hafen-13", "Was ist mehr? 2", ["geldVergleichen"]),
@@ -370,6 +370,7 @@ export const GRADE_THREE_WORLD:World={
     {id:"klasse3-pruefung",kind:"review",title:"Meine Rechenwege bis 1000",skills:["hunderter","zahlenstrahl1000","schriftPlus","schriftMinus"]},
     {id:"klasse3-mal",kind:"lesson",title:"Halbschriftlich multiplizieren",skills:["teilprodukte"]},
     {id:"klasse3-teilen",kind:"lesson",title:"In Teilen teilen und mit Mal prüfen",skills:["teilquotienten"]},
+    {id:"klasse3-mal-oder-geteilt",kind:"lesson",title:"Mal oder geteilt?",skills:["malOderGeteilt"]},
   ],
 };
 export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;

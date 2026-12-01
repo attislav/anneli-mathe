@@ -30,6 +30,7 @@ export type PortionTask = TaskBase & { format:"portion-compare"; boards:PortionB
 export type GrowthTask = TaskBase & { format:"growing-figure"; family:import("./growingFigure").Family; start:number; target:number };
 export type RibbonTask = TaskBase & { format:"pattern-ribbon"; palette:number[]; min:number; max:number; offset:number };
 export type ReceiptRow = { id:number; quantity:number; price:number };
+export type CoinExchangeTask = TaskBase & { format: "coin-exchange"; target: number; stock: import("./exchange").CoinRoll[] };
 export type ReceiptTask = TaskBase & { format:"receipt"; items:ReceiptRow[]; printed:ReceiptRow[] };
 export type AttributeCard = { id:number; shape:"Kreis"|"Quadrat"|"Dreieck"; pattern:"plain"|"dots"|"stripes" };
 export type AttributeTask = TaskBase & { format:"attribute-sort"; cards:AttributeCard[]; shape:AttributeCard["shape"]; pattern:"dots"|"stripes"; countBy:"shape"|"pattern" };
@@ -119,6 +120,7 @@ export type TwoStepTask = TaskBase & {
 
 export type StoryMathTask = TaskBase & {
   format: "story-math";
+  arithmeticHint?: string;
   options: string[];
   calculation: string;
   answer: number;
@@ -277,7 +279,7 @@ export type ClockSetTask = TaskBase & {
   step: 5 | 15 | 30 | 60;
 };
 
-export type Task = DrawRouteTask | RouteTurnTask | VoteChartTask | DecisionTask | CodeTask | TheaterTask | MarbleTask | ReadingTask | SharedTimeTask | StairTask | FairWheelTask | LibraryTask | CounterTask | BoxOrderTask | RollCubeTask | DotWaysTask | PortionTask | GrowthTask | RibbonTask | ReceiptTask | AttributeTask | TargetStepsTask | GeoBoardTask | StripStoryTask | ProductTask | WrittenTask | CornerTask | ComparisonTask | DivisionMeaningTask | LineEstimateTask | FoldTask | BagTask | SwapTask | ParcelTask | PencilTask | OpenVoteTask | RepackTask | EqualFenceTask | FenceTask | WheelTask | GroupRecipeTask | PictogramTask | WeeklyTask | BalanceTask | RemainderTask | ClarifyTask | FamilyTask | TowerTask | JuiceTask | SiteMapTask | TwoWaysTask | WayTableTask | ParityTask | MorningTask | ChocolateTask | DetectiveTask | ShopListTask | WriteQuestionTask | SplitTask | RopeTask | ViewpointTask | PacketTask | TileTask | SnackTask | SurveyTask | BusTask | HundredWindowTask | StripTask | MachineTask | CubeTask | EstimateTask | BasketTask | CalendarTask | GridRouteTask | DigitBuildTask | PairTask | RuleTask | TwoStepTask | StoryMathTask | JumpTask | ExchangeTask | ArrayTask | ChoiceTask | InputTask | TensOnesTask | WallTask | NumberLineTask | CompareTask | MoneyBuildTask | ShareTask | ClockSetTask | MirrorTask | PatternTask | RulerTask | BarBuildTask;
+export type Task = DrawRouteTask | RouteTurnTask | VoteChartTask | DecisionTask | CodeTask | TheaterTask | MarbleTask | ReadingTask | SharedTimeTask | StairTask | FairWheelTask | LibraryTask | CounterTask | BoxOrderTask | RollCubeTask | DotWaysTask | PortionTask | GrowthTask | RibbonTask | CoinExchangeTask | ReceiptTask | AttributeTask | TargetStepsTask | GeoBoardTask | StripStoryTask | ProductTask | WrittenTask | CornerTask | ComparisonTask | DivisionMeaningTask | LineEstimateTask | FoldTask | BagTask | SwapTask | ParcelTask | PencilTask | OpenVoteTask | RepackTask | EqualFenceTask | FenceTask | WheelTask | GroupRecipeTask | PictogramTask | WeeklyTask | BalanceTask | RemainderTask | ClarifyTask | FamilyTask | TowerTask | JuiceTask | SiteMapTask | TwoWaysTask | WayTableTask | ParityTask | MorningTask | ChocolateTask | DetectiveTask | ShopListTask | WriteQuestionTask | SplitTask | RopeTask | ViewpointTask | PacketTask | TileTask | SnackTask | SurveyTask | BusTask | HundredWindowTask | StripTask | MachineTask | CubeTask | EstimateTask | BasketTask | CalendarTask | GridRouteTask | DigitBuildTask | PairTask | RuleTask | TwoStepTask | StoryMathTask | JumpTask | ExchangeTask | ArrayTask | ChoiceTask | InputTask | TensOnesTask | WallTask | NumberLineTask | CompareTask | MoneyBuildTask | ShareTask | ClockSetTask | MirrorTask | PatternTask | RulerTask | BarBuildTask;
 
 /** `Omit`, das über jede Variante einer Union einzeln läuft. */
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;

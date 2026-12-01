@@ -113,11 +113,11 @@ export function nextTask(run: Run, solvedTask?: Task): Task {
   const [a, b] = run.formats.slice(-2);
   // Zweimal dasselbe Format hintereinander → jetzt bitte etwas anderes.
   const avoid = a && a === b ? [a] : [];
-  return generateTask(skillId, level, avoid);
+  return generateTask(skillId, level, avoid,run.done);
 }
 
-function generateTask(skillId: string, level: Level, avoid: Format[]): Task {
-  const draft = getSkill(skillId).gen({ level, avoid });
+function generateTask(skillId: string, level: Level, avoid: Format[],position?:number): Task {
+  const draft = getSkill(skillId).gen({ level, avoid,position });
   return { ...draft, id: uid(), skillId, level } as Task;
 }
 

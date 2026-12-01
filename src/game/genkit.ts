@@ -17,6 +17,8 @@ export type GenCtx = {
   level: Level;
   /** Formate, die gerade zu oft dran waren — wenn möglich vermeiden. */
   avoid: Format[];
+  /** Platz in der Lektion, damit unterschiedliche Aufgabenarten vorkommen. */
+  position?:number;
 };
 
 export type Skill = {

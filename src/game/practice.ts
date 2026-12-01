@@ -63,6 +63,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if (t.format === "portion-compare") return JSON.stringify([t.format,t.boards]);
   if (t.format === "growing-figure") return JSON.stringify([t.format,t.family,t.start,t.target]);
   if (t.format === "pattern-ribbon") return JSON.stringify([t.format,[...t.palette].sort(),t.min,t.max,t.offset]);
+  if (t.format === "coin-exchange") return JSON.stringify([t.format, t.target, t.stock]);
   if (t.format === "receipt") return JSON.stringify([t.format,...[t.items,t.printed].map(rows=>[...rows].sort((a,b)=>a.id-b.id))]);
   if (t.format === "attribute-sort") return JSON.stringify([t.format,t.shape,t.pattern,t.countBy,t.cards.map(c=>[c.shape,c.pattern].join("/")).sort()]);
   if (t.format === "target-steps") return JSON.stringify([t.format,[...t.cards].sort((a,b)=>a-b),t.target,t.limit]);

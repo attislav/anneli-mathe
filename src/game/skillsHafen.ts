@@ -5,6 +5,7 @@
 // ganze Euro, damit die Zahlentastatur reicht.
 
 import { baskets } from "./discovery";
+import { exchange } from "./exchange";
 import { receipt } from "./receipt";
 import { shopList } from "./shopList";
 import type { CompareTask, TaskDraft } from "./types";
@@ -246,5 +247,6 @@ const geldVergleichen: Skill = {
   },
 };
 
+const muenzenWechseln: Skill = { id: "muenzenWechseln", title: "Münzen mit begrenztem Vorrat wechseln", world: "hafen", gen: ({level}) => exchange(level) };
 const kassenbon:Skill={ id:"kassenbon", title:"Einen Kassenbon prüfen", world:"hafen", gen:({level})=>receipt(level) };
-export const HAFEN_SKILLS: Skill[] = [kassenbon, geldZaehlen, geldLegen, euroCent, einkaufen, geldVergleichen];
+export const HAFEN_SKILLS: Skill[] = [muenzenWechseln, kassenbon, geldZaehlen, geldLegen, euroCent, einkaufen, geldVergleichen];

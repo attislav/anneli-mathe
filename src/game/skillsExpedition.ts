@@ -3,6 +3,7 @@
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
 import type { TaskDraft } from "./types";
+import { groupStory,storyKinds } from "./groupStories";
 import { productSteps } from "./productSteps";
 import { writtenSteps } from "./writtenSteps";
 import { chance, pick, randInt, shuffle } from "./random";
@@ -281,4 +282,8 @@ const schriftPlus:Skill={id:"schriftPlus",title:"Halbschriftlich addieren bis 10
 const schriftMinus:Skill={id:"schriftMinus",title:"Halbschriftlich subtrahieren bis 1000",world:"expedition",gen:({level})=>writtenSteps(level,true)};
 const teilprodukte:Skill={id:"teilprodukte",title:"Mit Teilprodukten multiplizieren",world:"expedition",gen:({level})=>productSteps(level,false)};
 const teilquotienten:Skill={id:"teilquotienten",title:"In Teilen dividieren und mit Mal prüfen",world:"expedition",gen:({level})=>productSteps(level,true)};
-export const EXPEDITION_SKILLS: Skill[] = [teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const malOderGeteilt: Skill = {
+  id:"malOderGeteilt",title:"Mal oder geteilt in Sachaufgaben",world:"expedition",
+  gen:({level,position})=>groupStory(level,position===undefined?undefined:storyKinds[position%storyKinds.length]),
+};
+export const EXPEDITION_SKILLS: Skill[] = [malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

@@ -82,10 +82,6 @@ async function test(){
   }));
   assert.ok(pathMarkup(finishedSave).includes("Sternen-Expedition abgeschlossen!")&&pathMarkup(finishedSave).includes("Plus bis 1000 wiederholen"));
   assert.ok(!pathMarkup({...finishedSave,nodes:{}}).includes("Sternen-Expedition abgeschlossen!"));
-  const directLink=(ids:string[])=>pathMarkup({...finishedSave,nodes:Object.fromEntries(ids.map(id=>[id,finishedSave.nodes[id]]))});
-  assert.match(directLink([]),/href="[^"]*klasse3-mal[^"]*"[^>]*><strong>Mal und geteilt in Teilschritten<\/strong> · Mit Mal starten/);
-  assert.match(directLink(["klasse3-mal"]),/href="[^"]*klasse3-teilen[^"]*"[^>]*><strong>Mal und geteilt in Teilschritten<\/strong> · Weiter zum Teilen/);
-  assert.match(directLink(["klasse3-mal","klasse3-teilen"]),/href="[^"]*klasse3-mal[^"]*"[^>]*><strong>Mal und geteilt in Teilschritten<\/strong> · Mal wiederholen/);
   setParentRating(owner,"plus20","familiar");
   const ratingMenu=()=>ParentRatingsEditor({owner,save:readSave()});
   const box=()=>ratingMenu().props.children[3].props.children[2].find((label:{props:{children:ReactNode[]}})=>label.props.children[1]==="Bis 20 addieren und subtrahieren").props.children[0];

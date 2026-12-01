@@ -47,6 +47,7 @@ import { DotWays } from "./DotWays";
 import { PortionCompare } from "./PortionCompare";
 import { GrowingFigure } from "./GrowingFigure";
 import { PatternRibbon } from "./PatternRibbon";
+import { CoinExchange } from "./CoinExchange";
 import { Receipt } from "./Receipt";
 import { AttributeSort } from "./AttributeSort";
 import { TargetSteps } from "./TargetSteps";
@@ -123,6 +124,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <GrowingFigure {...props} task={task} />;
     case "pattern-ribbon":
       return <PatternRibbon {...props} task={task} />;
+    case "coin-exchange":
+      return <CoinExchange {...props} task={task} />;
     case "receipt":
       return <Receipt {...props} task={task} />;
     case "attribute-sort":
@@ -317,6 +320,10 @@ function StoryMathView({ task, status, onAnswer }: FormatProps<Extract<Task, { f
   const [calculation, setCalculation] = useState("");
   const [value, setValue] = useState("");
   const locked = status !== "ask";
+  if (status==="right"||status==="reveal") return <div className={`${card} p-5 text-center`}>
+    <p className="font-display text-xl">{status==="right"?"Dein Rechenweg":"So geht es"}</p>
+    <p className="mt-2">{task.solution}</p>
+  </div>;
   if (!calculation) return <div className="grid gap-3">
     <p className="text-center text-lg font-bold">Welche Rechnung passt zur Frage?</p>
     {task.options.map(option => <Button key={option} tone="white" disabled={locked} onClick={() => {
@@ -331,7 +338,7 @@ function StoryMathView({ task, status, onAnswer }: FormatProps<Extract<Task, { f
       {task.unit && <p className="mt-2">{value || "?"} {task.unit}</p>}
     </div>
     <NumPad value={value} onChange={setValue} disabled={locked} onOk={() => onAnswer(Number(value) === task.answer,
-      `Deine Rechnung passt. Prüfe noch einmal, wie viel ${calculation} ergibt.`)} />
+      task.arithmeticHint ?? `Deine Rechnung passt. Prüfe noch einmal, wie viel ${calculation} ergibt.`)} />
   </div>;
 }
 
