@@ -35,6 +35,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if (t.format === "tile-floor") return JSON.stringify([t.skillId, t.format, t.width, t.height, t.example]);
   if (t.format === "class-survey") return JSON.stringify([t.skillId, t.format, t.categories, t.votes, t.target, t.compare]);
   if(t.format==="kilometre-walk")return JSON.stringify([t.format,t.startPost,t.middlePost,t.oldLast,t.detourLeg,t.detourFirst,t.measured]);
+  if(t.format==="shape-family")return JSON.stringify([t.format,t.figures]);
   if(t.format==="reverse-chain")return JSON.stringify([t.format,t.machines,t.start,t.newStart]);
   if(t.format==="calibrate-scale")return JSON.stringify([t.format,t.unit,t.start,t.step,t.intervals,t.left,t.right,t.missing,t.pointer]);
   if(t.format==="chart-scales")return JSON.stringify([t.format,t.charts,t.target]);

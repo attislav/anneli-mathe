@@ -1,5 +1,6 @@
 // Welt 8 · Formen-Ozean — Formen, Körper, Spiegeln, Muster.
 
+import { shapeFamily } from "./shapeFamily";
 import { stairProgram } from "./stairProgram";
 import { cubeNet } from "./cubeNet";
 import { rollCube } from "./rollCube";
@@ -232,4 +233,5 @@ const wuerfelKippen:Skill={ id:"wuerfelKippen", title:"Würfeldrehungen vorstell
 const schleifen:Skill={ id:"schleifen", title:"Wege mit Wiederholungen beschreiben", world:"ozean", gen:({level})=>stairProgram(level) };
 const winkelPruefen: Skill = { id: "winkelPruefen", title: "Rechte Winkel mit einer Falt-Ecke prüfen", world: "ozean", gen: ({ level }) => foldCorner(level) };
 
-export const OZEAN_SKILLS: Skill[] = [wuerfelNetze, winkelPruefen, schleifen, wuerfelKippen, figurenWachstum, musterbausteine, figurenSpannen, formen, formenZaehlen, spiegeln, muster, koerper, rasterwege, flaechenLegen, standpunkte, lageplan, umbauplan];
+const viereckFamilien:Skill={id:"viereckFamilien",title:"Quadrate als besondere Rechtecke erkennen",world:"ozean",gen:({level})=>shapeFamily(level)};
+export const OZEAN_SKILLS: Skill[] = [viereckFamilien, wuerfelNetze, winkelPruefen, schleifen, wuerfelKippen, figurenWachstum, musterbausteine, figurenSpannen, formen, formenZaehlen, spiegeln, muster, koerper, rasterwege, flaechenLegen, standpunkte, lageplan, umbauplan];

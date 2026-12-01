@@ -15,6 +15,7 @@ import { baskets, calendar, cubeModel, machine } from "./discovery";
 import { numberPairs } from "./numberPuzzles";
 import { hundredWindow } from "./hundredWindow";
 import { kilometreWalk } from "./kilometreWalk";
+import { shapeFamily } from "./shapeFamily";
 import { reverseChain } from "./reverseChain";
 import { columnMath } from "./columnMath";
 import { calibrateScale } from "./calibrateScale";
@@ -82,6 +83,7 @@ export const LAB_TOPICS = {
   tiles: { title: "Fliesenatelier", prompt: "Drehe die Steine und fülle die Fläche.", skillId: "flaechenLegen", generate: tileFloor },
   survey: { title: "Klassenumfrage", prompt: "Sortiere Stimmen und lies die Strichliste.", skillId: "strichliste", generate: classSurvey },
   walk: {title:"Wandern mit Kilometerpfosten",prompt:"Lies Kilometerpfosten und finde das fehlende Stück einer Umleitung.",skillId:"wanderStrecken",generate:kilometreWalk},
+  shapeFamily: {title:"Gehört das Quadrat zur Rechteck-Familie?",prompt:"Prüfe Ecken und Seiten. Finde ein Rechteck, das kein Quadrat ist.",skillId:"viereckFamilien",generate:shapeFamily},
   reverseChain: {title:"Rechenketten rückwärts",prompt:"Mache die Maschinen rückgängig und finde die Startzahl.",skillId:"kettenUmkehren",generate:reverseChain},
   columnAdd: {title:"Stellenwerkstatt: schriftlich addieren",prompt:"Ordne die Ziffern und bündle in jeder Spalte.",skillId:"spaltenPlus",generate:level=>columnMath(level,false)},
   columnSubtract: {title:"Stellenwerkstatt: schriftlich subtrahieren",prompt:"Tausche bei Bedarf einen Hunderter oder Zehner und rechne spaltenweise.",skillId:"spaltenMinus",generate:level=>columnMath(level,true)},

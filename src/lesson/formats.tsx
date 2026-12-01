@@ -65,6 +65,7 @@ import { EqualFence } from "./EqualFence";
 import { GardenFence } from "./GardenFence";
 import { WheelOrders } from "./WheelOrders";
 import { KilometreWalk } from "./KilometreWalk";
+import { ShapeFamily } from "./ShapeFamily";
 import { ReverseChain } from "./ReverseChain";
 import { Calibration } from "./Calibration";
 import { ChartScales } from "./ChartScales";
@@ -231,6 +232,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <ClassSurvey {...props} task={task} />;
     case "kilometre-walk":
       return <KilometreWalk {...props} task={task}/>;
+    case "shape-family":
+      return <ShapeFamily {...props} task={task}/>;
     case "reverse-chain":
       return <ReverseChain {...props} task={task}/>;
     case "calibrate-scale":

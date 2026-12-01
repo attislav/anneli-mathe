@@ -251,7 +251,7 @@ export const WORLDS: World[] = [
     theme: { ground: "#E3F7FA", band: "#1C9AAE", bandShade: "#137585", deco: "#9BE3EC", decoDark: "#5CC6D6" },
     boss: { name: "Krake Kringel", color: "#FF5D9E", shade: "#C93B77" },
     nodes: [
-      { id: "ozean-1", kind: "lesson", title: "Formen erkennen", skills: ["formen"] },
+      { id: "ozean-1", kind: "lesson", title: "Formen erkennen", skills: ["formen", "viereckFamilien"] },
       { id: "ozean-2", kind: "lesson", title: "Formen zählen und legen", skills: ["formenZaehlen", "flaechenLegen", "figurenSpannen", "winkelPruefen"] },
       { id: "ozean-3", kind: "trick", title: "Spiegeln", skills: ["spiegeln"] },
       chest("ozean-4", "qualle"),
@@ -259,7 +259,7 @@ export const WORLDS: World[] = [
       { id: "ozean-6", kind: "lesson", title: "Körper", skills: ["koerper"] },
       { id: "ozean-7", kind: "lesson", title: "Wege und Blickrichtungen", skills: ["rasterwege", "schleifen", "spiegeln", "muster", "standpunkte", "lageplan"] },
       { id: "ozean-8", kind: "review", title: "Gemischt", skills: ["formen", "formenZaehlen", "spiegeln", "muster", "koerper", "rasterwege", "flaechenLegen"] },
-      round2("ozean-9", "Formen erkennen 2", ["formen"]),
+      round2("ozean-9", "Formen erkennen 2", ["formen", "viereckFamilien"]),
       round2("ozean-10", "Spiegeln 2", ["spiegeln"]),
       chest("ozean-11"),
       round2("ozean-12", "Formen zählen und legen 2", ["formenZaehlen", "flaechenLegen"]),
