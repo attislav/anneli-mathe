@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SCHOOL_PATH, SchoolRound } from "@/game/schoolAssignment";
 import { ReportPracticeRound } from "@/game/reportPractice";
 import { LAB_GROUPS } from "@/game/schoolSelection";
+import { TopicLink, TopicStartLink } from "./TopicLink";
 import { ChartNoAxesColumn, Blocks, BusFront, CalendarDays, Check, Cpu, FlaskConical, Grid3X3, ListChecks, Route, ShoppingBasket, SquarePlus, X } from "lucide-react";
 import { LAB_TOPICS, LabRound, type LabTopic } from "@/game/lab";
 import { TheaterRound } from "@/game/classTheater";
@@ -204,11 +205,11 @@ export function LabMenu({ owner, topics, notes=[] }: { owner: string; topics: La
       {group.topics.map(topic => {
         const { Icon, color } = cards[topic];
         const { title, prompt } = LAB_TOPICS[topic];
-        return <button key={topic} onClick={() => start(topic,size)}
+        return <TopicStartLink key={topic} topic={topic} onStart={() => start(topic,size)}
           className="grid content-start justify-items-start gap-1 rounded-3xl bg-white p-4 text-left shadow-[0_4px_0_#dedbed] focus-visible:outline-4">
           <span className={`mb-1 rounded-2xl p-2.5 ${color}`}><Icon aria-hidden size={28} /></span>
           <span className="font-display text-xl">{title}</span><span className="text-sm text-ink-soft">{prompt}</span>
-        </button>;
+        </TopicStartLink>;
       })}
       </div>
     </section>
@@ -260,6 +261,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
       {[...school.results].map(([topic, right]) => <li key={topic}>{LAB_TOPICS[topic].title}: {right} von 2 beim ersten Versuch</li>)}
     </ul>}
     <p>{title} · {firstRight} von {round.count} {round.count===1?"Aufgabe":"Aufgaben"} gleich beim ersten Versuch gelöst.</p>
+    {round instanceof LabRound && <TopicLink topic={round.topic}/>}
     {round instanceof LearningRound && <ThinkFurther key={round.id} item={thinkFurther(round)}/>}
     {round instanceof ReportPracticeRound ? <Button onClick={onBack}>Zum Mathe-Labor</Button> :
       round instanceof LabNoteRound ? <><Button onClick={()=>{round.finish(true);onBack();}}>Auf meinem Merkzettel behalten</Button>

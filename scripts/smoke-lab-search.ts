@@ -6,6 +6,7 @@ import { findLabTopics, suggestedTerms } from "../src/game/labSearch";
 import { LAB_TOPIC_IDS } from "../src/game/schoolSelection";
 import { LabSearch, SearchHit } from "../src/screens/LabSearch";
 import { LabActivity, LabMenu } from "../src/screens/LabScreen";
+import { topicFromLink, topicHref } from "../src/game/topicLink";
 
 function findButton(node:ReactNode, label:string): (()=>void) | undefined {
   if (Array.isArray(node)) return node.map(child=>findButton(child,label)).find(Boolean);
@@ -16,6 +17,8 @@ function findButton(node:ReactNode, label:string): (()=>void) | undefined {
 
 export function testLabSearch(owner:string) {
   for(const topic of LAB_TOPIC_IDS) assert.equal(findLabTopics(LAB_TOPICS[topic].title)[0],topic);
+  for(const topic of LAB_TOPIC_IDS) assert.equal(topicFromLink(new URL(topicHref(topic),"https://app.test").searchParams.get("t")),topic);
+  assert.equal(topicFromLink("toString"),undefined);
   for(const term of suggestedTerms) assert.ok(findLabTopics(term).length,term);
   assert.equal(findLabTopics("Treffen")[0],"sharedTime");
   assert.ok(findLabTopics("Uhr").includes("morning"));
@@ -45,7 +48,8 @@ export function testLabSearch(owner:string) {
         case 2: {
           const [topic]=findLabTopics(menu.props.query);
           const hit=SearchHit({topic,size:menu.props.size,start:menu.props.start});
-          hit.props.onClick();break;
+          checkMarkup.push(()=>assert.ok(renderToStaticMarkup(hit).includes(topicHref(topic))));
+          hit.props.onStart();break;
         }
         case 3: {
           assert.equal(menu.type,LabActivity);

@@ -1,5 +1,6 @@
 import { LAB_TOPICS, type LabTopic } from "@/game/lab";
 import { findLabTopics, suggestedTerms } from "@/game/labSearch";
+import { TopicStartLink } from "./TopicLink";
 
 export function RoundSize({size, onChange}: {size:1|5; onChange:(size:1|5)=>void}) {
   return <fieldset className="mb-2 flex flex-wrap gap-2"><legend className="text-sm font-bold">Umfang für die Einzelthemen</legend>
@@ -8,8 +9,8 @@ export function RoundSize({size, onChange}: {size:1|5; onChange:(size:1|5)=>void
       {n===1?"Eine Aufgabe":"Fünf Aufgaben"}</label>)}</fieldset>;
 }
 export function SearchHit({topic, size, start}: {topic:LabTopic; size:1|5; start:(topic:LabTopic,size:1|5)=>void}) {
-  return <button type="button" className="grid w-full gap-1 rounded-2xl bg-white p-3 text-left" onClick={()=>start(topic,size)}>
-    <strong>{LAB_TOPICS[topic].title}</strong><span>{LAB_TOPICS[topic].prompt}</span></button>;
+  return <TopicStartLink topic={topic} className="grid w-full gap-1 rounded-2xl bg-white p-3 text-left" onStart={()=>start(topic,size)}>
+    <strong>{LAB_TOPICS[topic].title}</strong><span>{LAB_TOPICS[topic].prompt}</span></TopicStartLink>;
 }
 export function LabSearch({query, setQuery, size, setSize, start, back}: {
   query:string; setQuery:(value:string)=>void; size:1|5; setSize:(size:1|5)=>void;
