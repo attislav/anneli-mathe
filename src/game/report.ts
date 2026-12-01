@@ -2,7 +2,7 @@
 
 import { getSkill, SKILLS } from "./skills";
 import { isNodeOpen, todayKey, type SaveState } from "./state";
-import { WORLDS } from "./worlds";
+import { gradeWorlds, WORLDS } from "./worlds";
 
 export type SkillReport = {
   id: string;
@@ -67,7 +67,7 @@ export function skillReports(s: SaveState): SkillReport[] {
 /** Bei gleichem Themenumfang die frühere Lektion auf dem Pfad bevorzugen. */
 export function suggestedLesson(save: SaveState, report: SkillReport, activeProfile: boolean) {
   if (report.status !== "hakt") return null;
-  const world = WORLDS.find(w => w.id === report.world);
+  const world = gradeWorlds(save.grade).find(w => w.id === report.world);
   if (!world) return null;
   const [node] = world.nodes.filter((n, index) =>
     n.kind === "lesson" && n.skills.includes(report.id) && isNodeOpen(save, world, index)

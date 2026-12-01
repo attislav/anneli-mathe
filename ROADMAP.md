@@ -393,6 +393,8 @@ Auf dem persönlichen Merkzettel können Kinder nach einer Laboraufgabe Thema un
 
 Für alle Einzelthemen lässt sich im Labor eine kurze Runde mit einer Aufgabe wählen. Voreingestellt sind fünf Aufgaben. Nach der kurzen Runde können Kinder direkt eine neue Aufgabe zum selben Thema starten.
 
+Klasse 3 startet direkt in der Sternen-Expedition mit einem eigenen Pfad bis 1000. Beim halbschriftlichen Addieren und Subtrahieren wählen Kinder die Reihenfolge ihrer Teilzahlen und rechnen jeden Zwischenstand selbst. Anschließend übertragen sie ihren Weg auf einen neuen Startwert. Die Klassenwahl im Onboarding und in der Eltern-Ecke gilt pro Kind. Beim Wechsel bleiben die Fortschritte beider Pfade erhalten.
+
 „Für mich üben“ startet am Lernpfad eine persönliche Dreier-Runde. Einstieg, Übungsaufgabe und Entdeckung berücksichtigen die freiwillige, änderbare Einschätzung in der Eltern-Ecke und die bisherigen ersten Antworten des aktiven Kindes. Jede Aufgabe nennt ihren Auswahlgrund.
 
 Im Formen-Ozean und Labor prüfen Kinder Innenwinkel mit einer Falt-Ecke. Nach der Papierprobe an selbst gewählter Ecke markieren sie in einer zweiten Figur alle rechten Winkel. Die Figuren wechseln Größe und Ausrichtung.

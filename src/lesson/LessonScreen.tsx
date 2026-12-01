@@ -10,7 +10,7 @@ import { Lightbulb, Volume2, X } from "lucide-react";
 import { starsFor, type Tier } from "@/game/adaptive";
 import { petStage } from "@/game/collection";
 import { getSkill } from "@/game/skills";
-import { bestStars, lessonRewards, levelInfo, logAnswer, readSave, recordLesson, type Reward, type SaveState } from "@/game/state";
+import { activeProfileId, isNodeOpen, tierOpen, bestStars, lessonRewards, levelInfo, logAnswer, readSave, recordLesson, type Reward, type SaveState } from "@/game/state";
 import { sfx } from "@/game/sound";
 import { stopSpeaking } from "@/game/speech";
 import { canRead, canReadText, readTask, readText, stopReading } from "@/game/taskVoice";
@@ -40,8 +40,9 @@ export function LessonScreen({ save, nodeId, tier }: { save: SaveState; nodeId: 
   // Normale Lektionen bei jedem Render suchen (die Adresse kann beim Laden kurz leer sein).
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const practice = useMemo(() => (nodeId === PRACTICE_ID ? practiceNode(save) : null), [nodeId]);
-  const found = nodeId === PRACTICE_ID ? practice : nodeId ? findNode(nodeId) : null;
-  const missing = !found || found.node.kind === "chest";
+  const found = nodeId === PRACTICE_ID ? practice : nodeId ? findNode(nodeId,save.grade) : null;
+  const locked=!!found&&nodeId.startsWith("klasse3-")&&(!isNodeOpen(save,found.world,found.world.nodes.indexOf(found.node))||!tierOpen(save,nodeId,tier));
+  const missing = !found || found.node.kind === "chest" || locked;
 
   // Keine Sackgasse: z. B. nach „Zurück" in eine schon geleerte Übungskiste.
   useEffect(() => {
@@ -51,10 +52,10 @@ export function LessonScreen({ save, nodeId, tier }: { save: SaveState; nodeId: 
   }, [missing, nodeId, router]);
 
   if (!nodeId) return <Splash />;
-  if (!found || found.node.kind === "chest") {
+  if (!found || found.node.kind === "chest" || locked) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
-        <p className="font-display text-2xl">{nodeId === PRACTICE_ID ? "Die Übungskiste ist leer – super!" : "Diese Lektion gibt es nicht."}</p>
+        <p className="font-display text-2xl">{locked ? "Diese Station öffnet sich nach der vorherigen Lektion oder Stufe." : nodeId === PRACTICE_ID ? "Die Übungskiste ist leer – super!" : "Diese Lektion gibt es nicht."}</p>
         <LinkButton href="/">Zum Pfad</LinkButton>
       </main>
     );
@@ -68,6 +69,8 @@ function Replayable(props: { save: SaveState; node: PathNode; world: World; tier
 }
 
 function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState; node: PathNode; world: World; tier: Tier; easier: boolean; onReplay: (easier: boolean) => void }) {
+  const [owner] = useState(activeProfileId);
+  const grade = save.grade;
   const trick = node.kind === "trick" ? getSkill(node.skills[0]).trick : undefined;
   const [phase, setPhase] = useState<"intro" | "play" | "result">(trick ? "intro" : "play");
   const [run, setRun] = useState<Run>(() => startRun(node, tier, save.mastery, easier));
@@ -117,6 +120,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   const finish = useCallback(
     (r: Run) => {
       const s = readSave();
+      if (activeProfileId() !== owner || s.grade !== grade) return;
       const firstTime = isBoss ? !s.bosses.includes(node.id) : bestStars(s, node.id) === 0;
       // Weniger als die Hälfte gleich richtig — oder viel geraten → 0 Sterne,
       // keine Münzen, keine Truhe, nichts freigeschaltet. Das gilt auch für den Boss:
@@ -135,7 +139,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
       setOutcome({ stars, coins, xp, firstTry: r.firstTry, done: r.done, rewards, levelBefore: before.level, levelAfter: after, bestStreak: r.bestStreak, guessed: r.guesses >= MAX_GUESSES });
       setPhase("result");
     },
-    [isBoss, node, world, tier],
+    [isBoss, node, world, tier, owner, grade],
   );
 
   const advance = useCallback(() => {
@@ -187,7 +191,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   };
 
   useEffect(() => {
-    if (status !== "right" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways") return;
+    if (status !== "right" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps") return;
     autoNext.current = setTimeout(advance, 1300);
     return () => {
       if (autoNext.current) clearTimeout(autoNext.current);
@@ -195,7 +199,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   }, [status, advance, task.format]);
 
   const onAnswer = (correct: boolean, hint?: string) => {
-    if (status !== "ask") return;
+    if (status !== "ask" || activeProfileId() !== owner || readSave().grade !== grade) return;
     setAnswerHint(hint);
     stopReading();
     // Falsch in Windeseile = geraten. Das merkt sich die Runde (zu viel → keine Belohnung).

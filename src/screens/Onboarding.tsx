@@ -25,6 +25,7 @@ type Step = "name" | "egg" | "hatch" | "petname" | "start" | "placement";
 export function Onboarding() {
   useBackdrop("#7B4DFF");
   const [step, setStep] = useState<Step>("name");
+  const [grade,setGrade]=useState<2|3>(2);
   const [name, setName] = useState("");
   const [species, setSpecies] = useState<PetSpecies | null>(null);
   const [petName, setPetName] = useState("");
@@ -45,7 +46,7 @@ export function Onboarding() {
     if (!species) return;
     sfx.fanfare();
     const { skipped, mastery } = placementResult(startIndex);
-    createProfile({ name: name.trim() || "Rechenheld", pet: species, petName: petName.trim() || NAME_IDEAS[species][0] }, skipped, mastery);
+    createProfile({ name: name.trim() || "Rechenheld", pet: species, petName: petName.trim() || NAME_IDEAS[species][0] }, skipped, mastery,grade);
   };
 
   return (
@@ -124,13 +125,15 @@ export function Onboarding() {
         <>
           <Pet species={species} size={110} />
           <h1 className="font-display text-3xl font-semibold">Bereit?</h1>
-          <p className="text-lg text-white/85">Ihr startet auf der Startinsel — zum Warmwerden und Kennenlernen.</p>
+          <fieldset><legend>In welcher Klasse übst du?</legend>{([2,3] as const).map(n=><label key={n} className="mr-3 inline-flex min-h-11 items-center gap-2">
+            <input type="radio" name="klasse" checked={grade===n} onChange={()=>setGrade(n)}/>Klasse {n}</label>)}</fieldset>
+          <p className="text-lg text-white/85">{grade===3?"Ihr startet direkt auf der Sternen-Expedition.":"Ihr startet auf der Startinsel – zum Warmwerden und Kennenlernen."}</p>
           <Button tone="sun" className="w-full max-w-sm" onClick={() => finish(0)}>
             Los geht&apos;s!
           </Button>
-          <button onClick={() => setStep("placement")} className="mt-2 text-sm font-extrabold text-white/75 underline">
+          {grade===2&&<button onClick={() => setStep("placement")} className="mt-2 text-sm font-extrabold text-white/75 underline">
             Ich kann schon viel – kurzer Einstufungstest
-          </button>
+          </button>}
         </>
       )}
 

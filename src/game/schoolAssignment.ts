@@ -2,7 +2,7 @@ import { LAB_TOPICS, LabSession, makeLabTask, type LabTopic } from "./lab";
 import { shuffle } from "./random";
 import { schoolTopics } from "./schoolSelection";
 import { activeProfileId, isNodeOpen, update, type SaveState } from "./state";
-import { WORLDS } from "./worlds";
+import { gradeWorlds } from "./worlds";
 
 export const SCHOOL_PATH = "/labor/schulauftrag/";
 
@@ -41,7 +41,7 @@ export function schoolRecommendation(save: SaveState) {
   const topics = schoolTopics(save.schoolTopics);
   if (!topics.length) return null;
   const skills = topics.map(t => LAB_TOPICS[t].skillId);
-  for (const world of WORLDS) {
+  for (const world of gradeWorlds(save.grade)) {
     const node = world.nodes.find((n, i) => n.kind === "lesson" && n.skills.some(s => skills.includes(s)) && isNodeOpen(save, world, i));
     if (node) return { title: node.title, href: `/lektion/?n=${node.id}&t=0` };
   }

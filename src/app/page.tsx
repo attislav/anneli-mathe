@@ -12,5 +12,5 @@ export default function Home() {
   if (needsProfilePick()) return <ProfilePicker />;
   if (!save.profile) return <Onboarding />;
   const owner=activeProfileId();
-  return <PersonalHome key={owner} owner={owner} save={save} />;
+  return <PersonalHome key={owner+"-"+save.grade} owner={owner} save={save} />;
 }

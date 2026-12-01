@@ -11,7 +11,7 @@ import Link from "next/link";
 import { START_MASTERY } from "@/game/adaptive";
 import { PET_STAGE_NAMES, PETS, petStage } from "@/game/collection";
 import { SKILLS } from "@/game/skills";
-import { activeProfileId, FEED_COST, feedPet, levelInfo, resetAll, streak, todayKey, totalStars, updateSettings, type SaveState } from "@/game/state";
+import { activeProfileId, setGrade, FEED_COST, feedPet, levelInfo, resetAll, streak, todayKey, totalStars, updateSettings, type SaveState } from "@/game/state";
 import { sfx } from "@/game/sound";
 import { randInt } from "@/game/random";
 import { WORLDS } from "@/game/worlds";
@@ -131,6 +131,7 @@ function Toggle({ label, on, onChange, icon }: { label: string; on: boolean; onC
 }
 
 function ParentCorner({ save, onClose }: { save: SaveState; onClose: () => void }) {
+  const owner=activeProfileId();
   const [gate] = useState(() => ({ a: randInt(6, 9), b: randInt(6, 9) }));
   const [answer, setAnswer] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
@@ -149,7 +150,11 @@ function ParentCorner({ save, onClose }: { save: SaveState; onClose: () => void 
       ) : (
         <div className="flex max-h-[75dvh] flex-col gap-4 overflow-y-auto">
           <h2 className="font-display text-2xl font-semibold">Eltern-Ecke</h2>
-          <ParentRatingsEditor owner={activeProfileId()} save={save}/>
+          <fieldset className="rounded-2xl bg-sky-light p-3"><legend className="font-bold">Lernpfad für {save.profile?.name}</legend>
+            {([2,3] as const).map(n=><label key={n} className="mr-4 inline-flex min-h-11 items-center gap-2">
+              <input type="radio" name="lernklasse" checked={save.grade===n} onChange={()=>setGrade(owner,n)}/>Klasse {n}</label>)}
+            <p className="text-sm">Beim Wechsel bleiben die bisherigen Aufgaben und Sterne gespeichert.</p></fieldset>
+          <ParentRatingsEditor owner={owner} save={save}/>
           <Link href="/labor/schulauftrag/" className="rounded-2xl bg-grape-light p-4">
             <span className="block font-display text-xl">Schulauftrag für {save.profile?.name}</span>
             Zwei oder drei Übethemen auswählen oder ändern

@@ -9,10 +9,10 @@
 import { useSyncExternalStore } from "react";
 import { START_MASTERY, type Tier } from "./adaptive";
 import { STICKERS, SHOP, type CollectionGroup, type PetSpecies } from "./collection";
-import { WORLDS, starNodes, type PathNode, type World } from "./worlds";
+import { GRADE_THREE_WORLD, gradeWorlds, type Grade, WORLDS, starNodes, type PathNode, type World } from "./worlds";
 import { pick } from "./random";
 import { activeSeason } from "./season";
-import { normalizeRatings, ratingSkillIds, type ParentRating, type ParentRatings, type RatingSkill } from "./parentRatings";
+import { gradeTwoSkills, normalizeFoundationChoices, type FoundationChoices, normalizeRatings, ratingSkillIds, type ParentRating, type ParentRatings, type RatingSkill } from "./parentRatings";
 import { normalizeNotes, type LabNote } from "./labNotes";
 import { schoolTopics, type LabTopic } from "./schoolSelection";
 import { normalizeCards, type StrategyCard } from "./strategyCards";
@@ -56,7 +56,9 @@ export type SaveState = {
   /** Übungskiste: falsch gelöste Aufgaben, die später wiederkommen. */
   practice: PracticeItem[];
   labNotes: LabNote[];
+  grade: Grade;
   parentRatings: ParentRatings;
+  foundationChoices: FoundationChoices;
   schoolTopics: LabTopic[];
   strategies: StrategyCard[];
   /** Adventskalender: geöffnete Türchen im Jahr `year`. */
@@ -110,7 +112,9 @@ export function emptyState(): SaveState {
     dailyChests: 0,
     practice: [],
     labNotes: [],
+    grade: 2,
     parentRatings: {},
+    foundationChoices: {},
     schoolTopics: [],
     strategies: [],
     advent: { year: 0, opened: [] },
@@ -177,7 +181,7 @@ function parseSave(raw: string | null): SaveState | null {
   if (!raw) return null;
   const parsed = JSON.parse(raw) as Partial<SaveState>;
   if (parsed.v !== 1) return null;
-  return { ...emptyState(), ...parsed, parentRatings: normalizeRatings(parsed.parentRatings), labNotes: normalizeNotes(parsed.labNotes), schoolTopics: schoolTopics(parsed.schoolTopics), strategies: normalizeCards(parsed.strategies), settings: { ...emptyState().settings, ...parsed.settings } };
+  return { ...emptyState(), ...parsed, grade: parsed.grade===3?3:2, foundationChoices: normalizeFoundationChoices(parsed.foundationChoices), parentRatings: normalizeRatings(parsed.parentRatings), labNotes: normalizeNotes(parsed.labNotes), schoolTopics: schoolTopics(parsed.schoolTopics), strategies: normalizeCards(parsed.strategies), settings: { ...emptyState().settings, ...parsed.settings } };
 }
 
 function load(): SaveState {
@@ -259,21 +263,24 @@ export function isNodeDone(s: SaveState, node: PathNode): boolean {
   return bestStars(s, node.id) > 0;
 }
 
-export type WorldGate = { open: true } | { open: false; reason: "boss" | "stars"; missing?: number };
+export type WorldGate = { open: true } | { open: false; reason: "boss" | "stars" | "grade"; missing?: number };
 
 export function worldGate(s: SaveState, world: World): WorldGate {
+  if (world===GRADE_THREE_WORLD) return s.grade===3?{open:true}:{open:false,reason:"grade"};
   if (world.index === 0) return { open: true };
   const prev = WORLDS[world.index - 1];
   if (s.skippedWorlds.includes(prev.id)) return { open: true };
   const bossId = prev.nodes[prev.nodes.length - 1].id;
   if (!s.bosses.includes(bossId)) return { open: false, reason: "boss" };
-  const missing = world.starsToEnter - totalStars(s);
+  const thirdGradeStars=GRADE_THREE_WORLD.nodes.reduce((sum,node)=>sum+nodeStars(s,node.id).reduce((a,b)=>a+b,0),0);
+  const missing = world.starsToEnter - (totalStars(s)-thirdGradeStars);
   if (missing > 0) return { open: false, reason: "stars", missing };
   return { open: true };
 }
 
 export function isNodeOpen(s: SaveState, world: World, index: number): boolean {
   if (!worldGate(s, world).open) return false;
+  if(world===GRADE_THREE_WORLD) return index===0 || world.nodes[index]?.id==="klasse3-plus" || (index>0 && index<world.nodes.length && isNodeDone(s,world.nodes[index-1]));
   if (s.skippedWorlds.includes(world.id)) return true;
   if (index === 0) return true;
   return isNodeDone(s, world.nodes[index - 1]);
@@ -281,9 +288,9 @@ export function isNodeOpen(s: SaveState, world: World, index: number): boolean {
 
 /** Der nächste offene, noch nicht geschaffte Knoten. */
 export function currentNode(s: SaveState): { world: World; node: PathNode; index: number } | null {
-  for (const world of WORLDS) {
+  for (const world of gradeWorlds(s.grade)) {
     // Übersprungene Welten bleiben offen, sind aber nicht „dran".
-    if (!worldGate(s, world).open || s.skippedWorlds.includes(world.id)) continue;
+    if (!worldGate(s, world).open || (s.grade!==3&&s.skippedWorlds.includes(world.id))) continue;
     for (let i = 0; i < world.nodes.length; i++) {
       if (isNodeOpen(s, world, i) && !isNodeDone(s, world.nodes[i])) return { world, node: world.nodes[i], index: i };
     }
@@ -389,8 +396,8 @@ export function markPlayedToday(s: SaveState): SaveState {
 }
 
 /** Neues Profil. `skipped`: Welten, die die Einstufung schon als geschafft erkannt hat. */
-export function createProfile(profile: Profile, skipped: WorldId[] = [], mastery: Record<string, number> = {}): void {
-  update((s) => ({ ...s, profile, coins: s.coins || 50, skippedWorlds: skipped, mastery: { ...s.mastery, ...mastery } }));
+export function createProfile(profile: Profile, skipped: WorldId[] = [], mastery: Record<string, number> = {}, grade:Grade=2): void {
+  update((s) => ({ ...s, profile, grade, coins: s.coins || 50, skippedWorlds: skipped, mastery: { ...s.mastery, ...mastery } }));
 }
 
 export type LessonOutcome = {
@@ -529,6 +536,15 @@ export function recordGame(game: string, score: number): void {
   update((s) => ({ ...s, games: { ...s.games, [game]: Math.max(s.games[game] ?? 0, score) } }));
 }
 
+export function setFoundationChoice(owner:string,skill:RatingSkill,selected:boolean){
+  if(owner===activeProfileId()&&readSave().grade===3&&gradeTwoSkills.includes(skill)){
+    update(save=>({...save,foundationChoices:{...save.foundationChoices,[skill]:selected}}));
+  }
+}
+export function setGrade(owner:string,grade:Grade){
+  if(owner===activeProfileId()&&(grade===2||grade===3))update(save=>({...save,grade}));
+}
+
 export function setParentRating(owner:string, skill:RatingSkill, rating:ParentRating|"unknown") {
   if(activeProfileId()!==owner || !ratingSkillIds.includes(skill) || !["familiar","practice","unknown"].includes(rating))return;
   update(save=>{
@@ -544,7 +560,7 @@ export function updateSettings(patch: Partial<SaveState["settings"]>): void {
 
 /** Spielstand von einem anderen Gerät übernehmen (ersetzt den aktuellen). */
 export function replaceSave(incoming: Partial<SaveState>): void {
-  update(() => ({ ...emptyState(), ...incoming, v: 1, parentRatings: normalizeRatings(incoming.parentRatings), labNotes: normalizeNotes(incoming.labNotes), schoolTopics: schoolTopics(incoming.schoolTopics), strategies: normalizeCards(incoming.strategies), settings: { ...emptyState().settings, ...incoming.settings } }));
+  update(() => ({ ...emptyState(), ...incoming, v: 1, grade: incoming.grade===3?3:2, foundationChoices: normalizeFoundationChoices(incoming.foundationChoices), parentRatings: normalizeRatings(incoming.parentRatings), labNotes: normalizeNotes(incoming.labNotes), schoolTopics: schoolTopics(incoming.schoolTopics), strategies: normalizeCards(incoming.strategies), settings: { ...emptyState().settings, ...incoming.settings } }));
 }
 
 export function savePaint(puzzleId: string, ops: PaintOp[]): void {

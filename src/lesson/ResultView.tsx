@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
 import { PASS_SHARE, type Tier } from "@/game/adaptive";
 import { petStage } from "@/game/collection";
-import type { Reward, SaveState } from "@/game/state";
+import { isNodeOpen, type Reward, type SaveState } from "@/game/state";
 import { sfx } from "@/game/sound";
 import { say } from "@/game/voice";
 import { findNode, type PathNode, type World } from "@/game/worlds";
@@ -136,7 +136,7 @@ function NotYet({ outcome, save, node, onReplay }: { outcome: Outcome; save: Sav
   const need = Math.ceil(outcome.done * PASS_SHARE);
   // Zweimal hintereinander nicht geschafft → erst die Lektion davor wiederholen.
   const fails = save.nodes[node.id]?.fails ?? 0;
-  const prev = fails >= 2 ? previousLesson(node.id) : null;
+  const prev = fails >= 2 ? previousLesson(node.id,save) : null;
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-5 bg-grape px-5 pb-8 pt-8 text-center text-white">
       {save.profile && <Pet species={save.profile.pet} stage={petStage(outcome.levelAfter.level)} mood="think" equipped={save.equipped} size={110} />}
@@ -161,7 +161,7 @@ function NotYet({ outcome, save, node, onReplay }: { outcome: Outcome; save: Sav
       )}
       <p className="text-white/85">
         {prev
-          ? `Das ist gerade ganz schön schwer. Lass uns erst „${prev.title}“ wiederholen — danach klappt es hier bestimmt besser!`
+          ? `Das ist gerade ganz schön schwer. Lass uns erst „${prev.title}“ üben. Danach kannst du hier weiterrechnen.`
           : "Lass uns nochmal üben — diesmal etwas leichter. Wenn du nicht weiterweißt, hilft dir die Glühbirne!"}
       </p>
       <div className="mt-2 flex w-full flex-col gap-3">
@@ -182,12 +182,12 @@ function NotYet({ outcome, save, node, onReplay }: { outcome: Outcome; save: Sav
 }
 
 /** Die letzte richtige Lektion vor diesem Knoten in derselben Welt (keine Truhe, kein Boss). */
-function previousLesson(nodeId: string): PathNode | null {
-  const found = findNode(nodeId);
+function previousLesson(nodeId: string,save: SaveState): PathNode | null {
+  const found = findNode(nodeId,save.grade);
   if (!found) return null;
   for (let i = found.index - 1; i >= 0; i--) {
     const n = found.world.nodes[i];
-    if (n.kind !== "chest" && n.kind !== "boss") return n;
+    if (n.kind !== "chest" && n.kind !== "boss" && isNodeOpen(save,found.world,i)) return n;
   }
   return null;
 }

@@ -28,7 +28,7 @@ import {
   type Reward,
   type SaveState,
 } from "@/game/state";
-import { COMING_SOON, WORLDS, type PathNode, type World } from "@/game/worlds";
+import { COMING_SOON, gradeWorlds, type PathNode, type World } from "@/game/worlds";
 import { sfx } from "@/game/sound";
 import { artSrc, SCENERY, useArtReady, type Atlas } from "@/game/art";
 import { ChestArt, StarIcon, StarRow } from "@/ui/art";
@@ -131,7 +131,10 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
         <ChevronRight size={20} className="text-ink-soft" />
       </Link>
 
-      {WORLDS.map((world) => (
+      {save.grade===3&&!current&&<p className="mx-auto my-2 max-w-xl rounded-xl bg-leaf-light p-3"><strong>Sternen-Expedition abgeschlossen!</strong> Du kannst jede Station zum Wiederholen auswählen.</p>}
+      {save.grade===3&&<Link href="/lektion/?n=klasse3-plus&t=0" className="mx-auto my-2 block max-w-xl rounded-xl bg-sky-light p-3">
+        <strong>Halbschriftlich rechnen</strong> · {current?"Mit Plus bis 1000 starten":"Plus bis 1000 wiederholen"}</Link>}
+      {gradeWorlds(save.grade).map((world) => (
         <WorldSection key={world.id} world={world} save={save} current={current?.node.id ?? null} currentRef={currentRef} onPick={(node) => setSheet({ world, node })} />
       ))}
 
@@ -178,7 +181,7 @@ function WorldSection({
     <section className="mt-5 pt-1" style={{ background: gate.open ? world.theme.ground : undefined }}>
       <div className="mx-3.5 mt-2 flex items-center sm:mx-auto sm:max-w-[548px] justify-between rounded-[22px] px-4 py-3 text-white chunky" style={{ background: gate.open ? world.theme.band : "#9AA6B8", ["--shade" as string]: gate.open ? world.theme.bandShade : "#7F8AA0" }}>
         <div>
-          <div className="text-xs font-extrabold tracking-[0.15em] opacity-85">WELT {world.index + 1}</div>
+          <div className="text-xs font-extrabold tracking-[0.15em] opacity-85">{save.grade===3?"KLASSE 3":"WELT "+(world.index+1)}</div>
           <div className="font-display text-2xl font-semibold leading-tight">{world.name}</div>
           <div className="text-sm opacity-90">{world.tagline}</div>
         </div>

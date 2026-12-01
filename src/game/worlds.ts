@@ -357,11 +357,26 @@ export const WORLDS: World[] = [
   },
 ];
 
+export type Grade=2|3;
+export const GRADE_THREE_WORLD:World={
+  ...WORLDS.find(w=>w.id==="expedition")!,starsToEnter:0,tagline:"Klasse 3 · Zahlen und Rechenwege bis 1000",
+  nodes:[
+    {id:"klasse3-zahlen",kind:"lesson",title:"Hunderter, Zehner, Einer",skills:["hunderter"]},
+    {id:"klasse3-zahlenstrahl",kind:"lesson",title:"Auf dem Zahlenstrahl bis 1000",skills:["zahlenstrahl1000"]},
+    {id:"klasse3-ergaenzen",kind:"lesson",title:"Zum Hunderter oder Tausender ergänzen",skills:["ergaenzen1000"]},
+    {id:"klasse3-plus",kind:"lesson",title:"Halbschriftlich addieren",skills:["schriftPlus"]},
+    {id:"klasse3-minus",kind:"lesson",title:"Halbschriftlich subtrahieren",skills:["schriftMinus"]},
+    round2("klasse3-rechnen","Mit Hunderten, Zehnern und Einern rechnen",["schriftPlus","schriftMinus"]),
+    {id:"klasse3-pruefung",kind:"review",title:"Meine Rechenwege bis 1000",skills:["hunderter","zahlenstrahl1000","schriftPlus","schriftMinus"]},
+  ],
+};
+export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;
+
 /** Welten, die als Nebel-Vorschau am Pfadende warten. */
 export const COMING_SOON: string[] = [];
 
-export function findNode(nodeId: string): { world: World; node: PathNode; index: number } | null {
-  for (const world of WORLDS) {
+export function findNode(nodeId: string,grade:Grade=2): { world: World; node: PathNode; index: number } | null {
+  for (const world of gradeWorlds(grade)) {
     const index = world.nodes.findIndex((n) => n.id === nodeId);
     if (index >= 0) return { world, node: world.nodes[index], index };
   }

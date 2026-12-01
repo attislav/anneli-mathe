@@ -1,5 +1,5 @@
 import {LabSession} from "./lab";
-import {ratingSkillIds,type RatingSkill} from "./parentRatings";
+import {foundationSelected,gradeTwoSkills,gradeThreeSkills,type RatingSkill} from "./parentRatings";
 import {shuffle,uid} from "./random";
 import {getSkill} from "./skills";
 import {activeProfileId,masteryOf,readSave,type SaveState} from "./state";
@@ -7,14 +7,15 @@ import type {Level,Task} from "./types";
 
 export type PersonalStep={skill:RatingSkill; role:"Zum Einstieg"|"Zum Üben"|"Zum Entdecken"; reason:string};
 export function personalPlan(save:SaveState,now=Date.now()):PersonalStep[] {
-  const shuffled=shuffle(ratingSkillIds);
+  const pool=save.grade===3?[...gradeThreeSkills,...gradeTwoSkills.filter(skill=>foundationSelected(save,skill))]:gradeTwoSkills;
+  const shuffled=shuffle(pool);
   const candidates=shuffled.map(skill=>{
     const history=save.log.filter(entry=>entry.s===skill&&!entry.p);
     const recent=history.filter(entry=>entry.t>=now/1000-42*86400 && entry.t<=Math.ceil(now/1000)).slice(-6);
     const latest=recent.slice(-3);
     const latestMisses=latest.filter(entry=>entry.ok===0).length;
     const lastFour=recent.slice(-4);
-    return {skill,rating:save.parentRatings[skill],seen:history.length,last:history.at(-1)?.t??0,
+    return {skill,rating:save.grade===3&&gradeTwoSkills.includes(skill)?"practice":save.parentRatings[skill],seen:history.length,last:history.at(-1)?.t??0,
       repeated:latest.length===3&&latestMisses>=2,latestMisses,
       oftenRight:lastFour.length>=3&&lastFour.filter(entry=>entry.ok===1).length/lastFour.length>=0.75};
   });
@@ -26,7 +27,7 @@ export function personalPlan(save:SaveState,now=Date.now()):PersonalStep[] {
   const targeted=candidates.some(c=>c.rating==="practice"||c.repeated)
     ? take(c=>(c.rating==="practice"?10:0)+(c.repeated?3+c.latestMisses:0)) : null;
   const warm=take(c=>(c.rating==="familiar"?8:0)+(c.oftenRight?5:0)+(c.seen?1:0)
-    -(c.rating==="practice"||c.repeated?4:0)+(c.skill==="freunde10"?0.1:0));
+    -(c.rating==="practice"||c.repeated?4:0)+(c.skill===(save.grade===3?"hunderter":"freunde10")?0.1:0));
   const practice=targeted??take(()=>0);
   const discover=[...candidates].sort((a,b)=>Number(!!a.seen)-Number(!!b.seen)||Number(!!a.rating)-Number(!!b.rating)||a.last-b.last)[0];
   return [
@@ -45,6 +46,7 @@ export function personalTask(skillId:RatingSkill,save:SaveState):Task {
 }
 export class PersonalRound extends LabSession{
   private closed=false;
+  private readonly grade=readSave().grade;
   private constructor(owner:string,readonly plan:PersonalStep[]){
     super(owner,plan.length,number=>personalTask(plan[number-1].skill,readSave()));
   }
@@ -53,6 +55,6 @@ export class PersonalRound extends LabSession{
     return new PersonalRound(owner,personalPlan(readSave()));
   }
   close(){this.closed=true;}
-  override answer(id:string,correct:boolean,hint?:string){return this.closed?this.state:super.answer(id,correct,hint);}
-  override advance(id:string){return this.closed?this.state:super.advance(id);}
+  override answer(id:string,correct:boolean,hint?:string){return this.closed||readSave().grade!==this.grade?this.state:super.answer(id,correct,hint);}
+  override advance(id:string){return this.closed||readSave().grade!==this.grade?this.state:super.advance(id);}
 }
