@@ -53,6 +53,7 @@ const cards = {
   packets: { Icon: SquarePlus, color: "bg-grape-light" },
   tiles: { Icon: Blocks, color: "bg-coin-light" },
   survey: { Icon: ListChecks, color: "bg-leaf-light" },
+  walk: { Icon: Route, color:"bg-sky-light" },
   reverseChain: { Icon: Cpu, color:"bg-grape-light" },
   calibration: { Icon: FlaskConical, color:"bg-sky-light" },
   chartScales: { Icon: ChartNoAxesColumn, color:"bg-grape-light" },

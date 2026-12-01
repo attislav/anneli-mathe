@@ -18,6 +18,8 @@ Auf dem Klasse-3-Pfad und im Labor reparieren Kinder Messskalen. Sie zählen die
 
 In der Bäckerei und im Labor gehen Kinder durch eine Kette von Rechenmaschinen rückwärts. Für jeden Schritt wählen sie die Maschine und ihre Umkehrregel, berechnen die Zahl vor dieser Maschine und schicken anschließend eine neue Startzahl vorwärts durch dieselbe Kette.
 
+Bei „Wandern mit Kilometerpfosten“ ermitteln Kinder die Entfernung zwischen zwei Pfosten in Metern, fassen den Weg in Kilometer und Meter und rekonstruieren das fehlende Teilstück einer Umleitung.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.
