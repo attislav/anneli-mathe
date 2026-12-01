@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import {activeProfileId} from "@/game/state";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Sparkles, Feather } from "lucide-react";
@@ -72,6 +73,7 @@ function nextLevel(current: Level, streak: { correct: number; wrong: number }): 
 type Status = "asking" | "retry" | "step-success" | "complete";
 
 export function BridgeChallenge({ bridge }: { bridge: Bridge }) {
+  const [owner]=useState(activeProfileId);
   // ----- State (Persistenz + Adaptive) --------------------------------------
 
   const [progress, setProgress] = useState<ProgressState | null>(null);
@@ -165,8 +167,8 @@ export function BridgeChallenge({ bridge }: { bridge: Bridge }) {
     const updated = markBridgeDone(progress, bridge.id, {
       tasksDone,
       attempts,
-    });
-    const withLevel = setSkillLevel(updated, bridge.skill, level);
+    },owner);
+    const withLevel = setSkillLevel(updated, bridge.skill, level,owner);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgress(withLevel);
     // eslint-disable-next-line react-hooks/exhaustive-deps

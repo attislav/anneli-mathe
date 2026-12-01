@@ -16,6 +16,7 @@
 // schwerer, 2 falsche in Folge → eine Stufe leichter. Das Level wird pro
 // Modul persistiert und beim nächsten Start wieder aufgenommen.
 
+import {activeProfileId} from "@/game/state";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Lightbulb, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
@@ -70,6 +71,7 @@ export function TrainingSession({
   /** Zurück zur Trick-Ansicht des Moduls. */
   onExit: () => void;
 }) {
+  const [owner]=useState(activeProfileId);
   const accent = ACCENTS[module.accent];
   const speech = useSpeech();
 
@@ -149,10 +151,10 @@ export function TrainingSession({
       firstTry,
       level,
       completed: true,
-    });
+    },owner);
     setTraining(updated);
     sfx.fanfare();
-  }, [phase, training, module.id, solved, attempts, firstTry, level]);
+  }, [phase, training, module.id, solved, attempts, firstTry, level, owner]);
 
   // --- Nächste Aufgabe ------------------------------------------------------
 
@@ -226,7 +228,7 @@ export function TrainingSession({
         firstTry,
         level,
         completed: false,
-      });
+      },owner);
     }
     onExit();
   }
@@ -278,7 +280,7 @@ export function TrainingSession({
               onClick={() => {
                 const next = !autoRead;
                 setAutoRead(next);
-                saveAutoRead(next);
+                saveAutoRead(next,owner);
                 if (!next) speech.stop();
               }}
               aria-pressed={autoRead}

@@ -149,6 +149,19 @@ type ProfileIndex = { active: string; ids: string[] };
 
 let index: ProfileIndex | null = null;
 
+const legacyStores = ["anneli.training.v1","anneli.progress.v1","anneli.onboarding.bird.v1","anneli.training.autoread.v1"] as const;
+type LegacyStore = typeof legacyStores[number];
+export function legacyProfileKey(key: LegacyStore, owner = activeProfileId()): string {
+  return owner === MAIN_ID ? key : key + "." + owner;
+}
+function clearLegacyStores(owner:string) {
+  try {
+    for (const key of legacyStores) {
+      window.localStorage.removeItem(legacyProfileKey(key,owner));
+    }
+  } catch { /* Storage can be disabled. */ }
+}
+
 const keyFor = (id: string) => (id === MAIN_ID ? KEY : `${KEY}.${id}`);
 
 function getIndex(): ProfileIndex {
@@ -574,7 +587,7 @@ export function logAnswer(entry: AnswerLog): void {
 /** Spielstand des aktuellen Kindes löschen. Gibt es weitere Kinder, verschwindet es ganz. */
 export function resetAll(): void {
   if (profileList().length > 1) removeProfile(getIndex().active);
-  else update(() => emptyState());
+  else { clearLegacyStores(activeProfileId()); update(() => emptyState()); }
 }
 
 // ---------------------------------------------------------------------------
@@ -651,6 +664,7 @@ export function cancelNewProfile(): void {
 export function removeProfile(id: string, next?: string): void {
   const idx = getIndex();
   try {
+    clearLegacyStores(id);
     window.localStorage.removeItem(keyFor(id));
   } catch {
     // egal

@@ -2,8 +2,9 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { useSave } from "@/game/state";
+import { activeProfileId, needsProfilePick, useSave } from "@/game/state";
 import { Splash } from "@/ui/chrome";
+import { ProfilePicker } from "@/screens/ProfilePicker";
 import { Onboarding } from "@/screens/Onboarding";
 import { ColoringScreen } from "@/screens/ColoringScreen";
 
@@ -11,8 +12,9 @@ function Inner() {
   const params = useSearchParams();
   const save = useSave();
   if (!save) return <Splash />;
+  if (needsProfilePick()) return <ProfilePicker />;
   if (!save.profile) return <Onboarding />;
-  return <ColoringScreen save={save} pageId={params.get("b") ?? ""} />;
+  return <ColoringScreen key={activeProfileId()} save={save} pageId={params.get("b") ?? ""} />;
 }
 
 export default function ColoringPage() {

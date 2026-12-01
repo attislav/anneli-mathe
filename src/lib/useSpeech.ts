@@ -15,6 +15,7 @@
 // Bewusst KEIN API-Aufruf zur Laufzeit: die App ist ein statischer Export,
 // es gibt keinen Server, der einen Schlüssel halten könnte.
 
+import {activeProfileId,legacyProfileKey} from "@/game/state";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   partAudioSrc,
@@ -216,16 +217,16 @@ const AUTO_KEY = "anneli.training.autoread.v1";
 export function loadAutoRead(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return window.localStorage.getItem(AUTO_KEY) === "1";
+    return window.localStorage.getItem(legacyProfileKey(AUTO_KEY)) === "1";
   } catch {
     return false;
   }
 }
 
-export function saveAutoRead(enabled: boolean): void {
-  if (typeof window === "undefined") return;
+export function saveAutoRead(enabled: boolean, owner=activeProfileId()): void {
+  if (typeof window === "undefined" || owner!==activeProfileId()) return;
   try {
-    window.localStorage.setItem(AUTO_KEY, enabled ? "1" : "0");
+    window.localStorage.setItem(legacyProfileKey(AUTO_KEY,owner), enabled ? "1" : "0");
   } catch {
     // Storage aus — dann gilt die Einstellung eben nur für diese Sitzung.
   }

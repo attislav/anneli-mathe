@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { activeProfileId, addProfile, createProfile, legacyProfileKey, needsProfilePick, removeProfile, resetAll, switchProfile } from "../src/game/state";
+import { getModuleProgress, loadTraining, recordRun } from "../src/data/trainingProgress";
+import { loadProgress, setBirdName } from "../src/data/progress";
+import { loadAutoRead, saveAutoRead } from "../src/lib/useSpeech";
+
+function storage() {
+  const values = new Map<string,string>();
+  return {getItem:(key:string)=>values.get(key)??null,setItem:(key:string,value:string)=>values.set(key,value),removeItem:(key:string)=>values.delete(key),clear:()=>values.clear()};
+}
+const localStorage = storage(), sessionStorage = storage();
+Object.defineProperty(globalThis,"window",{value:{localStorage,sessionStorage}});
+const run = {solved:7,attempts:7,firstTry:7,level:"normal" as const,completed:true};
+localStorage.setItem("anneli.progress.v1",JSON.stringify({birdName:"Adas Vogel",bridges:{},skillLevel:{}}));
+createProfile({name:"Ada",pet:"funkel",petName:"Pip"});
+const ada=activeProfileId();
+assert.equal(needsProfilePick(),false);
+recordRun(loadTraining(),"bis20",run,ada);
+saveAutoRead(true,ada);
+assert.equal(loadProgress().birdName,"Adas Vogel");
+addProfile();createProfile({name:"Ben",pet:"funkel",petName:"Pip"});
+const ben=activeProfileId();
+assert.equal(loadProgress().birdName,"Pip");
+assert.equal(getModuleProgress(loadTraining(),"bis20").solved,0);
+assert.equal(loadAutoRead(),false);
+sessionStorage.clear();
+assert.equal(needsProfilePick(),true);
+recordRun(loadTraining(),"bis20",run,ben);
+assert.equal(getModuleProgress(loadTraining(),"bis20").solved,0);
+switchProfile(ben);
+setBirdName(loadProgress(),"Bens Vogel",ben);
+recordRun(loadTraining(),"bis20",{...run,solved:2},ben);
+recordRun(loadTraining(),"bis20",run,ada);
+setBirdName(loadProgress(),"Veraltetes Fenster",ada);
+assert.equal(getModuleProgress(loadTraining(),"bis20").solved,2);
+assert.equal(loadProgress().birdName,"Bens Vogel");
+switchProfile(ada);
+assert.equal(getModuleProgress(loadTraining(),"bis20").solved,7);
+assert.equal(loadAutoRead(),true);
+assert.equal(loadProgress().birdName,"Adas Vogel");
+removeProfile(ben);
+assert.equal(localStorage.getItem(legacyProfileKey("anneli.progress.v1",ben)),null);
+sessionStorage.clear();assert.equal(needsProfilePick(),false);
+resetAll();
+assert.equal(loadProgress().birdName,"Pip");
+assert.equal(getModuleProgress(loadTraining(),"bis20").solved,0);
+console.log("Direkteinstieg: alte Hauptprofil-Daten, Geschwister, frische Sitzung, spät eintreffende Versuche und Profilentfernung geprüft.");

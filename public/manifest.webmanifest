@@ -1,7 +1,7 @@
 {
   "name": "Sternenpfad",
   "short_name": "Sternenpfad",
-  "description": "Mathe-Abenteuer für die 2. Klasse",
+  "description": "Mathe-Abenteuer für die 2. und 3. Klasse",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",

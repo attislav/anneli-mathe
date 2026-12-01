@@ -14,6 +14,8 @@
 
 import type { Level } from "@/data/training/types";
 
+import { activeProfileId, legacyProfileKey, needsProfilePick } from "@/game/state";
+
 const STORAGE_KEY = "anneli.training.v1";
 
 /** Ab so vielen abgeschlossenen Runden gilt ein Modul als „geübt". */
@@ -50,7 +52,7 @@ export const EMPTY_MODULE_PROGRESS: ModuleProgress = {
 export function loadTraining(): TrainingState {
   if (typeof window === "undefined") return { modules: {} };
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(legacyProfileKey(STORAGE_KEY));
     if (!raw) return { modules: {} };
     const parsed = JSON.parse(raw) as Partial<TrainingState>;
     return {
@@ -61,10 +63,10 @@ export function loadTraining(): TrainingState {
   }
 }
 
-export function saveTraining(state: TrainingState): void {
-  if (typeof window === "undefined") return;
+export function saveTraining(state: TrainingState, owner=activeProfileId()): void {
+  if (typeof window === "undefined" || owner!==activeProfileId() || needsProfilePick()) return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(legacyProfileKey(STORAGE_KEY,owner), JSON.stringify(state));
   } catch {
     // Quota voll oder Storage aus — dann eben ohne Speichern weiterspielen.
   }
@@ -92,7 +94,8 @@ export function recordRun(
     firstTry: number;
     level: Level;
     completed: boolean;
-  }
+  },
+  owner=activeProfileId()
 ): TrainingState {
   const prev = getModuleProgress(state, moduleId);
   const next: TrainingState = {
@@ -108,7 +111,7 @@ export function recordRun(
       },
     },
   };
-  saveTraining(next);
+  saveTraining(next,owner);
   return next;
 }
 

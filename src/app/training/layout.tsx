@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Home } from "lucide-react";
+import { LegacyProfileSession } from "@/screens/LegacyProfileSession";
 import { PauseSuggestion } from "@/components/PauseSuggestion";
 
 /**
@@ -9,7 +10,7 @@ import { PauseSuggestion } from "@/components/PauseSuggestion";
  */
 export default function TrainingLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="kopfrechnen flex min-h-screen flex-col">
+    <LegacyProfileSession><div className="kopfrechnen flex min-h-screen flex-col">
       <header className="flex items-center justify-between px-6 py-4">
         <Link
           href="/"
@@ -24,6 +25,6 @@ export default function TrainingLayout({ children }: { children: ReactNode }) {
       <main className="flex flex-1 flex-col pb-16">{children}</main>
 
       <PauseSuggestion />
-    </div>
+    </div></LegacyProfileSession>
   );
 }

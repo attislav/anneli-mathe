@@ -12,6 +12,7 @@
 
 import { useEffect, useState } from "react";
 import { Bird, Sparkles } from "lucide-react";
+import {activeProfileId,legacyProfileKey} from "@/game/state";
 import { setBirdName, type ProgressState } from "@/data/progress";
 
 type Props = {
@@ -30,16 +31,16 @@ const ONBOARDING_FLAG = "anneli.onboarding.bird.v1";
 function hasCompletedOnboarding(): boolean {
   if (typeof window === "undefined") return true;
   try {
-    return window.localStorage.getItem(ONBOARDING_FLAG) === "done";
+    return window.localStorage.getItem(legacyProfileKey(ONBOARDING_FLAG)) === "done";
   } catch {
     return true;
   }
 }
 
-function markOnboardingDone(): void {
+function markOnboardingDone(owner:string): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(ONBOARDING_FLAG, "done");
+    window.localStorage.setItem(legacyProfileKey(ONBOARDING_FLAG,owner), "done");
   } catch {
     // ignore — kein Showstopper
   }
@@ -49,6 +50,7 @@ function markOnboardingDone(): void {
 const SUGGESTIONS = ["Pip", "Fips", "Lotti", "Wolki", "Schnabel", "Federchen"] as const;
 
 export function BirdOnboarding({ progress, onDone }: Props) {
+  const [owner]=useState(activeProfileId);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
 
@@ -65,8 +67,9 @@ export function BirdOnboarding({ progress, onDone }: Props) {
   if (!open || !progress) return null;
 
   function commit(chosenName: string) {
-    const next = setBirdName(progress!, chosenName);
-    markOnboardingDone();
+    if(owner!==activeProfileId())return;
+    const next = setBirdName(progress!, chosenName,owner);
+    markOnboardingDone(owner);
     setOpen(false);
     onDone(next);
   }

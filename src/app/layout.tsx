@@ -21,7 +21,7 @@ const fredoka = Fredoka({
 
 export const metadata: Metadata = {
   title: "Sternenpfad",
-  description: "Mathe-Abenteuer für die 2. Klasse — Sterne sammeln, Welten entdecken.",
+  description: "Mathe-Abenteuer für die 2. und 3. Klasse — Sterne sammeln, Welten entdecken.",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Sternenpfad", statusBarStyle: "default" },

@@ -12,6 +12,8 @@
 
 import type { Skill } from "./bridges";
 
+import { activeProfileId, legacyProfileKey, needsProfilePick } from "@/game/state";
+
 const STORAGE_KEY = "anneli.progress.v1";
 
 export type BridgeStatus = "todo" | "in-progress" | "done";
@@ -48,7 +50,7 @@ const DEFAULT_STATE: ProgressState = {
 export function loadProgress(): ProgressState {
   if (typeof window === "undefined") return cloneDefault();
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(legacyProfileKey(STORAGE_KEY));
     if (!raw) return cloneDefault();
     const parsed = JSON.parse(raw) as Partial<ProgressState>;
     return {
@@ -65,10 +67,10 @@ export function loadProgress(): ProgressState {
  * Schreibt den State zurück nach localStorage. Stillschweigend bei Quota /
  * Privacy-Mode — Persistenz ist Nice-to-Have, nicht Pflicht.
  */
-export function saveProgress(state: ProgressState): void {
-  if (typeof window === "undefined") return;
+export function saveProgress(state: ProgressState, owner=activeProfileId()): void {
+  if (typeof window === "undefined" || owner!==activeProfileId() || needsProfilePick()) return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(legacyProfileKey(STORAGE_KEY,owner), JSON.stringify(state));
   } catch {
     // Quota voll oder Storage disabled — wir akzeptieren, dass dann
     // halt nichts persistiert wird.
@@ -96,7 +98,8 @@ export function getBridgeProgress(state: ProgressState, bridgeId: string): Bridg
 export function markBridgeDone(
   state: ProgressState,
   bridgeId: string,
-  finalStats: { tasksDone: number; attempts: number }
+  finalStats: { tasksDone: number; attempts: number },
+  owner=activeProfileId()
 ): ProgressState {
   const next: ProgressState = {
     ...state,
@@ -110,7 +113,7 @@ export function markBridgeDone(
       },
     },
   };
-  saveProgress(next);
+  saveProgress(next,owner);
   return next;
 }
 
@@ -121,24 +124,25 @@ export function markBridgeDone(
 export function setSkillLevel(
   state: ProgressState,
   skill: Skill,
-  level: "easy" | "normal" | "hard"
+  level: "easy" | "normal" | "hard",
+  owner=activeProfileId()
 ): ProgressState {
   const next: ProgressState = {
     ...state,
     skillLevel: { ...state.skillLevel, [skill]: level },
   };
-  saveProgress(next);
+  saveProgress(next,owner);
   return next;
 }
 
 /**
  * Setzt den Vogel-Namen (Onboarding-Frage).
  */
-export function setBirdName(state: ProgressState, name: string): ProgressState {
+export function setBirdName(state: ProgressState, name: string, owner=activeProfileId()): ProgressState {
   const cleaned = name.trim().slice(0, 24);
   if (!cleaned) return state;
   const next: ProgressState = { ...state, birdName: cleaned };
-  saveProgress(next);
+  saveProgress(next,owner);
   return next;
 }
 
