@@ -42,6 +42,8 @@ In der Klasse-3-AG-Liste rekonstruieren Kinder fehlende Anmeldungen aus Zeilen- 
 
 Im Zahlenwald und Labor entschlüsseln Kinder deutsche Zahlwörter mit einer Stellentafel. Aus einem neuen Bild mit Zehnerstangen und Einern bauen sie selbst ein Zahlwort. Eine aufklappbare Lesehilfe trennt die Wortteile optisch.
 
+Bei „In welchem Beutel ziehst du eher einen Stern?“ legen Kinder ganze Kopien zweier verschieden großer Beutel aus. Sie begründen den Vergleich über gleich viele Plättchen und untersuchen anschließend den Tausch eines einzelnen Plättchens.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

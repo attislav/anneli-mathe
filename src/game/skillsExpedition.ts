@@ -2,6 +2,7 @@
 // Zahlen bis 1000. Hunderter, Zehner, Einer; Zahlenstrahl bis 1000;
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
+import { bagChances } from "./bagChances";
 import { crossTable } from "./crossTable";
 import { weatherDiary } from "./weatherDiary";
 import { roundedReport } from "./roundedReport";
@@ -305,4 +306,5 @@ const gruppenTarife:Skill={id:"gruppenTarife",title:"Gruppenpreise und Preise pr
 const rundenDeuten:Skill={id:"rundenDeuten",title:"Auf Zehner und Hunderter runden und gerundete Zahlen deuten",world:"expedition",gen:({level})=>roundedReport(level)};
 const wetterdaten: Skill = {id:"wetterdaten",title:"Temperaturen und ihre Veränderungen vergleichen",world:"expedition",gen:({level})=>weatherDiary(level)};
 const kreuztabellen:Skill={id:"kreuztabellen",title:"Kreuztabellen mit Zeilen- und Spaltensummen ergänzen",world:"expedition",gen:({level})=>crossTable(level)};
-export const EXPEDITION_SKILLS: Skill[] = [kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const chancenVergleichen:Skill={id:"chancenVergleichen",title:"Chancen bei verschieden großen Mengen vergleichen",world:"expedition",gen:({level})=>bagChances(level)};
+export const EXPEDITION_SKILLS: Skill[] = [chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
