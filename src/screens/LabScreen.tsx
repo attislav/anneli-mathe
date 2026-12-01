@@ -70,6 +70,7 @@ const cards = {
   crossTable: { Icon: Grid3X3, color:"bg-sky-light" },
   numberWords: { Icon: ListChecks, color:"bg-sky-light" },
   bagChances: { Icon: ChartNoAxesColumn, color:"bg-sky-light" },
+  rodMeasure: { Icon: Route, color:"bg-leaf-light" },
   glueStrips: { Icon: Route, color:"bg-sky-light" },
   scaleMap: { Icon: Route, color:"bg-sky-light" },
   twiceMore: { Icon: SquarePlus, color:"bg-sky-light" },

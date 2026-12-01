@@ -290,7 +290,7 @@ export const WORLDS: World[] = [
       round2("werkstatt-9", "Lineal 2", ["lineal"]),
       round2("werkstatt-10", "Meter und Zentimeter 2", ["einheiten"]),
       chest("werkstatt-11"),
-      round2("werkstatt-12", "Längen schätzen und prüfen", ["schaetzen", "schaetzungPruefen"]),
+      round2("werkstatt-12", "Längen schätzen und mit Stäben messen", ["schaetzen", "schaetzungPruefen", "messstaebe"]),
       round2("werkstatt-13", "Mit Längen rechnen 2", ["laengenRechnen", "klebestrecken"]),
       round2("werkstatt-14", "Längen und Umfänge vergleichen", ["laengenVergleichen", "zaunlaengen", "beetflaechen"]),
       chest("werkstatt-15"),

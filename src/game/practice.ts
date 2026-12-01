@@ -45,6 +45,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if(t.format==="cross-table")return JSON.stringify([t.format,t.values,t.holes,t.askRow,t.askCols]);
   if(t.format==="number-words")return JSON.stringify([t.format,t.read,t.build]);
   if(t.format==="bag-chances")return JSON.stringify([t.format,t.bags,t.changedBag,t.delta]);
+  if(t.format==="rod-measure")return JSON.stringify([t.format,t.object,t.start,t.length,t.short,t.long,t.repairUnit,t.error,t.shift]);
   if(t.format==="glue-strips")return JSON.stringify([t.format,t.lengths,t.extension,t.nextGlue]);
   if(t.format==="scale-map")return JSON.stringify([t.format,t.oldUnit,t.newUnit,t.oldGate,t.newGate,t.oldTree,t.oldPond,t.benchDistance]);
   if(t.format==="twice-more")return JSON.stringify([t.format,t.base,t.red,t.blue]);

@@ -79,6 +79,7 @@ import { SolidStamps } from "./SolidStamps";
 import { CrossTable } from "./CrossTable";
 import { NumberWords } from "./NumberWords";
 import { BagChances } from "./BagChances";
+import { RodMeasure } from "./RodMeasure";
 import { GlueStrips } from "./GlueStrips";
 import { ScaleMap } from "./ScaleMap";
 import { TwiceOrMore } from "./TwiceOrMore";
@@ -287,6 +288,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <NumberWords {...props} task={task}/>;
     case "bag-chances":
       return <BagChances {...props} task={task}/>;
+    case "rod-measure":
+      return <RodMeasure {...props} task={task}/>;
     case "glue-strips":
       return <GlueStrips {...props} task={task}/>;
     case "scale-map":

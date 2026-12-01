@@ -20,6 +20,7 @@ const keywords: Record<LabTopic, string> = {
   crossTable:"Kreuztabelle Tabelle Statistik Zeilen Spalten Summen fehlen AG Liste Klasse zählen",
   numberWords:"Zahlwort Zahlwörter lesen Deutsch schreiben Zahlendreher Einer Zehner Wortkarten Zahlenwörter",
   bagChances:"Chance Zufall Wahrscheinlichkeit vergleichen Beutel Stern Plättchen Anteile gleich groß",
+  rodMeasure:"messen Messstäbe eigene Einheiten Länge Messung Stäbe Lücke Überlappung Startmarke",
   glueStrips:"Klebestreifen Papierband Länge kleben Zentimeter überlappen überdecken Band doppelt",
   scaleMap:"Maßstab Massstab Karte Kartenplan Raster Plan vergrößern verkleinern Garten Meter umrechnen",
   twiceMore:"verdoppeln doppelt zwei mehr doppelte Menge Plättchen Vergleich Sprache zusätzlich",

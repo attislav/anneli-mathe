@@ -26,6 +26,7 @@ import { solidStamps } from "./solidStamps";
 import { crossTable } from "./crossTable";
 import { numberWords } from "./numberWords";
 import { bagChances } from "./bagChances";
+import { rodMeasure } from "./rodMeasure";
 import { glueStrips } from "./glueStrips";
 import { scaleMap } from "./scaleMap";
 import { twiceOrMore } from "./twiceOrMore";
@@ -116,6 +117,7 @@ export const LAB_TOPICS = {
   crossTable: {title:"Die Lücken in der AG-Liste",prompt:"Wähle passende Zeilen oder Spalten. Ergänze die AG-Wünsche und plane Plätze für zwei Gruppen.",skillId:"kreuztabellen",generate:crossTable},
   numberWords: {title:"Zahlwörter legen und lesen",prompt:"Lies ein langes Zahlwort in die Stellentafel. Lege zum neuen Material das passende Wort.",skillId:"zahlwoerter",generate:numberWords},
   bagChances: {title:"In welchem Beutel ziehst du eher einen Stern?",prompt:"Lege vollständige Beutelbilder dazu, vergleiche gleich große Mengen und prüfe einen Tausch.",skillId:"chancenVergleichen",generate:bagChances},
+  rodMeasure: {title:"Mit eigenen Einheiten messen",prompt:"Miss dieselbe Kante mit kurzen und langen Stäben und repariere eine Messung.",skillId:"messstaebe",generate:rodMeasure},
   glueStrips: {title:"Papierstreifen kleben",prompt:"Wähle die Klebestellen, markiere doppelte Zentimeter und ergänze die Länge für einen neuen Streifen.",skillId:"klebestrecken",generate:glueStrips},
   scaleMap: {title:"Der Gartenweg auf zwei Plänen",prompt:"Setze Baum und Teich am neuen Raster. Plane eine Bank im richtigen Abstand und bestimme die echte Weglänge.",skillId:"planSkala",generate:scaleMap},
   twiceMore: {title:"Zwei mehr oder doppelt so viele?",prompt:"Baue zwei verschiedene Mengen. Prüfe am neuen Bild, ob einer, beide oder keiner der Sätze stimmt.",skillId:"vergleichMengen",generate:twiceOrMore},
