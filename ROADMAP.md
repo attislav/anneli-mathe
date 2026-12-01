@@ -14,6 +14,8 @@
 
 Unter „Ich“ können Familien zusätzliche Pfadthemen suchen und für ihr Kind einschätzen. „Für mich üben“ berücksichtigt diese Wünsche und kürzlich geübte Themen aus der aktuellen Klasse.
 
+In der Eltern-Ecke können Erwachsene zu jedem Pfadthema echte Beispielaufgaben der fünf Stufen ausprobieren. Die Vorschau und der Lernbericht des Kindes sind unabhängig. Eine Familieneinschätzung wird erst durch die Auswahl im entsprechenden Feld gespeichert.
+
 Pfad- und Laboraufgaben haben ein freiwilliges Rechenblatt. Kinder können Plättchen legen, Einer, Zehner und Hunderter tauschen oder eine Zwischenrechnung notieren. Beim Aufgabenwechsel erhalten sie ein leeres Blatt.
 
 Schulaufträge lassen sich als Link mit zwei oder drei Themen weitergeben. Ein anderes Kind kann die Runde ausprobieren oder die Themen ausdrücklich als eigenen Schulauftrag übernehmen. Der Link enthält nur die Themenauswahl.

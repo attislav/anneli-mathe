@@ -8,7 +8,7 @@ import { DataIconArt } from "@/ui/Detective";
 import { Button } from "@/ui/Button";
 import type { FormatProps } from "./formats";
 
-export function WriteQuestion({ task, status, onAnswer }: FormatProps<WriteQuestionTask>) {
+export function WriteQuestion({ task, status, onAnswer, allowStrategySave=true }: FormatProps<WriteQuestionTask>) {
   const [owner] = useState(activeProfileId);
   const [entry, setEntry] = useState(() => startQuestion(task.preset ?? { a: null, b: null, kind: null }));
   const locked = status !== "ask";
@@ -66,6 +66,6 @@ export function WriteQuestion({ task, status, onAnswer }: FormatProps<WriteQuest
         <Button type="submit" disabled={locked || entry.left === null || entry.right === null || !entry.sign || !entry.answer}>Antwort prüfen</Button>
       </>}
     </>}
-    {card && <RememberStrategy owner={owner} card={card} />}
+    {allowStrategySave && card && <RememberStrategy owner={owner} card={card} />}
   </form>;
 }

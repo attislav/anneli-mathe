@@ -3,6 +3,7 @@
 // „Ich": Haustier füttern, Level, Statistik, Einstellungen und die Eltern-Ecke.
 
 import { ParentRatingsEditor } from "./ParentRatings";
+import { ParentSamples } from "./ParentSamples";
 import { TransferSection } from "@/ui/Transfer";
 import { BadgesSection } from "@/ui/Badges";
 import { useState } from "react";
@@ -158,6 +159,7 @@ function ParentCorner({ save, onClose }: { save: SaveState; onClose: () => void 
               <input type="radio" name="lernklasse" checked={save.grade===n} onChange={()=>setGrade(owner,n)}/>Klasse {n}</label>)}
             <p className="text-sm">Beim Wechsel bleiben die bisherigen Aufgaben und Sterne gespeichert.</p></fieldset>
           <ParentRatingsEditor owner={owner} save={save}/>
+          <ParentSamples key={owner+"-"+save.grade} owner={owner} save={save}/>
           <Link href="/labor/schulauftrag/" className="rounded-2xl bg-grape-light p-4">
             <span className="block font-display text-xl">Schulauftrag für {save.profile?.name}</span>
             Zwei oder drei Übethemen auswählen oder ändern

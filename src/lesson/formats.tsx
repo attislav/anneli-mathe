@@ -117,7 +117,7 @@ import { Button } from "@/ui/Button";
 
 export type Status = "ask" | "right" | "wrong" | "reveal";
 
-export type FormatProps<T extends Task> = { task: T; status: Status; onAnswer: (correct: boolean, hint?: string) => void };
+export type FormatProps<T extends Task> = { task: T; status: Status; onAnswer: (correct: boolean, hint?: string) => void; allowStrategySave?:boolean };
 
 export function TaskView(props: FormatProps<Task>) {
   const { task } = props;

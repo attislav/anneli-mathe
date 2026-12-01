@@ -1,4 +1,9 @@
 import assert from "node:assert/strict";
+import {createElement,isValidElement,type ReactNode} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {ParentExample} from "../src/screens/ParentSamples";
+import {TaskView,type FormatProps} from "../src/lesson/formats";
+import type {Task} from "../src/game/types";
 import { personalPlan, personalTask, ratingTitle } from "../src/game/personalPractice";
 import { normalizeRatings, rateableForGrade } from "../src/game/parentRatings";
 import { activeProfileId, addProfile, createProfile, emptyState, importAsNewProfile, readSave, setGrade, setParentRating, switchProfile } from "../src/game/state";
@@ -15,6 +20,18 @@ assert.ok(!rateableForGrade(3,skill));
 assert.ok(!rateableForGrade(2,"constructor"));
 assert.deepEqual(normalizeRatings(JSON.parse('{"muenzenWechseln":"practice","__proto__":"familiar","bad":"familiar"}')),{[skill]:"practice"});
 const initial=structuredClone(readSave());
+const sample:Task={id:"parent-example",format:"choice",skillId:"plus20",level:1,question:"Wie viel ist 2 + 3?",answer:"5",options:["4","5"],hint:"Zähle weiter.",solution:"2 + 3 = 5."};
+let visits=0;
+function ExampleCheck(){
+  const view=ParentExample({task:sample});
+  const child=view.props.children.find((n:ReactNode)=>isValidElement(n)&&n.type===TaskView);
+  const props=child.props as FormatProps<Task>;
+  assert.equal(props.allowStrategySave,false);
+  if(visits++===0)props.onAnswer(false,"Vier ist zu wenig.");
+  return view;
+}
+assert.match(renderToStaticMarkup(createElement(ExampleCheck)),/Vier ist zu wenig/);
+assert.deepEqual(readSave(),initial);
 setParentRating(owner,skill,"practice",2);
 assert.deepEqual({...readSave(),parentRatings:{}},initial);
 assert.equal(personalPlan(readSave())[1].skill,skill);

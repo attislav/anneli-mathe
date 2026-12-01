@@ -7,7 +7,7 @@ import type { SplitAxis, SplitTask } from "@/game/types";
 import { Button } from "@/ui/Button";
 import type { FormatProps } from "./formats";
 
-export function SplitArray({ task, status, onAnswer }: FormatProps<SplitTask>) {
+export function SplitArray({ task, status, onAnswer, allowStrategySave=true }: FormatProps<SplitTask>) {
   const [owner] = useState(activeProfileId);
   const [entry, setEntry] = useState(() => newSplit(task.axis === "either" ? "rows" : task.axis, task.presetLine));
   const solved = status === "right" || status === "reveal";
@@ -70,6 +70,6 @@ export function SplitArray({ task, status, onAnswer }: FormatProps<SplitTask>) {
           <input type="text" inputMode="numeric" disabled={locked} className={box} value={entry.total} onChange={e => input("total", e.target.value)} /></label>
           <Button type="submit" disabled={locked || !ready}>Zerlegung prüfen</Button></>}
     </>}
-    {solved && entry.line !== null && !task.presetLine && <RememberStrategy owner={owner} card={splitCard(task, axis, entry.line)} />}
+    {allowStrategySave && solved && entry.line !== null && !task.presetLine && <RememberStrategy owner={owner} card={splitCard(task, axis, entry.line)} />}
   </form>;
 }
