@@ -2,6 +2,7 @@
 // Zahlen bis 1000. Hunderter, Zehner, Einer; Zahlenstrahl bis 1000;
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
+import { sumGap } from "./sumGap";
 import { shadowBuild } from "./shadowBuild";
 import { shareBread } from "./shareBread";
 import { restPacking } from "./restPacking";
@@ -319,4 +320,5 @@ const restPruefen:Skill={id:"restPruefen",title:"In Teilmengen dividieren und ei
 const brotAnteile:Skill={id:"brotAnteile",title:"Mehrere Ganze gerecht in Hälften und Vierteln verteilen",world:"expedition",gen:({level})=>shareBread(level)};
 const schattenBauen:Skill={id:"schattenBauen",title:"Aus zwei Ansichten verschiedene Würfelbauten konstruieren",world:"expedition",gen:({level})=>shadowBuild(level)};
 const taraWiegen:Skill={id:"taraWiegen",title:"Leergewicht und Zutaten auf der K?chenwaage unterscheiden",world:"expedition",gen:({level})=>tareScale(level)};
-export const EXPEDITION_SKILLS: Skill[] = [taraWiegen,schattenBauen, brotAnteile, restPruefen, planSkala, stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const summeAbstand:Skill={id:"summeAbstand",title:"Zwei Mengen aus ihrer Summe und ihrem Unterschied finden",world:"expedition",gen:({level})=>sumGap(level)};
+export const EXPEDITION_SKILLS: Skill[] = [summeAbstand, taraWiegen,schattenBauen, brotAnteile, restPruefen, planSkala, stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

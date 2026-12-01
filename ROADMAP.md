@@ -80,6 +80,8 @@ Klasse 3 · Zwei Schatten, zwei Bauten. Das Kind entwirft zu zwei Blickrichtunge
 
 Klasse 2 · Wer steht wo in der Fotoreihe? Kinder unterscheiden Platznummer und Anzahl der Personen davor, wählen selbst eine passende Lücke und verfolgen dieselbe Person nach dem Umstellen.
 
+Klasse 3 · Das Rätsel der zwei Umschläge. Kinder erfüllen beim Verteilen zwei Bedingungen zugleich und berechnen, wie sich der Abstand nach einem Geschenk ändert.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

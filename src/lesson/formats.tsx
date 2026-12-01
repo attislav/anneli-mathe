@@ -90,6 +90,7 @@ import { ShareBread } from "./ShareBread";
 import { NearDoubles } from "./NearDoubles";
 import { ShadowBuild } from "./ShadowBuild";
 import { QueueLine } from "./QueueLine";
+import { SumGap } from "./SumGap";
 import { ReverseChain } from "./ReverseChain";
 import { Calibration } from "./Calibration";
 import { ChartScales } from "./ChartScales";
@@ -312,6 +313,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <ShadowBuild {...props} task={task}/>;
     case "queue-line":
       return <QueueLine {...props} task={task}/>;
+    case "sum-gap":
+      return <SumGap {...props} task={task}/>;
     case "reverse-chain":
       return <ReverseChain {...props} task={task}/>;
     case "calibrate-scale":
