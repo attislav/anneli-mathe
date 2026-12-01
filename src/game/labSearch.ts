@@ -33,6 +33,7 @@ const keywords: Record<LabTopic, string> = {
   queue:"ordnungszahlen platz reihe rangfolge wievielte davor dahinter vor hinter schlange fotoreihe position erster zweiter dritter",
   sumGap:"summe unterschied abstand differenz zusammen gleich mehr weniger transfer umschläge verteilen sammelkarten",
   countTrail:"zählen zaehlen abzählen plättchen gruppe menge strich fehler vergessen doppelt zählspur einzeln ungeordnet jedes genau einmal",
+  robotPace:"bodenroboter roboterrennen signal schrittweite regel tabelle tempo schneller einholen aufholen vorsprung zeit weg geschwindigkeit",
   reverseChain:"Rechenmaschine Zahlenmaschine Umkehraufgabe Rückweg Startzahl Rechenketten",
   calibration:"Messskala Messbecher Waage ablesen einstellen kalibrieren Milliliter Gramm Werkzeug",
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",

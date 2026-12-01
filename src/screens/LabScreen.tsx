@@ -83,6 +83,7 @@ const cards = {
   queue: { Icon: Route, color:"bg-sky-light" },
   sumGap: { Icon: Blocks, color:"bg-sky-light" },
   countTrail: { Icon: Blocks, color:"bg-sky-light" },
+  robotPace: { Icon: Route, color:"bg-sky-light" },
   reverseChain: { Icon: Cpu, color:"bg-grape-light" },
   columnAdd: { Icon: SquarePlus, color: "bg-sky-light" },
   columnSubtract: { Icon: Grid3X3, color: "bg-grape-light" },

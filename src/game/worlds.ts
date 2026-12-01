@@ -390,6 +390,7 @@ export const GRADE_THREE_WORLD:World={
 
     {id:"klasse3-kuechenwaage",kind:"lesson",title:"Die Tarataste der Küchenwaage",skills:["taraWiegen"]},
     {id:"klasse3-umschlaege",kind:"lesson",title:"Das Rätsel der zwei Umschläge",skills:["summeAbstand"]},
+    {id:"klasse3-roboter",kind:"lesson",title:"Wann holt der Bodenroboter auf?",skills:["gleichschritt"]},
   ],
 };
 export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;

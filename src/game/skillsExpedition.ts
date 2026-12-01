@@ -2,6 +2,7 @@
 // Zahlen bis 1000. Hunderter, Zehner, Einer; Zahlenstrahl bis 1000;
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
+import { robotPace } from "./robotPace";
 import { sumGap } from "./sumGap";
 import { shadowBuild } from "./shadowBuild";
 import { shareBread } from "./shareBread";
@@ -321,4 +322,5 @@ const brotAnteile:Skill={id:"brotAnteile",title:"Mehrere Ganze gerecht in Hälft
 const schattenBauen:Skill={id:"schattenBauen",title:"Aus zwei Ansichten verschiedene Würfelbauten konstruieren",world:"expedition",gen:({level})=>shadowBuild(level)};
 const taraWiegen:Skill={id:"taraWiegen",title:"Leergewicht und Zutaten auf der K?chenwaage unterscheiden",world:"expedition",gen:({level})=>tareScale(level)};
 const summeAbstand:Skill={id:"summeAbstand",title:"Zwei Mengen aus ihrer Summe und ihrem Unterschied finden",world:"expedition",gen:({level})=>sumGap(level)};
-export const EXPEDITION_SKILLS: Skill[] = [summeAbstand, taraWiegen,schattenBauen, brotAnteile, restPruefen, planSkala, stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const gleichschritt:Skill={id:"gleichschritt",title:"Zwei gleichmäßig wachsende Strecken mit Vorsprung vergleichen",world:"expedition",gen:({level})=>robotPace(level)};
+export const EXPEDITION_SKILLS: Skill[] = [gleichschritt, summeAbstand, taraWiegen,schattenBauen, brotAnteile, restPruefen, planSkala, stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

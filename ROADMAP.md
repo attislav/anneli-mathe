@@ -88,6 +88,8 @@ Klasse 3 · Das Rätsel der zwei Umschläge. Kinder erfüllen beim Verteilen zwe
 
 Klasse 2 · Ist jedes Plättchen gezählt? Kinder bündeln eine ungeordnete Menge und untersuchen eine neue Zählspur auf ausgelassene oder doppelt gezählte Plättchen.
 
+Klasse 3 · Wann holt der Bodenroboter auf? Kinder vergleichen zwei Bewegungen Signal für Signal und begründen beim neuen Vorsprung das erste Aufholen oder das Ausbleiben innerhalb der Beobachtungszeit.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

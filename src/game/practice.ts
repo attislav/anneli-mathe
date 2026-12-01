@@ -58,6 +58,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if(t.format==="queue-line")return JSON.stringify([t.format,t.line,t.place,t.frontAtBottom,t.pivot,t.side,t.leaving]);
   if(t.format==="sum-gap")return JSON.stringify([t.format,t.total,t.gap,t.larger,t.giver,t.gift]);
   if(t.format==="count-trail")return JSON.stringify([t.format,t.first,t.second,t.trail,t.bundle]);
+  if(t.format==="robot-pace")return JSON.stringify([t.format,t.fast,t.slow,t.headStart,t.newStart,t.signals]);
   if(t.format==="reverse-chain")return JSON.stringify([t.format,t.machines,t.start,t.newStart]);
   if(t.format==="calibrate-scale")return JSON.stringify([t.format,t.unit,t.start,t.step,t.intervals,t.left,t.right,t.missing,t.pointer]);
   if(t.format==="chart-scales")return JSON.stringify([t.format,t.charts,t.target]);

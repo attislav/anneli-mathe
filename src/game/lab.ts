@@ -39,6 +39,7 @@ import { shadowBuild } from "./shadowBuild";
 import { queueLine } from "./queueLine";
 import { sumGap } from "./sumGap";
 import { countTrail } from "./countTrail";
+import { robotPace } from "./robotPace";
 import { reverseChain } from "./reverseChain";
 import { columnMath } from "./columnMath";
 import { calibrateScale } from "./calibrateScale";
@@ -134,6 +135,7 @@ export const LAB_TOPICS = {
   queue: {title:"Wer steht wo in der Fotoreihe?",prompt:"Finde einen Platz vom Stern aus und untersuche deine veränderte Fotoreihe.",skillId:"ordnungszahlen",generate:queueLine},
   sumGap: {title:"Das Rätsel der zwei Umschläge",prompt:"Verteile Sammelkarten mit zwei Hinweisen und verfolge ein Geschenk.",skillId:"summeAbstand",generate:sumGap},
   countTrail: {title:"Ist jedes Plättchen gezählt?",prompt:"Ordne verstreute Plättchen zu Gruppen und prüfe eine fremde Zählspur.",skillId:"zaehlweg",generate:countTrail},
+  robotPace: {title:"Wann holt der Bodenroboter auf?",prompt:"Fahre beide Roboter bei jedem Signal weiter und untersuche einen neuen Vorsprung.",skillId:"gleichschritt",generate:robotPace},
   reverseChain: {title:"Rechenketten rückwärts",prompt:"Mache die Maschinen rückgängig und finde die Startzahl.",skillId:"kettenUmkehren",generate:reverseChain},
   columnAdd: {title:"Stellenwerkstatt: schriftlich addieren",prompt:"Ordne die Ziffern und bündle in jeder Spalte.",skillId:"spaltenPlus",generate:level=>columnMath(level,false)},
   columnSubtract: {title:"Stellenwerkstatt: schriftlich subtrahieren",prompt:"Tausche bei Bedarf einen Hunderter oder Zehner und rechne spaltenweise.",skillId:"spaltenMinus",generate:level=>columnMath(level,true)},
