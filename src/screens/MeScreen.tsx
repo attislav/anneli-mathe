@@ -4,6 +4,7 @@
 
 import { ParentRatingsEditor } from "./ParentRatings";
 import { ParentSamples } from "./ParentSamples";
+import {diaryHref} from "./LearningDiary";
 import { TransferSection } from "@/ui/Transfer";
 import { BadgesSection } from "@/ui/Badges";
 import { useState } from "react";
@@ -82,6 +83,9 @@ export function MeScreen({ save }: { save: SaveState }) {
         </div>
       </div>
 
+      <Link href={diaryHref} className="mt-4 flex min-h-11 items-center justify-between rounded-2xl bg-sky-light px-4 py-3">
+        <span className="font-display text-xl">Mein Lernheft</span><ChevronRight aria-hidden size={20}/>
+      </Link>
       <BadgesSection save={save} />
 
       <div className="mt-4 flex flex-col gap-2 rounded-[24px] bg-white p-4">

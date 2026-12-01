@@ -16,6 +16,8 @@ Unter „Ich“ können Familien zusätzliche Pfadthemen suchen und für ihr Kin
 
 In der Eltern-Ecke können Erwachsene zu jedem Pfadthema echte Beispielaufgaben der fünf Stufen ausprobieren. Die Vorschau und der Lernbericht des Kindes sind unabhängig. Eine Familieneinschätzung wird erst durch die Auswahl im entsprechenden Feld gespeichert.
 
+Im eigenen Lernheft unter „Ich“ können Kinder zu heute, gestern oder den letzten sieben Tagen nachsehen, welche Themen sie bearbeitet haben, und gezielt ein Thema wieder aufgreifen.
+
 Pfad- und Laboraufgaben haben ein freiwilliges Rechenblatt. Kinder können Plättchen legen, Einer, Zehner und Hunderter tauschen oder eine Zwischenrechnung notieren. Beim Aufgabenwechsel erhalten sie ein leeres Blatt.
 
 Schulaufträge lassen sich als Link mit zwei oder drei Themen weitergeben. Ein anderes Kind kann die Runde ausprobieren oder die Themen ausdrücklich als eigenen Schulauftrag übernehmen. Der Link enthält nur die Themenauswahl.
