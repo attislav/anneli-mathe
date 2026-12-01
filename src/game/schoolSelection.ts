@@ -13,3 +13,15 @@ export function schoolTopics(value: unknown): LabTopic[] {
   const unique = [...new Set(valid)].slice(0, 3);
   return unique.length >= 2 ? unique : [];
 }
+
+export function assignmentFromLink(values:string[]):LabTopic[]|null{
+  if(values.length!==1 || values[0].length>120)return null;
+  const ids=values[0].split(",");
+  const valid=schoolTopics(ids);
+  return valid.length>=2 && valid.length===ids.length ? valid : null;
+}
+
+export function assignmentHref(topics:LabTopic[]){
+  const value=topics.join(",");
+  return assignmentFromLink([value])?"/labor/schulauftrag/?themen="+encodeURIComponent(value):null;
+}

@@ -1,7 +1,7 @@
 import { LAB_TOPICS, LabSession, makeLabTask, type LabTopic } from "./lab";
 import { shuffle } from "./random";
 import { schoolTopics } from "./schoolSelection";
-import { activeProfileId, isNodeOpen, update, type SaveState } from "./state";
+import { activeProfileId, isNodeOpen, readSave, update, type SaveState } from "./state";
 import { gradeWorlds } from "./worlds";
 
 export const SCHOOL_PATH = "/labor/schulauftrag/";
@@ -19,6 +19,8 @@ export function schoolOrder(topics: LabTopic[]): LabTopic[] {
 }
 
 export class SchoolRound extends LabSession {
+  private closed=false;
+  private readonly grade=readSave().grade;
   readonly order: LabTopic[];
   readonly results = new Map<LabTopic, number>();
   constructor(owner: string, topics: LabTopic[]) {
@@ -27,6 +29,7 @@ export class SchoolRound extends LabSession {
     this.order = order;
   }
   override answer(id: string, correct: boolean, hint?: string) {
+    if(this.closed || readSave().grade!==this.grade)return this.state;
     const previous = this.state;
     const result = super.answer(id, correct, hint);
     if (result !== previous && !previous.retry) {
@@ -35,6 +38,12 @@ export class SchoolRound extends LabSession {
     }
     return result;
   }
+  override advance(id:string){return this.closed || readSave().grade!==this.grade ? this.state : super.advance(id);}
+  attach(){
+    this.closed=false;
+    return ()=>this.close();
+  }
+  close(){this.closed=true;}
 }
 
 export function schoolRecommendation(save: SaveState) {

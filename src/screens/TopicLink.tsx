@@ -13,23 +13,27 @@ export function TopicStartLink({ topic, onStart, className, children }: {
 }
 
 export function TopicLink({ topic }: { topic: LabTopic }) {
+  return <CopyPracticeLink key={topic} href={topicHref(topic)} label="Link zu diesem Thema kopieren" name="Themenlink"/>;
+}
+
+export function CopyPracticeLink({href,label,name}:{href:string;label:string;name:"Themenlink"|"Auftragslink"}){
   const [message,setMessage] = useState("");
   const [fallback,setFallback] = useState("");
   async function copy() {
-    const url = new URL(topicHref(topic), window.location.origin).href;
+    const url = new URL(href, window.location.origin).href;
     try {
       await navigator.clipboard.writeText(url);
       setFallback("");
-      setMessage("Themenlink kopiert.");
+      setMessage(name+" kopiert.");
     } catch {
       setFallback(url);
-      setMessage("Du kannst den Themenlink hier markieren und kopieren.");
+      setMessage("Du kannst den "+name+" hier markieren und kopieren.");
     }
   }
   return <div>
-    <button type="button" className="min-h-11 underline" onClick={copy}>Link zu diesem Thema kopieren</button>
+    <button type="button" className="min-h-11 underline" onClick={copy}>{label}</button>
     <p role="status">{message}</p>
-    {fallback && <input readOnly aria-label="Themenlink" value={fallback} onFocus={e=>e.currentTarget.select()}
+    {fallback && <input readOnly aria-label={name} value={fallback} onFocus={e=>e.currentTarget.select()}
       className="min-h-11 w-full rounded-lg border bg-white px-2"/>}
   </div>;
 }
