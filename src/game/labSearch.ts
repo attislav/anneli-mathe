@@ -23,6 +23,7 @@ const keywords: Record<LabTopic, string> = {
   glueStrips:"Klebestreifen Papierband Länge kleben Zentimeter überlappen überdecken Band doppelt",
   scaleMap:"Maßstab Massstab Karte Kartenplan Raster Plan vergrößern verkleinern Garten Meter umrechnen",
   twiceMore:"verdoppeln doppelt zwei mehr doppelte Menge Plättchen Vergleich Sprache zusätzlich",
+  restPacking:"Teilen Geteilt Division mit Rest dividieren Packen Tüten Gruppen Quotient Rest Probe",
   reverseChain:"Rechenmaschine Zahlenmaschine Umkehraufgabe Rückweg Startzahl Rechenketten",
   calibration:"Messskala Messbecher Waage ablesen einstellen kalibrieren Milliliter Gramm Werkzeug",
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",

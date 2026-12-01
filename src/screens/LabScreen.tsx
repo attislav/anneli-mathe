@@ -71,6 +71,7 @@ const cards = {
   glueStrips: { Icon: Route, color:"bg-sky-light" },
   scaleMap: { Icon: Route, color:"bg-sky-light" },
   twiceMore: { Icon: SquarePlus, color:"bg-sky-light" },
+  restPacking: { Icon: ShoppingBasket, color:"bg-sky-light" },
   reverseChain: { Icon: Cpu, color:"bg-grape-light" },
   columnAdd: { Icon: SquarePlus, color: "bg-sky-light" },
   columnSubtract: { Icon: Grid3X3, color: "bg-grape-light" },

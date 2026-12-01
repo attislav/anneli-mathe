@@ -21,6 +21,7 @@ export const ratingSkills = {
   kreuztabellen:"Fehlende Angaben in einer Kreuztabelle ergänzen und passende Felder für eine Frage auswählen",
   chancenVergleichen:"Chancen bei Beuteln mit unterschiedlich vielen Plättchen vergleichen",
   planSkala:"Orte und Abstände auf einem Plan mit anderer Skala zeichnen und die wirkliche Weglänge bestimmen",
+  restPruefen:"Durch selbst gewählte Teilmengen teilen und prüfen, ob der Rest kleiner als eine volle Gruppe ist",
   skalaKalibrieren:"Den Wert eines Skalenabschnitts bestimmen und Messwerte einstellen",
   anschlussPlanen:"Fahrten mit Umsteigen planen und bei Verspätung ändern",
   malOderGeteilt:"Zu Geschichten die passende Mal- oder Geteiltaufgabe wählen und ausrechnen",
@@ -33,7 +34,7 @@ export const ratingSkills = {
 } as const;
 export type RatingSkill=string;
 const featuredSkills=Object.keys(ratingSkills);
-export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","spaltenPlus","spaltenMinus","malOderGeteilt","anschlussPlanen","wanderStrecken","gruppenTarife","stoppzeiten","wetterdaten","rundenDeuten","kreuztabellen","chancenVergleichen","planSkala","skalaKalibrieren"];
+export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","spaltenPlus","spaltenMinus","malOderGeteilt","anschlussPlanen","wanderStrecken","gruppenTarife","stoppzeiten","wetterdaten","rundenDeuten","kreuztabellen","chancenVergleichen","planSkala","restPruefen","skalaKalibrieren"];
 export const gradeTwoSkills=featuredSkills.filter(id=>!gradeThreeSkills.includes(id));
 function pathIds(grade:Grade){
   return new Set(gradeWorlds(grade).flatMap(world=>world.nodes.flatMap(node=>node.skills)));

@@ -58,6 +58,8 @@ Auf zwei unterschiedlich skalierten Gartenplänen übertragen Kinder einen tats�
 
 Auf der Startinsel und im Labor bauen Kinder zwei Vergleichsmengen zu derselben Ausgangsmenge. An einem neuen Bild zeigen sie, ob „zwei mehr“, „doppelt so viele“, beide oder keine Aussage passt.
 
+Bei „Passt noch eine volle Tüte?“ packen Kinder eine größere Lieferung in frei gewählten Schritten. Beim Prüfen eines neuen Zettels unterscheiden sie eine falsche Gesamtzahl von einem rechnerisch passenden, aber zu großen Rest.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.
