@@ -14,6 +14,8 @@
 
 Unter „Ich“ können Familien zusätzliche Pfadthemen suchen und für ihr Kind einschätzen. „Für mich üben“ berücksichtigt diese Wünsche und kürzlich geübte Themen aus der aktuellen Klasse.
 
+Pfad- und Laboraufgaben haben ein freiwilliges Rechenblatt. Kinder können Plättchen legen, Einer, Zehner und Hunderter tauschen oder eine Zwischenrechnung notieren. Beim Aufgabenwechsel erhalten sie ein leeres Blatt.
+
 Die Sternen-Expedition für Klasse 3 enthält zwei weitere Stationen. Kinder berechnen Teilprodukte oder Teilquotienten, fügen sie zusammen und prüfen mit der Umkehroperation. Beide Kompetenzen erscheinen im Lernbericht und in der persönlichen Runde. In der anschließenden Station „Mal oder geteilt?“ wählen Kinder eine Rechnung zu einer Geschichte, rechnen und deuten das Ergebnis als Gesamtmenge, Gruppenanzahl oder Menge je Gruppe.
 
 Im Zahlenwald und im Labor bilden Kinder eigene Ja-Nein-Fragen zu Zahlenkarten. Sie überlegen vor der Antwort, wie viele Karten passen, und begründen danach an einer Karte, warum sie ausscheidet.

@@ -29,6 +29,7 @@ import { fmtMoney } from "@/game/money";
 import { activeProfileId, needsProfilePick, useSave } from "@/game/state";
 import { TaskView } from "@/lesson/formats";
 import { WordHelp } from "@/lesson/WordHelp";
+import { Scratchpad } from "@/lesson/Scratchpad";
 import { Button } from "@/ui/Button";
 import { BottomNav, Splash } from "@/ui/chrome";
 import { Onboarding } from "./Onboarding";
@@ -319,6 +320,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
       <DrawRoute key={task.id} task={task} status={status} onRoute={route => setState(round.submitRoute(task.id,route))}
         onAnswer={(correct,hint) => setState(round.answer(task.id,correct,hint))}/> :
       <TaskView key={task.id} task={task} status={status} onAnswer={(correct, hint) => setState(round.answer(task.id, correct, hint))} />}
+    <Scratchpad key={"sheet-"+task.id}/>
     {status !== "ask" && <div ref={feedback} tabIndex={-1} className="grid gap-3 rounded-3xl bg-white p-4">
       <h2 className="font-display text-xl">{status === "right" ? "Richtig!" : status === "wrong" ? "Ein Tipp für dich" : "So geht es"}</h2>
       {status !== "right" && <p>{status === "wrong" ? state.hint || task.hint : task.solution}</p>}
