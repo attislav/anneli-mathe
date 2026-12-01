@@ -76,6 +76,7 @@ const cards = {
   restPacking: { Icon: ShoppingBasket, color:"bg-sky-light" },
   middle: { Icon: Route, color:"bg-sky-light" },
   bread: { Icon: ShoppingBasket, color:"bg-sky-light" },
+  nearDoubles: { Icon: SquarePlus, color:"bg-sky-light" },
   reverseChain: { Icon: Cpu, color:"bg-grape-light" },
   columnAdd: { Icon: SquarePlus, color: "bg-sky-light" },
   columnSubtract: { Icon: Grid3X3, color: "bg-grape-light" },

@@ -70,6 +70,8 @@ Im Zahlenwald suchen Kinder die genaue Mitte, indem sie von zwei Toren gleich we
 
 Bei „Fladenbrote gerecht verteilen“ dürfen Kinder ganze, halbe und viertel Brote unterschiedlich auf Tellern anrichten. Entscheidend ist die gleiche Menge. Anschließend bestimmen sie den Bedarf weiterer Gäste in Viertelstücken.
 
+Bei „Fast verdoppeln“ dürfen Kinder mit dem kleineren oder dem größeren Summanden beginnen. Sie verändern eine der beiden gleichen Plättchenreihen und rechnen mit der eigenen Hilfsaufgabe. Das zweite Zahlenpaar lädt zum jeweils anderen Weg ein.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

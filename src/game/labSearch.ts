@@ -26,6 +26,7 @@ const keywords: Record<LabTopic, string> = {
   restPacking:"Teilen Geteilt Division mit Rest dividieren Packen Tüten Gruppen Quotient Rest Probe",
   middle:"Mitte Mittelpunkt Nachbarn gleich weit Abstand Zahlenstrahl Hälfte Lücke",
   bread:"Bruchteile Bruch Brüche teilen Brot Hälften Viertel gerecht Portionen Gäste",
+  nearDoubles:"Fast verdoppeln Nachbaraufgabe Plus Summe Plättchen Ausgleichen Verdopplung Kopfrechnen",
   reverseChain:"Rechenmaschine Zahlenmaschine Umkehraufgabe Rückweg Startzahl Rechenketten",
   calibration:"Messskala Messbecher Waage ablesen einstellen kalibrieren Milliliter Gramm Werkzeug",
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",
