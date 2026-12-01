@@ -13,6 +13,7 @@ import { BusTable } from "./BusTable";
 import { ClassSurvey } from "./ClassSurvey";
 import { SnackPair } from "./SnackPair";
 import { TileFloor } from "./TileFloor";
+import { WallLab } from "./WallLab";
 import { SumPacket } from "./SumPacket";
 import { TableView } from "./TableView";
 import { EstimateRope } from "./EstimateRope";
@@ -250,6 +251,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <EstimateRope {...props} task={task} />;
     case "table-view":
       return <TableView {...props} task={task} />;
+    case "wall-lab":
+      return <WallLab {...props} task={task}/>;
     case "sum-packet":
       return <SumPacket {...props} task={task} />;
     case "tile-floor":

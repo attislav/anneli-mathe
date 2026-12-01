@@ -26,6 +26,8 @@ Im Zahlenwald und im Labor bilden Kinder eigene Ja-Nein-Fragen zu Zahlenkarten. 
 
 Im Uhrenschloss und im Labor leihen Kinder ein Buch über den Monatswechsel aus. Sie planen mit ihrem eigenen Abholtag, zählen Nächte und prüfen den ersten offenen Rückgabetag.
 
+Am Rechenstrand und im Labor verändern Kinder einen selbst gewählten Grundstein ihrer Zahlenmauer. Sie verfolgen die Änderung bis zur Spitze und finden passende Baukarten für eine neue Zielmauer.
+
 Im Wettertagebuch unterscheiden Kinder die höchste Mittagstemperatur von der größten Erwärmung. Aus einer weiteren Mittagsmessung und der Veränderung rekonstruieren sie den Morgenwert. Das Thema ist in Klasse 3 und im Labor zugänglich.
 
 Im Labor und auf dem Klasse-3-Pfad planen Kinder eine Fahrt mit Zug und Bus. Sie berücksichtigen den Fußweg, die Wartezeit und den Zieltermin und passen ihren eigenen Plan bei Verspätung an.

@@ -56,6 +56,7 @@ const cards = {
   split: { Icon: Grid3X3, color: "bg-leaf-light" },
   rope: { Icon: Route, color: "bg-sun-light" },
   viewpoint: { Icon: Route, color: "bg-sky-light" },
+  wallLab: { Icon: SquarePlus, color:"bg-grape-light" },
   packets: { Icon: SquarePlus, color: "bg-grape-light" },
   tiles: { Icon: Blocks, color: "bg-coin-light" },
   survey: { Icon: ListChecks, color: "bg-leaf-light" },

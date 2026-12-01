@@ -82,6 +82,7 @@ import { tileFloor } from "./tileFloor";
 import { tableView } from "./tableView";
 import { estimateRope } from "./estimateRope";
 import { splitArray } from "./splitArray";
+import { wallLab } from "./wallLab";
 import { sumPacket } from "./sumPacket";
 import { uid } from "./random";
 import type { LabTopic } from "./schoolSelection";
@@ -97,6 +98,7 @@ export const LAB_TOPICS = {
   split: { title: "Mal-Feld zerlegen", prompt: "Teile ein großes Punktefeld in zwei kleine.", skillId: "malZerlegen", generate: splitArray },
   rope: { title: "Schätzlabor", prompt: "Schätze eine Schnur und miss nach.", skillId: "schaetzungPruefen", generate: estimateRope },
   viewpoint: { title: "Wer sieht was?", prompt: "Schau von verschiedenen Seiten auf den Tisch.", skillId: "standpunkte", generate: tableView },
+  wallLab: {title:"Mauer-Forscher",prompt:"Ändere einen Grundstein. Was passiert in der mittleren Reihe und an der Spitze?",skillId:"mauerAendern",generate:wallLab},
   packets: { title: "Päckchen erforschen", prompt: "Verändere Zahlen und sage die Wirkung voraus.", skillId: "rechenpaeckchen", generate: sumPacket },
   tiles: { title: "Fliesenatelier", prompt: "Drehe die Steine und fülle die Fläche.", skillId: "flaechenLegen", generate: tileFloor },
   survey: { title: "Klassenumfrage", prompt: "Sortiere Stimmen und lies die Strichliste.", skillId: "strichliste", generate: classSurvey },

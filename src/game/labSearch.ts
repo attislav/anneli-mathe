@@ -37,6 +37,7 @@ const keywords: Record<LabTopic, string> = {
   targetSteps:"plus minus Ziel", pairs:"Zehnerfreunde ergänzen", dotWays:"Punkte zerlegen Mengen", covered:"Menge schätzen reichen",
   questionCards:"Geheimzahl Zahlenrätsel Ja Nein eigene Fragen stellen gerade Endziffer größer kleiner ausschließen",
   window:"Hunderterfeld Nachbarzahlen", detective:"Geheimzahl Zahlenrätsel", machine:"Regel Zahlenfolge",
+  wallLab:"Zahlenmauer Rechenmauer bauen Grundstein Deckstein Spitze Addition Muster verändern verdoppeln",
   packets:"Addition Summe Summanden", split:"mal multiplizieren Einmaleins", chocolate:"teilen gerecht Hälfte Viertel",
   fractionBands:"Bruch Brüche Bruchstreifen Anteile Hälfte Drittel Sechstel Achtel Zentimeter Band",
   portions:"Hälfte Viertel Schokolade", claims:"gerade ungerade beweisen", methods:"plus minus rechnen", family:"Umkehraufgaben plus minus",
