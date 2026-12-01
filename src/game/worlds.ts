@@ -384,6 +384,7 @@ export const GRADE_THREE_WORLD:World={
     {id:"klasse3-stoppuhr",kind:"lesson",title:"Die Stoppuhr-Werkstatt",skills:["stoppzeiten"]},
     {id:"klasse3-gartenplan",kind:"lesson",title:"Der Gartenweg auf zwei Plänen",skills:["planSkala"]},
     {id:"klasse3-rest",kind:"lesson",title:"Passt noch eine volle Tüte?",skills:["restPruefen"]},
+    {id:"klasse3-bruchstreifen",kind:"lesson",title:"Gleich viel Farbe auf zwei Bändern",skills:["bruchstreifen"]},
   ],
 };
 export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;

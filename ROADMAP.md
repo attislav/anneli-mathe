@@ -494,7 +494,7 @@ Bei „Würfel kippen“ sagen Kinder die Lage einer Sternfläche voraus und ver
 
 Bei „Wie hast du die Punkte gesehen?“ zerlegen Kinder eine Punktmenge auf zwei Arten. Im zweiten Bild können sie die Punkte frei umlegen. Ihre markierten Gruppen und Rechnungen stehen am Ende nebeneinander.
 
-Im freiwilligen Labor-Thema „Gleich viel Farbe auf zwei Bändern“ übertragen Kinder denselben Anteil auf feinere Stücke und bestimmen die Länge in Zentimetern.
+„Gleich viel Farbe auf zwei Bändern“ ist als freie Laboraufgabe und als reguläre Station der Sternen-Expedition erreichbar. Kinder übertragen denselben Anteil auf feinere Stücke und bestimmen die Länge in Zentimetern. Die Familien-Einschätzung kann diesen Schwerpunkt für Klasse 3 vormerken.
 
 Bei „Ist eine Hälfte immer gleich groß?“ vergleichen Kinder Anteile zweier Tafeln aus gleich großen Kästchen. Sie schätzen zuerst, markieren dann ihre eigenen Teilmengen und vergleichen die Stückzahlen. In der Bäckerei und im Labor erreichbar.
 
