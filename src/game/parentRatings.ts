@@ -24,6 +24,7 @@ export const ratingSkills = {
   bruchstreifen:"Gleich große Anteile auf feiner geteilte Streifen übertragen und in Zentimetern messen",
   restPruefen:"Durch selbst gewählte Teilmengen teilen und prüfen, ob der Rest kleiner als eine volle Gruppe ist",
   brotAnteile:"Mehrere ganze Brote in gleich große Portionen teilen und als Viertelstücke für weitere Personen berechnen",
+  schattenBauen:"Ich kann unterschiedliche Würfelgebäude mit denselben zwei Ansichten bauen.",
   skalaKalibrieren:"Den Wert eines Skalenabschnitts bestimmen und Messwerte einstellen",
   anschlussPlanen:"Fahrten mit Umsteigen planen und bei Verspätung ändern",
   malOderGeteilt:"Zu Geschichten die passende Mal- oder Geteiltaufgabe wählen und ausrechnen",
@@ -36,7 +37,7 @@ export const ratingSkills = {
 } as const;
 export type RatingSkill=string;
 const featuredSkills=Object.keys(ratingSkills);
-export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","spaltenPlus","spaltenMinus","malOderGeteilt","anschlussPlanen","wanderStrecken","gruppenTarife","stoppzeiten","wetterdaten","rundenDeuten","kreuztabellen","chancenVergleichen","planSkala","restPruefen","bruchstreifen","brotAnteile","skalaKalibrieren"];
+export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","spaltenPlus","spaltenMinus","malOderGeteilt","anschlussPlanen","wanderStrecken","gruppenTarife","stoppzeiten","wetterdaten","rundenDeuten","kreuztabellen","chancenVergleichen","planSkala","restPruefen","bruchstreifen","brotAnteile","schattenBauen","skalaKalibrieren"];
 export const gradeTwoSkills=featuredSkills.filter(id=>!gradeThreeSkills.includes(id));
 function pathIds(grade:Grade){
   return new Set(gradeWorlds(grade).flatMap(world=>world.nodes.flatMap(node=>node.skills)));

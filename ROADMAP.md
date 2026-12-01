@@ -74,6 +74,8 @@ Bei „Fladenbrote gerecht verteilen“ dürfen Kinder ganze, halbe und viertel 
 
 Bei „Fast verdoppeln“ dürfen Kinder mit dem kleineren oder dem größeren Summanden beginnen. Sie verändern eine der beiden gleichen Plättchenreihen und rechnen mit der eigenen Hilfsaufgabe. Das zweite Zahlenpaar lädt zum jeweils anderen Weg ein.
 
+Klasse 3 · Zwei Schatten, zwei Bauten. Das Kind entwirft zu zwei Blickrichtungen zwei eigene Höhenpläne mit unterschiedlicher Würfelzahl und benennt ein unterscheidbares Feld.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.
