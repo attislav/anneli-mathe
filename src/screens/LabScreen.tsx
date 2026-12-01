@@ -29,6 +29,7 @@ import { fmtMoney } from "@/game/money";
 import { activeProfileId, needsProfilePick, useSave } from "@/game/state";
 import { TaskView } from "@/lesson/formats";
 import { WordHelp } from "@/lesson/WordHelp";
+import { SkillStation, coverageHref } from "./SkillStation";
 import { Scratchpad } from "@/lesson/Scratchpad";
 import { Button } from "@/ui/Button";
 import { BottomNav, Splash } from "@/ui/chrome";
@@ -194,6 +195,7 @@ export function LabMenu({ owner, topics, notes=[] }: { owner: string; topics: La
           <p>Wähle einen Lernbereich und probiere eine Aufgabe aus.</p></div></div>
       <button type="button" className="mt-3 min-h-11 rounded-xl bg-white px-4 font-bold" onClick={()=>setSearchQuery("")}>Aufgabe finden</button>
       <LabSamples visit={visit} size={size} onStart={start} />
+      <Link href={coverageHref} className="inline-flex min-h-11 items-center underline">Labor und Lernpfad vergleichen</Link>
     </header>
     {notes.length>0 && <details className="mb-3 rounded-xl bg-white px-3">
       <summary className="cursor-pointer py-3 font-bold">Mein Merkzettel ({notes.length})</summary>
@@ -292,6 +294,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
     </ul>}
     <p>{title} · {firstRight} von {round.count} {round.count===1?"Aufgabe":"Aufgaben"} gleich beim ersten Versuch gelöst.</p>
     {round instanceof LabRound && <TopicLink topic={round.topic}/>}
+    {(round instanceof LabRound || round instanceof PathSkillRound) && <SkillStation skill={round instanceof LabRound?LAB_TOPICS[round.topic].skillId:round.skill}/>}
     {round instanceof LearningRound && <ThinkFurther key={round.id} item={thinkFurther(round)}/>}
     {round instanceof ReportPracticeRound ? <Button onClick={onBack}>Zum Mathe-Labor</Button> :
       round instanceof LabNoteRound ? <><Button onClick={()=>{round.finish(true);onBack();}}>Auf meinem Merkzettel behalten</Button>

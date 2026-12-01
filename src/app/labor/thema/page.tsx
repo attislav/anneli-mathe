@@ -8,6 +8,7 @@ import { topicFromLink } from "@/game/topicLink";
 import { PathSkillRound, isPathSkill } from "@/game/pathPractice";
 import { getSkill } from "@/game/skills";
 import { PathTopics } from "@/screens/PathTopics";
+import { Coverage, SkillStation } from "@/screens/SkillStation";
 import { LabActivity } from "@/screens/LabScreen";
 import { RoundSize } from "@/screens/LabSearch";
 import { Onboarding } from "@/screens/Onboarding";
@@ -29,6 +30,7 @@ function TopicPractice({ selection, owner }: { selection: Selection; owner: stri
     <p>{info.prompt}</p>
     <RoundSize size={size} onChange={setSize}/>
     <Button onClick={()=>setRound("topic" in selection ? new LabRound(selection.topic, owner, size) : PathSkillRound.start(owner,selection.skill,size))}>Übung starten</Button>
+    <SkillStation skill={"topic" in selection?LAB_TOPICS[selection.topic].skillId:selection.skill}/>
     {"topic" in selection ? <LinkButton href="/labor/" tone="white">Alle Themen im Labor</LinkButton>
       : <LinkButton href="/labor/thema/" tone="white">Andere Pfadthemen</LinkButton>}
   </main>;
@@ -51,6 +53,7 @@ function LinkedTopic() {
   if (needsProfilePick()) return <ProfilePicker/>;
   if (!save.profile) return <Onboarding/>;
   const owner = activeProfileId();
+  if(params.get("uebersicht")==="1" && !topic && skill===null)return <Coverage key={owner+"-"+save.grade} save={save}/>;
   const key=[owner,save.grade,topic,skill].join("-");
   if(topic) return <TopicPractice key={key} selection={{topic}} owner={owner}/>;
   if(skill===null) {

@@ -18,6 +18,8 @@ Pfad- und Laboraufgaben haben ein freiwilliges Rechenblatt. Kinder können Plät
 
 Schulaufträge lassen sich als Link mit zwei oder drei Themen weitergeben. Ein anderes Kind kann die Runde ausprobieren oder die Themen ausdrücklich als eigenen Schulauftrag übernehmen. Der Link enthält nur die Themenauswahl.
 
+„Labor und Lernpfad“ zeigt je Klasse, welche Labor-Einzelthemen eine Pfadkompetenz üben. Beim Thema sieht das Kind die passende Station. Bereits offene Stationen lassen sich direkt als Pfadlektion starten.
+
 Die Sternen-Expedition für Klasse 3 enthält zwei weitere Stationen. Kinder berechnen Teilprodukte oder Teilquotienten, fügen sie zusammen und prüfen mit der Umkehroperation. Beide Kompetenzen erscheinen im Lernbericht und in der persönlichen Runde. In der anschließenden Station „Mal oder geteilt?“ wählen Kinder eine Rechnung zu einer Geschichte, rechnen und deuten das Ergebnis als Gesamtmenge, Gruppenanzahl oder Menge je Gruppe.
 
 Im Zahlenwald und im Labor bilden Kinder eigene Ja-Nein-Fragen zu Zahlenkarten. Sie überlegen vor der Antwort, wie viele Karten passen, und begründen danach an einer Karte, warum sie ausscheidet.
