@@ -77,6 +77,7 @@ import { CrossTable } from "./CrossTable";
 import { NumberWords } from "./NumberWords";
 import { BagChances } from "./BagChances";
 import { GlueStrips } from "./GlueStrips";
+import { ScaleMap } from "./ScaleMap";
 import { ReverseChain } from "./ReverseChain";
 import { Calibration } from "./Calibration";
 import { ChartScales } from "./ChartScales";
@@ -270,6 +271,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <BagChances {...props} task={task}/>;
     case "glue-strips":
       return <GlueStrips {...props} task={task}/>;
+    case "scale-map":
+      return <ScaleMap {...props} task={task}/>;
     case "reverse-chain":
       return <ReverseChain {...props} task={task}/>;
     case "calibrate-scale":

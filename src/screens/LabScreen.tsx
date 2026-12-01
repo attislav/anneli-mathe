@@ -69,6 +69,7 @@ const cards = {
   numberWords: { Icon: ListChecks, color:"bg-sky-light" },
   bagChances: { Icon: ChartNoAxesColumn, color:"bg-sky-light" },
   glueStrips: { Icon: Route, color:"bg-sky-light" },
+  scaleMap: { Icon: Route, color:"bg-sky-light" },
   reverseChain: { Icon: Cpu, color:"bg-grape-light" },
   columnAdd: { Icon: SquarePlus, color: "bg-sky-light" },
   columnSubtract: { Icon: Grid3X3, color: "bg-grape-light" },

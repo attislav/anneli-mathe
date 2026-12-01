@@ -26,6 +26,7 @@ import { crossTable } from "./crossTable";
 import { numberWords } from "./numberWords";
 import { bagChances } from "./bagChances";
 import { glueStrips } from "./glueStrips";
+import { scaleMap } from "./scaleMap";
 import { reverseChain } from "./reverseChain";
 import { columnMath } from "./columnMath";
 import { calibrateScale } from "./calibrateScale";
@@ -105,6 +106,7 @@ export const LAB_TOPICS = {
   numberWords: {title:"Zahlwörter legen und lesen",prompt:"Lies ein langes Zahlwort in die Stellentafel. Lege zum neuen Material das passende Wort.",skillId:"zahlwoerter",generate:numberWords},
   bagChances: {title:"In welchem Beutel ziehst du eher einen Stern?",prompt:"Lege vollständige Beutelbilder dazu, vergleiche gleich große Mengen und prüfe einen Tausch.",skillId:"chancenVergleichen",generate:bagChances},
   glueStrips: {title:"Papierstreifen kleben",prompt:"Wähle die Klebestellen, markiere doppelte Zentimeter und ergänze die Länge für einen neuen Streifen.",skillId:"klebestrecken",generate:glueStrips},
+  scaleMap: {title:"Der Gartenweg auf zwei Plänen",prompt:"Setze Baum und Teich am neuen Raster. Plane eine Bank im richtigen Abstand und bestimme die echte Weglänge.",skillId:"planSkala",generate:scaleMap},
   reverseChain: {title:"Rechenketten rückwärts",prompt:"Mache die Maschinen rückgängig und finde die Startzahl.",skillId:"kettenUmkehren",generate:reverseChain},
   columnAdd: {title:"Stellenwerkstatt: schriftlich addieren",prompt:"Ordne die Ziffern und bündle in jeder Spalte.",skillId:"spaltenPlus",generate:level=>columnMath(level,false)},
   columnSubtract: {title:"Stellenwerkstatt: schriftlich subtrahieren",prompt:"Tausche bei Bedarf einen Hunderter oder Zehner und rechne spaltenweise.",skillId:"spaltenMinus",generate:level=>columnMath(level,true)},

@@ -2,6 +2,7 @@
 // Zahlen bis 1000. Hunderter, Zehner, Einer; Zahlenstrahl bis 1000;
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
+import { scaleMap } from "./scaleMap";
 import { bagChances } from "./bagChances";
 import { crossTable } from "./crossTable";
 import { stopwatch } from "./stopwatch";
@@ -309,4 +310,5 @@ const stoppzeiten: Skill = {id:"stoppzeiten",title:"Teilstrecken mit Minuten und
 const wetterdaten: Skill = {id:"wetterdaten",title:"Temperaturen und ihre Veränderungen vergleichen",world:"expedition",gen:({level})=>weatherDiary(level)};
 const kreuztabellen:Skill={id:"kreuztabellen",title:"Kreuztabellen mit Zeilen- und Spaltensummen ergänzen",world:"expedition",gen:({level})=>crossTable(level)};
 const chancenVergleichen:Skill={id:"chancenVergleichen",title:"Chancen bei verschieden großen Mengen vergleichen",world:"expedition",gen:({level})=>bagChances(level)};
-export const EXPEDITION_SKILLS: Skill[] = [stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const planSkala:Skill={id:"planSkala",title:"Orte auf Pläne mit einer anderen Skala übertragen",world:"expedition",gen:({level})=>scaleMap(level)};
+export const EXPEDITION_SKILLS: Skill[] = [planSkala, stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

@@ -50,6 +50,8 @@ Bei „In welchem Beutel ziehst du eher einen Stern?“ legen Kinder ganze Kopie
 
 Bei „Papierstreifen kleben“ wählen Kinder die Breite ihrer Klebestellen, markieren alle doppelt belegten Zentimeter und berechnen die Länge ihres eigenen Bands. Beim Verlängern bestimmen sie einen neuen Streifen einschließlich Klebestelle.
 
+Auf zwei unterschiedlich skalierten Gartenplänen übertragen Kinder einen tatsächlichen Weg relativ zum Tor. Auf dem neuen Plan legen sie eine Sitzbank in einem vorgegebenen Meterabstand an und bestimmen die Länge des gesamten Wegs.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.
