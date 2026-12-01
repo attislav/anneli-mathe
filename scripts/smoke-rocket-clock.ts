@@ -1,8 +1,25 @@
 import assert from "node:assert/strict";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {GameShell} from "../src/games/GameShell";
+import {arcadeTimeLabel} from "../src/screens/ArcadeScreen";
 import {ArcadeClock} from "../src/game/arcadeClock";
 import {FLIGHTS,rocketFlight} from "../src/game/starRocket";
-import {activeProfileId,addProfile,createProfile,readSave,updateSettings} from "../src/game/state";
+import {activeProfileId,addProfile,createProfile,emptyState,readSave,updateSettings} from "../src/game/state";
 
+for(const [seconds,expected] of [[1,"1 Sekunde"],[59,"59 Sekunden"],[60,"1 Minute"],[61,"1 Minute und 1 Sekunde"],[121,"2 Minuten und 1 Sekunde"]] as const){
+  assert.equal(arcadeTimeLabel(seconds),expected);
+}
+const save=emptyState();
+const launchProps={
+  save:{...save,coins:20,settings:{...save.settings,arcadeMinutes:1},today:{...save.today,arcadeSeconds:59}},
+  gameId:"/spielen/sternenrakete",title:"Sternen-Rakete",rules:"",tone:"#24275E",elapsed:true,children:()=>null,
+};
+const launch=renderToStaticMarkup(createElement(GameShell, launchProps));
+assert.match(launch,/1 Sekunde Spielzeit/);
+assert.match(launch,/endet deine Runde automatisch/);
+assert.match(launch,/20 Münzen/);
+assert.match(launch,/aria-describedby="rocket-time"/);
 const data=new Map<string,string>();
 const storage={getItem:(key:string)=>data.get(key)??null,setItem:(key:string,value:string)=>data.set(key,value)};
 Object.defineProperty(globalThis,"window",{value:{localStorage:storage,sessionStorage:storage}});

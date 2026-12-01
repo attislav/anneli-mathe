@@ -15,6 +15,15 @@ export function arcadeSecondsLeft(save: SaveState): number {
   return Math.max(0, save.settings.arcadeMinutes * 60 - save.today.arcadeSeconds);
 }
 
+export function arcadeTimeLabel(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  const parts: string[] = [];
+  if (minutes > 0) parts.push(`${minutes} ${minutes === 1 ? "Minute" : "Minuten"}`);
+  if (rest > 0 || !minutes) parts.push(`${rest} ${rest === 1 ? "Sekunde" : "Sekunden"}`);
+  return parts.join(" und ");
+}
+
 const GAMES = [
   { href: "/spielen/ballons", name: "Ballon-Platzen", color: "#FF5D9E", shade: "#C93B77", art: "balloons" },
   { href: "/spielen/memory", name: "Rechen-Memory", color: "#4CC3FF", shade: "#2A9FD9", art: "cards" },
@@ -26,7 +35,6 @@ export function ArcadeScreen({ save }: { save: SaveState }) {
   const left = arcadeSecondsLeft(save);
   useBackdrop("#24275E");
   const total = save.settings.arcadeMinutes * 60;
-  const minutes = Math.ceil(left / 60);
   return (
     <div className="mx-auto min-h-dvh max-w-xl bg-night px-4 pb-28 pt-5 text-white">
       <div className="flex items-center justify-between">
@@ -42,9 +50,7 @@ export function ArcadeScreen({ save }: { save: SaveState }) {
           <Clock size={28} strokeWidth={2.6} />
         </div>
         <div className="flex-1">
-          <div className="font-display text-xl font-semibold">{left > 0 ? (left<60
-            ? `Heute noch ${left} ${left===1?"Sekunde":"Sekunden"}`
-            : `Heute noch ${minutes} ${minutes === 1 ? "Minute" : "Minuten"}`) : "Für heute ist Schluss!"}</div>
+          <div className="font-display text-xl font-semibold">{left > 0 ? `Heute noch ${arcadeTimeLabel(left)}` : "Für heute ist Schluss!"}</div>
           <div className="my-1.5 h-2.5 overflow-hidden rounded-full bg-night">
             <div className="h-full rounded-full bg-sun" style={{ width: `${total ? (left / total) * 100 : 0}%` }} />
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {Rocket, Star} from "lucide-react";
 import {FLIGHTS, LANDING_POINTS, rocketFlight, type Flight} from "@/game/starRocket";
 import {Button} from "@/ui/Button";
@@ -29,6 +29,12 @@ export function StarRocket({onEnd,onScore}:{onEnd:(score:number)=>void;onScore?:
   const [landed,setLanded]=useState(false);
   const [feedback,setFeedback]=useState("");
   const ended=useRef(false);
+  const flightHeading = useRef<HTMLHeadingElement>(null);
+  const continueButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (landed) continueButton.current?.focus();
+    else flightHeading.current?.focus();
+  }, [index, landed]);
   const position=route.at(-1)??flight.start;
   const score=(index+Number(landed))*LANDING_POINTS;
   function end(){
@@ -47,7 +53,7 @@ export function StarRocket({onEnd,onScore}:{onEnd:(score:number)=>void;onScore?:
     <header className="flex items-center justify-between"><h1 className="font-display text-3xl">Sternen-Rakete</h1>
       <span>{score} Punkte</span></header>
     <section className="rounded-3xl bg-night-light p-4">
-      <h2 className="font-display text-2xl">Flug {index+1} von {FLIGHTS}</h2>
+      <h2 ref={flightHeading} tabIndex={-1} className="font-display text-2xl">Flug {index+1} von {FLIGHTS}</h2>
       <p>Start {flight.start} · Ziel {flight.target}</p>
       <FlightLine flight={flight} position={position}/>
       <p className="font-bold" aria-live="polite">Rakete auf {position}</p>
@@ -62,7 +68,7 @@ export function StarRocket({onEnd,onScore}:{onEnd:(score:number)=>void;onScore?:
       <Button tone="sun" onClick={check}>Landung prüfen</Button></>}
     {route.length>0&&<p className="break-words">Dein Flugweg: {[flight.start,...route].join(" → ")}</p>}
     <p role="status">{feedback}</p>
-    {landed&&<Button tone="sun" onClick={()=>{
+    {landed&&<Button ref={continueButton} tone="sun" onClick={()=>{
       if(index+1===FLIGHTS){end();return;}
       const next=index+1;setIndex(next);setFlight(rocketFlight(next));setRoute([]);setFeedback("");setLanded(false);
     }}>{index+1===FLIGHTS?"Runde abschließen":"Nächster Flug"}</Button>}
