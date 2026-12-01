@@ -41,6 +41,20 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Next exports directory routes with a final slash. The incoming URL and its
+// search parameters stay intact for the client that selects the child or task.
+async function cachedPage(cache, req) {
+  const direct = await cache.match(req, { ignoreSearch: true });
+  if (direct?.ok) return direct;
+  const url = new URL(req.url);
+  if (!url.pathname.endsWith("/")) {
+    url.pathname += "/";
+    url.search = "";
+    const directory = await cache.match(url.href);
+    if (directory?.ok) return directory;
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -50,11 +64,18 @@ self.addEventListener("fetch", (event) => {
       (async () => {
         try {
           const res = await fetch(req);
-          const cache = await caches.open(CACHE);
-          cache.put(req, res.clone());
+          if (res.status >= 500) {
+            const cache = await caches.open(CACHE);
+            return (await cachedPage(cache, req)) || res;
+          }
+          if (res.ok) {
+            const copy = res.clone();
+            event.waitUntil(caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {}));
+          }
           return res;
         } catch {
-          const cached = (await caches.match(req, { ignoreSearch: true })) || (await caches.match("/"));
+          const cache = await caches.open(CACHE);
+          const cached = (await cachedPage(cache, req)) || (await cache.match("/"));
           return cached || Response.error();
         }
       })(),

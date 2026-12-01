@@ -9,6 +9,7 @@
     "lint": "eslint",
     "collect:speech": "tsx scripts/collect-speech.ts",
     "gen:training-audio": "tsx --env-file=.env.local scripts/generate-training-audio.ts",
+    "smoke:offline": "node scripts/smoke-offline-links.mjs",
     "smoke:training": "tsx scripts/smoke-training.ts",
     "smoke:arcade": "tsx scripts/smoke-rocket-clock.ts",
     "smoke:game": "tsx scripts/smoke-quiet-display.ts && tsx scripts/smoke-game.ts",
