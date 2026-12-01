@@ -3,6 +3,7 @@
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
 import type { TaskDraft } from "./types";
+import { calibrateScale } from "./calibrateScale";
 import { connection } from "./connection";
 import { groupStory,storyKinds } from "./groupStories";
 import { productSteps } from "./productSteps";
@@ -288,4 +289,5 @@ const malOderGeteilt: Skill = {
   gen:({level,position})=>groupStory(level,position===undefined?undefined:storyKinds[position%storyKinds.length]),
 };
 const anschlussPlanen:Skill={id:"anschlussPlanen",title:"Anschlussfahrten planen",world:"expedition",gen:({level})=>connection(level)};
-export const EXPEDITION_SKILLS: Skill[] = [anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const skalaKalibrieren:Skill={id:"skalaKalibrieren",title:"Messskalen ergänzen und einstellen",world:"expedition",gen:({level})=>calibrateScale(level)};
+export const EXPEDITION_SKILLS: Skill[] = [skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

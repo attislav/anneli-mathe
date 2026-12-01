@@ -14,6 +14,8 @@ Im Labor und auf dem Klasse-3-Pfad planen Kinder eine Fahrt mit Zug und Bus. Sie
 
 Im Detektivbüro und im Labor vergleichen Kinder zwei Diagramme mit verschiedenen Skalen. Sie lesen die tatsächlichen Mengen ab und zeichnen eine Säule mit der anderen Skala neu.
 
+Auf dem Klasse-3-Pfad und im Labor reparieren Kinder Messskalen. Sie zählen die Abstände zwischen zwei Referenzwerten, bestimmen die Schrittweite und prüfen die Skala mit einem neuen Messwert.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.
