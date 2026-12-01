@@ -3,6 +3,7 @@
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
 import type { TaskDraft } from "./types";
+import { connection } from "./connection";
 import { groupStory,storyKinds } from "./groupStories";
 import { productSteps } from "./productSteps";
 import { writtenSteps } from "./writtenSteps";
@@ -286,4 +287,5 @@ const malOderGeteilt: Skill = {
   id:"malOderGeteilt",title:"Mal oder geteilt in Sachaufgaben",world:"expedition",
   gen:({level,position})=>groupStory(level,position===undefined?undefined:storyKinds[position%storyKinds.length]),
 };
-export const EXPEDITION_SKILLS: Skill[] = [malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const anschlussPlanen:Skill={id:"anschlussPlanen",title:"Anschlussfahrten planen",world:"expedition",gen:({level})=>connection(level)};
+export const EXPEDITION_SKILLS: Skill[] = [anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

@@ -34,6 +34,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if (t.format === "sum-packet") return JSON.stringify([t.skillId, t.format, t.before, t.changes, t.exact]);
   if (t.format === "tile-floor") return JSON.stringify([t.skillId, t.format, t.width, t.height, t.example]);
   if (t.format === "class-survey") return JSON.stringify([t.skillId, t.format, t.categories, t.votes, t.target, t.compare]);
+  if (t.format==="connection") return JSON.stringify([t.format,t.trains,t.buses,t.walk,t.deadline,t.delay]);
   if (t.format === "bus-table") return JSON.stringify([t.skillId, t.format, t.stops, t.trips, t.from, t.to, t.earliest]);
   if (t.format === "hundred-window") return JSON.stringify([t.skillId, t.format, t.start, t.size, t.gaps]);
   if (t.format === "length-strips") return JSON.stringify([t.skillId, t.format, t.target, [...t.lengths].sort((a,b) => a-b)]);

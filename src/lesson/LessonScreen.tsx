@@ -191,7 +191,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   };
 
   useEffect(() => {
-    if (status !== "right" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "product-steps") return;
+    if (status !== "right" || task.format === "connection" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "product-steps") return;
     autoNext.current = setTimeout(advance, 1300);
     return () => {
       if (autoNext.current) clearTimeout(autoNext.current);
@@ -323,6 +323,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
 
 function Feedback({ status, task, hint, praise, onNext, onHelp }: { status: Status; task: Task; hint?: string; praise: string; onNext: () => void; onHelp: () => void }) {
   const reveal = status === "reveal";
+  const placement=task.format==="connection"&&status!=="wrong"?"relative mt-3":"fixed inset-x-0 bottom-0";
   const feedback = reveal ? task.solution : hint ?? task.hint;
   // Erst lesen, dann weiter: Bei Tipp und Lösung wird der Knopf erst nach kurzer
   // Pause aktiv — so kann man sie nicht einfach wegklicken.
@@ -333,7 +334,7 @@ function Feedback({ status, task, hint, praise, onNext, onHelp }: { status: Stat
   }, [reveal]);
   if (status === "right") {
     return (
-      <div className="anim-sheet fixed inset-x-0 bottom-0 z-40 mx-auto max-w-xl rounded-t-[28px] border-t-4 border-leaf bg-leaf-light px-5 pb-[calc(26px+env(safe-area-inset-bottom))] pt-5">
+      <div className={`anim-sheet ${placement} z-40 mx-auto max-w-xl rounded-t-[28px] border-t-4 border-leaf bg-leaf-light px-5 pb-[calc(26px+env(safe-area-inset-bottom))] pt-5`}>
         <div className="mb-4 flex items-center gap-3">
           <div className="anim-pop flex h-12 w-12 items-center justify-center rounded-full bg-leaf text-white">
             <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
@@ -350,7 +351,7 @@ function Feedback({ status, task, hint, praise, onNext, onHelp }: { status: Stat
   }
   const jumps = jumpsFor("term" in task ? task.term : undefined);
   return (
-    <div className="anim-sheet fixed inset-x-0 bottom-0 z-40 mx-auto max-w-xl rounded-t-[28px] border-t-4 border-[#FFB648] bg-[#FFF1DB] px-5 pb-[calc(26px+env(safe-area-inset-bottom))] pt-5">
+    <div className={`anim-sheet ${placement} z-40 mx-auto max-w-xl rounded-t-[28px] border-t-4 border-[#FFB648] bg-[#FFF1DB] px-5 pb-[calc(26px+env(safe-area-inset-bottom))] pt-5`}>
       <div className="mb-4 flex items-start gap-3">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FFB648] text-white">
           <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">

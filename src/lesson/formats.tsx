@@ -63,6 +63,7 @@ import { ParcelMass } from "./ParcelMass";
 import { EqualFence } from "./EqualFence";
 import { GardenFence } from "./GardenFence";
 import { WheelOrders } from "./WheelOrders";
+import { Connection } from "./Connection";
 import { ProductSteps } from "./ProductSteps";
 import { WrittenSteps } from "./WrittenSteps";
 import { FoldCorner } from "./FoldCorner";
@@ -218,6 +219,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <SnackPair {...props} task={task} />;
     case "class-survey":
       return <ClassSurvey {...props} task={task} />;
+    case "connection":
+      return <Connection {...props} task={task}/>;
     case "bus-table":
       return <BusTable {...props} task={task} />;
     case "hundred-window":

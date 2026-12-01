@@ -52,6 +52,7 @@ const cards = {
   packets: { Icon: SquarePlus, color: "bg-grape-light" },
   tiles: { Icon: Blocks, color: "bg-coin-light" },
   survey: { Icon: ListChecks, color: "bg-leaf-light" },
+  connection: { Icon: BusFront, color:"bg-sky-light" },
   bus: { Icon: BusFront, color: "bg-sun-light" },
   window: { Icon: Grid3X3, color: "bg-sky-light" },
   detective: { Icon: ListChecks, color: "bg-sky-light" },

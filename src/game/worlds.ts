@@ -371,6 +371,7 @@ export const GRADE_THREE_WORLD:World={
     {id:"klasse3-mal",kind:"lesson",title:"Halbschriftlich multiplizieren",skills:["teilprodukte"]},
     {id:"klasse3-teilen",kind:"lesson",title:"In Teilen teilen und mit Mal prüfen",skills:["teilquotienten"]},
     {id:"klasse3-mal-oder-geteilt",kind:"lesson",title:"Mal oder geteilt?",skills:["malOderGeteilt"]},
+    {id:"klasse3-anschluss",kind:"lesson",title:"Schaffe ich den Anschluss?",skills:["anschlussPlanen"]},
   ],
 };
 export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;

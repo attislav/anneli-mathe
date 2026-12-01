@@ -85,5 +85,5 @@ while(task){
 for(const start of ["Es gibt","Verteile","Packe","Lea hat"])assert.ok(questions.some(q=>q.startsWith(start)));
 recordLesson({node:station.node,world:station.world,tier:0,stars:3,coins:0,xp:5,tasks:run.done,firstTry:run.firstTry,mastery:run.mastery,rewards:[],passed:true});
 assert.equal(skillReports(readSave()).find(report=>report.id===skill)?.count,run.done);
-assert.equal(currentNode(readSave()),null);
+assert.equal(currentNode(readSave())?.node.id,"klasse3-anschluss");
 console.log("Alle vier Sachmodelle, Zahlen, Einheiten, Lerninteraktion, Altpfad und Lernbericht geprüft.");
