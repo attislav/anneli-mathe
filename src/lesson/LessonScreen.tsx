@@ -195,12 +195,12 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
   };
 
   useEffect(() => {
-    if (status !== "right" || task.format === "connection" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "product-steps") return;
+    if (save.settings.manualNext || status !== "right" || task.format === "connection" || task.format === "split-array" || task.format === "write-question" || task.format === "two-ways" || task.format === "written-steps" || task.format === "product-steps") return;
     autoNext.current = setTimeout(advance, 1300);
     return () => {
       if (autoNext.current) clearTimeout(autoNext.current);
     };
-  }, [status, advance, task.format]);
+  }, [status, advance, task.format, save.settings.manualNext]);
 
   const onAnswer = (correct: boolean, hint?: string) => {
     if (status !== "ask" || activeProfileId() !== owner || readSave().grade !== grade) return;

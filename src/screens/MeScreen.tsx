@@ -87,6 +87,7 @@ export function MeScreen({ save }: { save: SaveState }) {
         <Toggle label="Töne" on={save.settings.sound} onChange={(v) => updateSettings({ sound: v })} icon={save.settings.sound ? <Volume2 /> : <VolumeX />} />
         <Toggle label="Stimme (Lob & Begrüßung)" on={save.settings.voice} onChange={(v) => updateSettings({ voice: v })} />
         <Toggle label="Aufgaben automatisch vorlesen" on={save.settings.autoRead} onChange={(v) => updateSettings({ autoRead: v })} />
+        <Toggle label="In Lektionen selbst auf „Weiter“ tippen" on={save.settings.manualNext} onChange={(v) => updateSettings({ manualNext: v })} />
       </div>
 
       <Link href="/wer/" className="mt-4 flex items-center justify-between rounded-[24px] bg-white p-4 font-extrabold">
@@ -123,7 +124,7 @@ function Toggle({ label, on, onChange, icon }: { label: string; on: boolean; onC
         {label}
       </span>
       <input type="checkbox" checked={on} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
-      <span className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${on ? "bg-leaf" : "bg-cloud-dark"}`}>
+      <span className={`relative h-8 w-14 shrink-0 rounded-full transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-grape ${on ? "bg-leaf" : "bg-cloud-dark"}`}>
         <span className={`absolute top-1 h-6 w-6 rounded-full bg-white transition-all ${on ? "left-7" : "left-1"}`} />
       </span>
     </label>
