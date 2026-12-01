@@ -38,7 +38,7 @@ export function MeScreen({ save }: { save: SaveState }) {
           {save.coins}
         </div>
         {Array.from({ length: hearts }, (_, i) => (
-          <Heart key={i} className="anim-float absolute fill-rose text-rose" size={28} style={{ left: `${30 + ((i * 17) % 40)}%`, top: 60, animationDelay: `${(i % 4) * 0.1}s` }} />
+          <Heart key={i} className="decorative-particles anim-float absolute fill-rose text-rose" size={28} style={{ left: `${30 + ((i * 17) % 40)}%`, top: 60, animationDelay: `${(i % 4) * 0.1}s` }} />
         ))}
         <Pet species={profile.pet} stage={stage} mood={fedToday ? "joy" : "happy"} equipped={save.equipped} size={190} className={hearts ? "anim-pop" : "anim-bob"} />
         <h1 className="font-display text-3xl font-semibold">{profile.petName}</h1>
@@ -87,6 +87,8 @@ export function MeScreen({ save }: { save: SaveState }) {
         <Toggle label="Töne" on={save.settings.sound} onChange={(v) => updateSettings({ sound: v })} icon={save.settings.sound ? <Volume2 /> : <VolumeX />} />
         <Toggle label="Stimme (Lob & Begrüßung)" on={save.settings.voice} onChange={(v) => updateSettings({ voice: v })} />
         <Toggle label="Aufgaben automatisch vorlesen" on={save.settings.autoRead} onChange={(v) => updateSettings({ autoRead: v })} />
+        <Toggle label="Ruhige Darstellung ohne Wackeln und Konfetti" on={save.settings.quietDisplay} onChange={(v) => updateSettings({ quietDisplay: v })} />
+        <p className="text-sm text-ink-soft">Wenn dein Gerät weniger Bewegung anfordert, ist die Darstellung automatisch ruhig.</p>
         <Toggle label="In Lektionen selbst auf „Weiter“ tippen" on={save.settings.manualNext} onChange={(v) => updateSettings({ manualNext: v })} />
       </div>
 

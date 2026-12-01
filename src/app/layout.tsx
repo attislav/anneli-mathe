@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 import { RegisterSW } from "@/ui/RegisterSW";
+import { MotionPreference } from "@/ui/MotionPreference";
 import { ImportFromLink } from "@/ui/Transfer";
 
 const nunito = Nunito({
@@ -29,8 +30,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: "#7b4dff",
 };
 
@@ -38,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="de" className={`${nunito.variable} ${fredoka.variable} h-full antialiased`}>
       <body className="min-h-full font-sans font-bold">
+        <MotionPreference />
         {children}
         <RegisterSW />
         <ImportFromLink />

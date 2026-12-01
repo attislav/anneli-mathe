@@ -152,20 +152,31 @@ button {
   75% { transform: translateX(10px); }
 }
 
-.anim-pop { animation: pop-in 0.4s ease-out both; }
-.anim-bob { animation: bob 2.2s ease-in-out infinite; }
-.anim-ring { animation: ring 1.6s ease-out infinite; }
-.anim-wiggle { animation: wiggle 0.5s ease-in-out 2; }
-.anim-shake { animation: shake 1.2s ease-in-out infinite; }
-.anim-sheet { animation: sheet-up 0.28s ease-out both; }
-.anim-float { animation: float-up 0.9s ease-out both; }
-.anim-fade { animation: fade-in 0.3s ease-out both; }
-.anim-hatch { animation: hatch 1.2s ease-in-out both; }
-.anim-hit { animation: hit 0.4s ease-in-out; }
+.anim-pop { animation: var(--decorative-motion, pop-in 0.4s ease-out both); }
+.anim-bob { animation: var(--decorative-motion, bob 2.2s ease-in-out infinite); }
+.anim-ring { animation: var(--decorative-motion, ring 1.6s ease-out infinite); }
+.anim-wiggle { animation: var(--decorative-motion, wiggle 0.5s ease-in-out 2); }
+.anim-shake { animation: var(--decorative-motion, shake 1.2s ease-in-out infinite); }
+.anim-sheet { animation: var(--decorative-motion, sheet-up 0.28s ease-out both); }
+/* Points and error text stay still in quiet mode and disappear after the same interval. */
+@keyframes still-flash { from { opacity: 1; } to { opacity: 0; } }
+.anim-float { animation: var(--flash-motion, float-up 0.9s ease-out both); }
+.anim-fade { animation: var(--decorative-motion, fade-in 0.3s ease-out both); }
+.anim-hatch { animation: var(--decorative-motion, hatch 1.2s ease-in-out both); }
+.anim-hit { animation: var(--decorative-motion, hit 0.4s ease-in-out); }
 
+.decorative-particles { display: var(--particle-display, block); }
+
+:root[data-quiet-display] {
+  --decorative-motion: none;
+  --particle-display: none;
+  --flash-motion: still-flash 0.9s step-end both;
+}
 @media (prefers-reduced-motion: reduce) {
-  .anim-pop, .anim-bob, .anim-ring, .anim-wiggle, .anim-shake, .anim-float, .anim-hatch, .anim-hit {
-    animation: none;
+  :root {
+    --decorative-motion: none;
+    --particle-display: none;
+    --flash-motion: still-flash 0.9s step-end both;
   }
 }
 

@@ -95,7 +95,7 @@ export function Confetti({ pieces = 40 }: { pieces?: number }) {
     })),
   );
   return (
-    <div className="pointer-events-none fixed inset-0 z-40 overflow-hidden" aria-hidden="true">
+    <div className="decorative-particles pointer-events-none fixed inset-0 z-40 overflow-hidden" aria-hidden="true">
       {items.map((c, i) => (
         <span
           key={i}

@@ -135,10 +135,12 @@ export function TenTower({ onEnd }: { onEnd: (score: number) => void }) {
     if (total > 10) {
       // Sanftes Nein: Turm wackelt, Klotz fällt weiter.
       sfx.wrong();
-      el.querySelector("[data-tower]")?.animate(
-        [{ transform: "rotate(0)" }, { transform: "rotate(-6deg)" }, { transform: "rotate(6deg)" }, { transform: "rotate(-3deg)" }, { transform: "rotate(0)" }],
-        { duration: 450, easing: "ease-in-out" },
-      );
+      if (getComputedStyle(el).getPropertyValue("--decorative-motion").trim() !== "none") {
+        el.querySelector("[data-tower]")?.animate?.(
+          [{ transform: "rotate(0)" }, { transform: "rotate(-6deg)" }, { transform: "rotate(6deg)" }, { transform: "rotate(-3deg)" }, { transform: "rotate(0)" }],
+          { duration: 450, easing: "ease-in-out" },
+        );
+      }
       setFlash({ id: flashId.current++, text: "zu viel", x, big: false });
       return;
     }
