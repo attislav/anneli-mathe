@@ -376,6 +376,7 @@ export const GRADE_THREE_WORLD:World={
     {id:"klasse3-wanderung",kind:"lesson",title:"Wandern mit Kilometerpfosten",skills:["wanderStrecken"]},
     {id:"klasse3-spalten-plus",kind:"lesson",title:"Schriftlich addieren mit Übertrag",skills:["spaltenPlus"]},
     {id:"klasse3-spalten-minus",kind:"lesson",title:"Schriftlich subtrahieren und tauschen",skills:["spaltenMinus"]},
+    {id:"klasse3-gruppenkurs",kind:"lesson",title:"Was kostet der Gruppenkurs?",skills:["gruppenTarife"]},
   ],
 };
 export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;

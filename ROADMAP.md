@@ -22,6 +22,8 @@ Bei „Wandern mit Kilometerpfosten“ ermitteln Kinder die Entfernung zwischen 
 
 Im Formen-Ozean und Labor ordnen Kinder Vierecke mit zwei Regeln ein. Auch gedrehte Quadrate zählen als Rechtecke. Ein selbst gewähltes Rechteck mit verschieden langen Seiten widerlegt die Umkehrung.
 
+Bei „Was kostet der Gruppenkurs?“ vergleichen Kinder in der Sternen-Expedition und im Labor zwei Tarife. Eine neue Teilnehmerzahl verändert die Kinderkosten, der einmalige Gruppenpreis bleibt bestehen. Gleich teure Angebote sind eine mögliche Antwort.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

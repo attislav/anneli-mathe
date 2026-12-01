@@ -56,6 +56,7 @@ const cards = {
   survey: { Icon: ListChecks, color: "bg-leaf-light" },
   walk: { Icon: Route, color:"bg-sky-light" },
   shapeFamily: { Icon: Grid3X3, color:"bg-sky-light" },
+  groupRates: { Icon: ShoppingBasket, color:"bg-sky-light" },
   reverseChain: { Icon: Cpu, color:"bg-grape-light" },
   columnAdd: { Icon: SquarePlus, color: "bg-sky-light" },
   columnSubtract: { Icon: Grid3X3, color: "bg-grape-light" },

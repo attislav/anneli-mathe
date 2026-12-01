@@ -2,6 +2,7 @@
 // Zahlen bis 1000. Hunderter, Zehner, Einer; Zahlenstrahl bis 1000;
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
+import { groupRates } from "./groupRates";
 import { kilometreWalk } from "./kilometreWalk";
 import type { TaskDraft } from "./types";
 import { calibrateScale } from "./calibrateScale";
@@ -295,4 +296,5 @@ const malOderGeteilt: Skill = {
 const anschlussPlanen:Skill={id:"anschlussPlanen",title:"Anschlussfahrten planen",world:"expedition",gen:({level})=>connection(level)};
 const skalaKalibrieren:Skill={id:"skalaKalibrieren",title:"Messskalen ergänzen und einstellen",world:"expedition",gen:({level})=>calibrateScale(level)};
 const wanderStrecken:Skill={id:"wanderStrecken",title:"Wegstrecken in Kilometern und Metern bestimmen",world:"expedition",gen:({level})=>kilometreWalk(level)};
-export const EXPEDITION_SKILLS: Skill[] = [spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const gruppenTarife:Skill={id:"gruppenTarife",title:"Gruppenpreise und Preise pro Kind vergleichen",world:"expedition",gen:({level})=>groupRates(level)};
+export const EXPEDITION_SKILLS: Skill[] = [gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
