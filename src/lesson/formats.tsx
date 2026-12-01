@@ -83,6 +83,7 @@ import { ScaleMap } from "./ScaleMap";
 import { TwiceOrMore } from "./TwiceOrMore";
 import { RestPacking } from "./RestPacking";
 import { NumberMiddle } from "./NumberMiddle";
+import { ShareBread } from "./ShareBread";
 import { ReverseChain } from "./ReverseChain";
 import { Calibration } from "./Calibration";
 import { ChartScales } from "./ChartScales";
@@ -291,6 +292,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <RestPacking {...props} task={task}/>;
     case "number-middle":
       return <NumberMiddle {...props} task={task}/>;
+    case "share-bread":
+      return <ShareBread {...props} task={task}/>;
     case "reverse-chain":
       return <ReverseChain {...props} task={task}/>;
     case "calibrate-scale":

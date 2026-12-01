@@ -50,6 +50,7 @@ export function taskContentKey(t: TaskDraftWithSkill) {
   if(t.format==="twice-more")return JSON.stringify([t.format,t.base,t.red,t.blue]);
   if(t.format==="rest-packing")return JSON.stringify([t.format,t.size,t.total,t.nextTotal,t.slipFull,t.slipRest]);
   if(t.format==="number-middle")return JSON.stringify([t.format,t.left,t.right,t.nextLeft,t.nextRight,t.knownLeft]);
+  if(t.format==="share-bread")return JSON.stringify([t.format,t.loaves,t.guests,t.newGuests,t.stored]);
   if(t.format==="reverse-chain")return JSON.stringify([t.format,t.machines,t.start,t.newStart]);
   if(t.format==="calibrate-scale")return JSON.stringify([t.format,t.unit,t.start,t.step,t.intervals,t.left,t.right,t.missing,t.pointer]);
   if(t.format==="chart-scales")return JSON.stringify([t.format,t.charts,t.target]);

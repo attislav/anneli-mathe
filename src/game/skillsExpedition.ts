@@ -2,6 +2,7 @@
 // Zahlen bis 1000. Hunderter, Zehner, Einer; Zahlenstrahl bis 1000;
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
+import { shareBread } from "./shareBread";
 import { restPacking } from "./restPacking";
 import { scaleMap } from "./scaleMap";
 import { bagChances } from "./bagChances";
@@ -313,4 +314,5 @@ const kreuztabellen:Skill={id:"kreuztabellen",title:"Kreuztabellen mit Zeilen- u
 const chancenVergleichen:Skill={id:"chancenVergleichen",title:"Chancen bei verschieden großen Mengen vergleichen",world:"expedition",gen:({level})=>bagChances(level)};
 const planSkala:Skill={id:"planSkala",title:"Orte auf Pläne mit einer anderen Skala übertragen",world:"expedition",gen:({level})=>scaleMap(level)};
 const restPruefen:Skill={id:"restPruefen",title:"In Teilmengen dividieren und einen Rest prüfen",world:"expedition",gen:({level})=>restPacking(level)};
-export const EXPEDITION_SKILLS: Skill[] = [restPruefen, planSkala, stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const brotAnteile:Skill={id:"brotAnteile",title:"Mehrere Ganze gerecht in Hälften und Vierteln verteilen",world:"expedition",gen:({level})=>shareBread(level)};
+export const EXPEDITION_SKILLS: Skill[] = [brotAnteile, restPruefen, planSkala, stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

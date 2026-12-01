@@ -30,6 +30,7 @@ import { scaleMap } from "./scaleMap";
 import { twiceOrMore } from "./twiceOrMore";
 import { restPacking } from "./restPacking";
 import { numberMiddle } from "./numberMiddle";
+import { shareBread } from "./shareBread";
 import { reverseChain } from "./reverseChain";
 import { columnMath } from "./columnMath";
 import { calibrateScale } from "./calibrateScale";
@@ -117,6 +118,7 @@ export const LAB_TOPICS = {
   twiceMore: {title:"Zwei mehr oder doppelt so viele?",prompt:"Baue zwei verschiedene Mengen. Prüfe am neuen Bild, ob einer, beide oder keiner der Sätze stimmt.",skillId:"vergleichMengen",generate:twiceOrMore},
   restPacking: {title:"Passt noch eine volle Tüte?",prompt:"Packe mehrere Tüten auf einmal und prüfe den neuen Lieferschein auf Gesamtzahl und Rest.",skillId:"restPruefen",generate:restPacking},
   middle: {title:"Die Mitte zwischen zwei Zahlen",prompt:"Gehe von beiden Toren gleich weit. Finde beim neuen Weg das fehlende Tor zur angegebenen Mitte.",skillId:"zahlenMitte",generate:numberMiddle},
+  bread: {title:"Fladenbrote gerecht verteilen",prompt:"Schneide und verteile ganze, halbe und viertel Brote. Rechne den Vorrat für zusätzliche Gäste aus.",skillId:"brotAnteile",generate:shareBread},
   reverseChain: {title:"Rechenketten rückwärts",prompt:"Mache die Maschinen rückgängig und finde die Startzahl.",skillId:"kettenUmkehren",generate:reverseChain},
   columnAdd: {title:"Stellenwerkstatt: schriftlich addieren",prompt:"Ordne die Ziffern und bündle in jeder Spalte.",skillId:"spaltenPlus",generate:level=>columnMath(level,false)},
   columnSubtract: {title:"Stellenwerkstatt: schriftlich subtrahieren",prompt:"Tausche bei Bedarf einen Hunderter oder Zehner und rechne spaltenweise.",skillId:"spaltenMinus",generate:level=>columnMath(level,true)},

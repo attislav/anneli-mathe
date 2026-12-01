@@ -66,6 +66,8 @@ Bei „Passt noch eine volle Tüte?“ packen Kinder eine größere Lieferung in
 
 Im Zahlenwald suchen Kinder die genaue Mitte, indem sie von zwei Toren gleich weit nach innen gehen. Liegt die Mitte zwischen zwei ganzen Zahlen, bleibt die Lücke ausdrücklich sichtbar. Danach finden sie ein fehlendes Tor zum angegebenen Mittelpunkt.
 
+Bei „Fladenbrote gerecht verteilen“ dürfen Kinder ganze, halbe und viertel Brote unterschiedlich auf Tellern anrichten. Entscheidend ist die gleiche Menge. Anschließend bestimmen sie den Bedarf weiterer Gäste in Viertelstücken.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.
