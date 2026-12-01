@@ -45,6 +45,7 @@ import { BoxOrder } from "./BoxOrder";
 import { CubeNet } from "./CubeNet";
 import { RollCube } from "./RollCube";
 import { DotWays } from "./DotWays";
+import { FractionBands } from "./FractionBands";
 import { PortionCompare } from "./PortionCompare";
 import { GrowingFigure } from "./GrowingFigure";
 import { PatternRibbon } from "./PatternRibbon";
@@ -130,6 +131,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <RollCube {...props} task={task} />;
     case "dot-ways":
       return <DotWays {...props} task={task} />;
+    case "fraction-bands":
+      return <FractionBands {...props} task={task}/>;
     case "portion-compare":
       return <PortionCompare {...props} task={task} />;
     case "growing-figure":

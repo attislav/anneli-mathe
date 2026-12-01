@@ -91,6 +91,7 @@ const cards = {
   cubeNet: { Icon: Blocks, color: "bg-sky-light" },
   rollCube: { Icon: Blocks, color: "bg-grape-light" },
   dotWays: { Icon: Grid3X3, color: "bg-leaf-light" },
+  fractionBands: {Icon:Grid3X3,color:"bg-grape-light"},
   portions: { Icon: Grid3X3, color: "bg-coin-light" },
   growth: { Icon: Grid3X3, color: "bg-leaf-light" },
   ribbon: { Icon: Blocks, color: "bg-grape-light" },

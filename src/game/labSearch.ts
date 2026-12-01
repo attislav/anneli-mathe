@@ -23,6 +23,7 @@ const keywords: Record<LabTopic, string> = {
   targetSteps:"plus minus Ziel", pairs:"Zehnerfreunde ergänzen", dotWays:"Punkte zerlegen Mengen", covered:"Menge schätzen reichen",
   window:"Hunderterfeld Nachbarzahlen", detective:"Geheimzahl Zahlenrätsel", machine:"Regel Zahlenfolge",
   packets:"Addition Summe Summanden", split:"mal multiplizieren Einmaleins", chocolate:"teilen gerecht Hälfte Viertel",
+  fractionBands:"Bruch Brüche Bruchstreifen Anteile Hälfte Drittel Sechstel Achtel Zentimeter Band",
   portions:"Hälfte Viertel Schokolade", claims:"gerade ungerade beweisen", methods:"plus minus rechnen", family:"Umkehraufgaben plus minus",
   rest:"teilen Gruppen Rest", balance:"Waage Gleichgewicht", code:"Geheimzeichen Rätsel Ziffern", swap:"Zehner Einer Ziffern",
   estimateLine:"Zahlenstrahl schätzen Mitte", viewpoint:"Blickrichtung Tisch links rechts", pegs:"Gummiband Ecken Rechteck Quadrat",

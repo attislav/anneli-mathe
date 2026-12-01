@@ -6,6 +6,7 @@ import { boxOrder } from "./boxOrder";
 import { cubeNet } from "./cubeNet";
 import { rollCube } from "./rollCube";
 import { dotWays } from "./dotWays";
+import { fractionBands } from "./fractionBands";
 import { portionCompare } from "./portionCompare";
 import { growingFigure } from "./growingFigure";
 import { patternRibbon } from "./patternRibbon";
@@ -119,6 +120,7 @@ export const LAB_TOPICS = {
   cubeNet: { title: "Die Würfelschachtel", prompt: "Ergänze das Netz und finde den Deckel beim Falten.", skillId: "wuerfelNetze", generate: cubeNet },
   rollCube: { title:"Würfel kippen", prompt:"Verfolge den Stern und bestimme seine Endlage.", skillId:"wuerfelKippen", generate:rollCube },
   dotWays: { title:"Wie hast du die Punkte gesehen?", prompt:"Zeige zwei verschiedene Zerlegungen derselben Punktmenge.", skillId:"punktZerlegen", generate:dotWays },
+  fractionBands: {title:"Gleich viel Farbe auf zwei Bändern",prompt:"Wähle einen Anteil, finde ihn auf einem feineren Band und bestimme seine Länge.",skillId:"bruchstreifen",generate:fractionBands},
   portions: { title:"Ist eine Hälfte immer gleich groß?", prompt:"Markiere Anteile auf zwei Tafeln und vergleiche sie.", skillId:"anteileVergleichen", generate:portionCompare },
   growth: { title:"Wie wächst die Figur?", prompt:"Baue die nächste Figur und berechne eine spätere.", skillId:"figurenWachstum", generate:growingFigure },
   ribbon: { title:"Musterband erfinden", prompt:"Lege ein Band und finde seinen kürzesten Baustein.", skillId:"musterbausteine", generate:patternRibbon },

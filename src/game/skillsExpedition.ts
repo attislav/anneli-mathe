@@ -9,6 +9,7 @@ import { calibrateScale } from "./calibrateScale";
 import { connection } from "./connection";
 import { groupStory,storyKinds } from "./groupStories";
 import { columnMath } from "./columnMath";
+import { fractionBands } from "./fractionBands";
 import { productSteps } from "./productSteps";
 import { writtenSteps } from "./writtenSteps";
 import { chance, pick, randInt, shuffle } from "./random";
@@ -296,5 +297,6 @@ const malOderGeteilt: Skill = {
 const anschlussPlanen:Skill={id:"anschlussPlanen",title:"Anschlussfahrten planen",world:"expedition",gen:({level})=>connection(level)};
 const skalaKalibrieren:Skill={id:"skalaKalibrieren",title:"Messskalen ergänzen und einstellen",world:"expedition",gen:({level})=>calibrateScale(level)};
 const wanderStrecken:Skill={id:"wanderStrecken",title:"Wegstrecken in Kilometern und Metern bestimmen",world:"expedition",gen:({level})=>kilometreWalk(level)};
+const bruchstreifen: Skill = { id:"bruchstreifen",title:"Gleich große Anteile legen und ihre Länge bestimmen",world:"expedition",gen:({level})=>fractionBands(level) };
 const gruppenTarife:Skill={id:"gruppenTarife",title:"Gruppenpreise und Preise pro Kind vergleichen",world:"expedition",gen:({level})=>groupRates(level)};
-export const EXPEDITION_SKILLS: Skill[] = [gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+export const EXPEDITION_SKILLS: Skill[] = [bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
