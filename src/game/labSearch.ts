@@ -28,6 +28,7 @@ const keywords: Record<LabTopic, string> = {
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",
   connection:"Zug Bus umsteigen Fahrplan Haltestelle Verspätung Anschluss Fußweg Bahnhof",
   sharedTime:"Treffen verabreden Uhr Uhrzeit Freizeit", morning:"Uhr Uhrzeit Tagesplan Pause", bus:"Uhr Uhrzeit Fahrzeit Abfahrt",
+  monthLoan:"Kalender Jahr Monat Monatswechsel Jahreswechsel Tage Nächte Rückgabe Bücherei Datum Februar Schaltjahr",
   weekly:"Woche Termin Datum", calendar:"Datum Monate Tage", shopping:"Geld einkaufen Cent bezahlen",
   shops:"Geld Einkauf Preise sparen", exchange:"Geld Münzen Cent wechseln tauschen Kasse", receipt:"Geld Bon Kasse bezahlen", rope:"Länge Zentimeter messen",
   parcels:"Gewicht Gramm Kilogramm Paket", boxes:"Waage Gewicht schwer", fence:"Umfang Meter Rand", juice:"Liter Flüssigkeit messen",

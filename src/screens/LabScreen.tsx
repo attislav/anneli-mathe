@@ -94,6 +94,7 @@ const cards = {
   clarify: { Icon: ListChecks, color: "bg-grape-light" },
   rest: { Icon: Blocks, color: "bg-coin-light" },
   balance: { Icon: SquarePlus, color: "bg-sky-light" },
+  monthLoan: { Icon: CalendarDays, color:"bg-leaf-light" },
   weekly: { Icon: CalendarDays, color: "bg-sky-light" },
   code: { Icon: Cpu, color: "bg-grape-light" },
   stairs: { Icon: Route, color: "bg-sky-light" },

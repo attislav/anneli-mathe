@@ -33,6 +33,7 @@ import { FactFamily } from "./FactFamily";
 import { ClarifyStory } from "./ClarifyStory";
 import { Remainders } from "./Remainders";
 import { Balance } from "./Balance";
+import { MonthLoan } from "./MonthLoan";
 import { Weekly } from "./Weekly";
 import { DrawRoute, RouteTurn } from "./ChangeRoute";
 import { VoteChart, VoteChange } from "./VoteDecision";
@@ -205,6 +206,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <GroupRecipe {...props} task={task} />;
     case "pictogram":
       return <Pictogram {...props} task={task} />;
+    case "month-loan":
+      return <MonthLoan {...props} task={task}/>;
     case "weekly":
       return <Weekly {...props} task={task} />;
     case "balance":

@@ -53,6 +53,7 @@ import { factFamily } from "./factFamily";
 import { clarifyStory } from "./clarifyStory";
 import { remainders } from "./remainders";
 import { balance } from "./balance";
+import { monthLoan } from "./monthLoan";
 import { weekly } from "./weekly";
 import { symbolCode } from "./symbolCode";
 import { freshLabMaterial, materialHash } from "./freshLabMaterial";
@@ -133,6 +134,7 @@ export const LAB_TOPICS = {
   clarify: { title: "Was muss ich noch wissen?", prompt: "Stelle Rückfragen und löse die Sachaufgabe.", skillId: "sachfragenKlaeren", generate: clarifyStory },
   rest: { title: "Was machen wir mit dem Rest?", prompt: "Bilde Gruppen und entscheide, wie der Rest zählt.", skillId: "restDeuten", generate: remainders },
   balance: { title: "Rechenwaage", prompt: "Gleiche Zahlenwerte aus und ändere beide Seiten.", skillId: "gleichheit", generate: balance },
+  monthLoan: {title:"Das Buch über den Monatswechsel",prompt:"Wähle deinen Abholtag, zähle Nächte und passe den Rückgabetag an einen Aushang an.",skillId:"monatswechsel",generate:monthLoan},
   weekly: { title: "Wochenkalender", prompt: "Trage echte Termine trotz Ausfall und Verschiebung ein.", skillId: "wochenTermine", generate: weekly },
   code: { title: "Zeichencode", prompt: "Entschlüssle zwei Zeichen und rechne mit ihren Werten.", skillId: "zeichencodes", generate: symbolCode },
   stairs: { title:"Befehlswerkstatt: Eine Treppe in kurzen Befehlen", prompt:"Programmiere die Treppe und sage ihr nächstes Ziel voraus.", skillId:"schleifen", generate:stairProgram },
