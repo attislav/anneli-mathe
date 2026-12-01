@@ -381,6 +381,7 @@ export const GRADE_THREE_WORLD:World={
     {id:"klasse3-wetter",kind:"lesson",title:"Unser Wettertagebuch",skills:["wetterdaten"]},
     {id:"klasse3-kreuztabelle",kind:"lesson",title:"Die Lücken in der AG-Liste",skills:["kreuztabellen"]},
     {id:"klasse3-beutel",kind:"lesson",title:"Chancen in zwei Beuteln vergleichen",skills:["chancenVergleichen"]},
+    {id:"klasse3-stoppuhr",kind:"lesson",title:"Die Stoppuhr-Werkstatt",skills:["stoppzeiten"]},
   ],
 };
 export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;

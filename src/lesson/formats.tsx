@@ -69,6 +69,7 @@ import { WheelOrders } from "./WheelOrders";
 import { KilometreWalk } from "./KilometreWalk";
 import { ShapeFamily } from "./ShapeFamily";
 import { GroupRates } from "./GroupRates";
+import { Stopwatch } from "./Stopwatch";
 import { WeatherDiary } from "./WeatherDiary";
 import { RoundedReport } from "./RoundedReport";
 import { SolidStamps } from "./SolidStamps";
@@ -253,6 +254,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <ShapeFamily {...props} task={task}/>;
     case "group-rates":
       return <GroupRates {...props} task={task}/>;
+    case "stopwatch":
+      return <Stopwatch {...props} task={task}/>;
     case "weather-diary":
       return <WeatherDiary {...props} task={task}/>;
     case "rounded-report":

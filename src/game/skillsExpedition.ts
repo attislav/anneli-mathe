@@ -4,6 +4,7 @@
 
 import { bagChances } from "./bagChances";
 import { crossTable } from "./crossTable";
+import { stopwatch } from "./stopwatch";
 import { weatherDiary } from "./weatherDiary";
 import { roundedReport } from "./roundedReport";
 import { groupRates } from "./groupRates";
@@ -304,7 +305,8 @@ const wanderStrecken:Skill={id:"wanderStrecken",title:"Wegstrecken in Kilometern
 const bruchstreifen: Skill = { id:"bruchstreifen",title:"Gleich große Anteile legen und ihre Länge bestimmen",world:"expedition",gen:({level})=>fractionBands(level) };
 const gruppenTarife:Skill={id:"gruppenTarife",title:"Gruppenpreise und Preise pro Kind vergleichen",world:"expedition",gen:({level})=>groupRates(level)};
 const rundenDeuten:Skill={id:"rundenDeuten",title:"Auf Zehner und Hunderter runden und gerundete Zahlen deuten",world:"expedition",gen:({level})=>roundedReport(level)};
+const stoppzeiten: Skill = {id:"stoppzeiten",title:"Teilstrecken mit Minuten und Sekunden vergleichen",world:"expedition",gen:({level})=>stopwatch(level)};
 const wetterdaten: Skill = {id:"wetterdaten",title:"Temperaturen und ihre Veränderungen vergleichen",world:"expedition",gen:({level})=>weatherDiary(level)};
 const kreuztabellen:Skill={id:"kreuztabellen",title:"Kreuztabellen mit Zeilen- und Spaltensummen ergänzen",world:"expedition",gen:({level})=>crossTable(level)};
 const chancenVergleichen:Skill={id:"chancenVergleichen",title:"Chancen bei verschieden großen Mengen vergleichen",world:"expedition",gen:({level})=>bagChances(level)};
-export const EXPEDITION_SKILLS: Skill[] = [chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+export const EXPEDITION_SKILLS: Skill[] = [stoppzeiten, chancenVergleichen, kreuztabellen, wetterdaten, rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

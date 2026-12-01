@@ -18,6 +18,7 @@ import { hundredWindow } from "./hundredWindow";
 import { kilometreWalk } from "./kilometreWalk";
 import { shapeFamily } from "./shapeFamily";
 import { groupRates } from "./groupRates";
+import { stopwatch } from "./stopwatch";
 import { weatherDiary } from "./weatherDiary";
 import { roundedReport } from "./roundedReport";
 import { solidStamps } from "./solidStamps";
@@ -96,6 +97,7 @@ export const LAB_TOPICS = {
   walk: {title:"Wandern mit Kilometerpfosten",prompt:"Lies Kilometerpfosten und finde das fehlende Stück einer Umleitung.",skillId:"wanderStrecken",generate:kilometreWalk},
   shapeFamily: {title:"Gehört das Quadrat zur Rechteck-Familie?",prompt:"Prüfe Ecken und Seiten. Finde ein Rechteck, das kein Quadrat ist.",skillId:"viereckFamilien",generate:shapeFamily},
   groupRates: {title:"Was kostet der Gruppenkurs?",prompt:"Vergleiche zwei Angebote. Was ändert sich, wenn ein paar Kinder hinzukommen oder fehlen?",skillId:"gruppenTarife",generate:groupRates},
+  stopwatch: {title:"Die Stoppuhr-Werkstatt",prompt:"Lies die Laufzettel zweier Staffeln. Wer lief die zweite Strecke schneller?",skillId:"stoppzeiten",generate:stopwatch},
   weatherDiary: {title:"Unser Wettertagebuch",prompt:"Vergleiche die Tage im Schulgarten und stelle eine fehlende Temperatur ein.",skillId:"wetterdaten",generate:weatherDiary},
   roundReport: {title:"Was verrät eine gerundete Zahl?",prompt:"Runde zwei Tageszahlen für einen Überschlag. Finde die kleinste und größte Anzahl zu einer neuen Meldung.",skillId:"rundenDeuten",generate:roundedReport},
   stamps: {title:"Die Körper-Stempelwerkstatt",prompt:"Stemple mit verschiedenen Seiten. Welche Körper passen zu den Abdrücken?",skillId:"koerperAbdruck",generate:solidStamps},
