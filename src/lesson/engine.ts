@@ -3,6 +3,7 @@
 // Die nächste Aufgabe wird erst erzeugt, wenn sie dran ist: so fließt das
 // Ergebnis der letzten Aufgabe sofort in die Schwierigkeit der nächsten ein.
 
+import { productTransfer } from "@/game/productSteps";
 import { writtenTransfer } from "../game/writtenSteps";
 import { levelFor, pickWeakSkill, START_MASTERY, updateMastery, type Tier } from "@/game/adaptive";
 import { getSkill } from "@/game/skills";
@@ -55,6 +56,7 @@ export function startRun(node: PathNode, tier: Tier, mastery: Record<string, num
 /** Gleiche Strategie mit neuen Zahlen, diesmal ohne Material. */
 export function transferTask(previous: Task): Task | undefined {
   const base = { id: uid(), skillId: previous.skillId, level: previous.level, format: "input" as const };
+  if (previous.format === "product-steps") return {...base,...productTransfer(previous)};
   if (previous.format === "written-steps") return {...base,...writtenTransfer(previous)};
   if (previous.format === "length-strips") {
     const target = previous.target;

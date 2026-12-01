@@ -280,7 +280,7 @@ export function worldGate(s: SaveState, world: World): WorldGate {
 
 export function isNodeOpen(s: SaveState, world: World, index: number): boolean {
   if (!worldGate(s, world).open) return false;
-  if(world===GRADE_THREE_WORLD) return index===0 || world.nodes[index]?.id==="klasse3-plus" || (index>0 && index<world.nodes.length && isNodeDone(s,world.nodes[index-1]));
+  if(world===GRADE_THREE_WORLD) return index===0 || world.nodes[index]?.id==="klasse3-plus" || world.nodes[index]?.id==="klasse3-mal" || (index>0 && index<world.nodes.length && isNodeDone(s,world.nodes[index-1]));
   if (s.skippedWorlds.includes(world.id)) return true;
   if (index === 0) return true;
   return isNodeDone(s, world.nodes[index - 1]);

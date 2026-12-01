@@ -62,6 +62,7 @@ import { ParcelMass } from "./ParcelMass";
 import { EqualFence } from "./EqualFence";
 import { GardenFence } from "./GardenFence";
 import { WheelOrders } from "./WheelOrders";
+import { ProductSteps } from "./ProductSteps";
 import { WrittenSteps } from "./WrittenSteps";
 import { FoldCorner } from "./FoldCorner";
 import { PencilOrders } from "./PencilOrders";
@@ -152,6 +153,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <GardenFence {...props} task={task} />;
     case "wheel-orders":
       return <WheelOrders {...props} task={task} />;
+    case "product-steps":
+      return <ProductSteps {...props} task={task}/>;
     case "written-steps":
       return <WrittenSteps {...props} task={task}/>;
     case "fold-corner":

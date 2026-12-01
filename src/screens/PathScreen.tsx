@@ -48,6 +48,8 @@ function nodeX(i: number): number {
 
 export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:()=>void }) {
   const current = currentNode(save);
+  const multiplicationDone = nodeStars(save,"klasse3-mal").some(stars => stars > 0);
+  const divisionNext = multiplicationDone && !nodeStars(save,"klasse3-teilen").some(stars => stars > 0);
   const [sheet, setSheet] = useState<{ world: World; node: PathNode } | null>(null);
   const currentRef = useRef<HTMLDivElement>(null);
 
@@ -134,6 +136,8 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
       {save.grade===3&&!current&&<p className="mx-auto my-2 max-w-xl rounded-xl bg-leaf-light p-3"><strong>Sternen-Expedition abgeschlossen!</strong> Du kannst jede Station zum Wiederholen auswählen.</p>}
       {save.grade===3&&<Link href="/lektion/?n=klasse3-plus&t=0" className="mx-auto my-2 block max-w-xl rounded-xl bg-sky-light p-3">
         <strong>Halbschriftlich rechnen</strong> · {current?"Mit Plus bis 1000 starten":"Plus bis 1000 wiederholen"}</Link>}
+      {save.grade===3&&<Link href={divisionNext?"/lektion/?n=klasse3-teilen&t=0":"/lektion/?n=klasse3-mal&t=0"} className="mx-auto my-2 block max-w-xl rounded-xl bg-leaf-light p-3">
+        <strong>Mal und geteilt in Teilschritten</strong> · {divisionNext?"Weiter zum Teilen":multiplicationDone?"Mal wiederholen":"Mit Mal starten"}</Link>}
       {gradeWorlds(save.grade).map((world) => (
         <WorldSection key={world.id} world={world} save={save} current={current?.node.id ?? null} currentRef={currentRef} onPick={(node) => setSheet({ world, node })} />
       ))}

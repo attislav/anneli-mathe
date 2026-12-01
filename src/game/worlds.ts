@@ -368,6 +368,8 @@ export const GRADE_THREE_WORLD:World={
     {id:"klasse3-minus",kind:"lesson",title:"Halbschriftlich subtrahieren",skills:["schriftMinus"]},
     round2("klasse3-rechnen","Mit Hunderten, Zehnern und Einern rechnen",["schriftPlus","schriftMinus"]),
     {id:"klasse3-pruefung",kind:"review",title:"Meine Rechenwege bis 1000",skills:["hunderter","zahlenstrahl1000","schriftPlus","schriftMinus"]},
+    {id:"klasse3-mal",kind:"lesson",title:"Halbschriftlich multiplizieren",skills:["teilprodukte"]},
+    {id:"klasse3-teilen",kind:"lesson",title:"In Teilen teilen und mit Mal prüfen",skills:["teilquotienten"]},
   ],
 };
 export const gradeWorlds=(grade:Grade):World[]=>grade===3?[GRADE_THREE_WORLD]:WORLDS;

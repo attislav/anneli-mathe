@@ -3,6 +3,7 @@
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
 import type { TaskDraft } from "./types";
+import { productSteps } from "./productSteps";
 import { writtenSteps } from "./writtenSteps";
 import { chance, pick, randInt, shuffle } from "./random";
 import { chooseFormat, numeric, type Skill } from "./genkit";
@@ -278,4 +279,6 @@ const ergaenzen1000: Skill = {
 
 const schriftPlus:Skill={id:"schriftPlus",title:"Halbschriftlich addieren bis 1000",world:"expedition",gen:({level})=>writtenSteps(level,false)};
 const schriftMinus:Skill={id:"schriftMinus",title:"Halbschriftlich subtrahieren bis 1000",world:"expedition",gen:({level})=>writtenSteps(level,true)};
-export const EXPEDITION_SKILLS: Skill[] = [schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const teilprodukte:Skill={id:"teilprodukte",title:"Mit Teilprodukten multiplizieren",world:"expedition",gen:({level})=>productSteps(level,false)};
+const teilquotienten:Skill={id:"teilquotienten",title:"In Teilen dividieren und mit Mal prüfen",world:"expedition",gen:({level})=>productSteps(level,true)};
+export const EXPEDITION_SKILLS: Skill[] = [teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
