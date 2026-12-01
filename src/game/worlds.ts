@@ -308,7 +308,7 @@ export const WORLDS: World[] = [
     boss: { name: "Elster Klauzi", color: "#3A3E85", shade: "#262A63" },
     nodes: [
       { id: "detektiv-1", kind: "trick", title: "Strichlisten", skills: ["strichliste"] },
-      { id: "detektiv-2", kind: "lesson", title: "Diagramme lesen", skills: ["diagramm", "bilddiagramme", "offeneStimmen"] },
+      { id: "detektiv-2", kind: "lesson", title: "Diagramme lesen", skills: ["diagramm", "bilddiagramme", "diagrammSkalen", "offeneStimmen"] },
       { id: "detektiv-3", kind: "lesson", title: "Fehler-Detektiv", skills: ["fehlerDetektiv"] },
       chest("detektiv-4", "lupe"),
       { id: "detektiv-5", kind: "lesson", title: "Sachaufgaben", skills: ["sachaufgaben", "sachfragenKlaeren"] },
@@ -316,7 +316,7 @@ export const WORLDS: World[] = [
       { id: "detektiv-7", kind: "lesson", title: "Strichliste & Diagramm", skills: ["strichliste", "diagramm"] },
       { id: "detektiv-8", kind: "review", title: "Gemischt", skills: ["strichliste", "diagramm", "sachaufgaben", "kombinatorik", "fehlerDetektiv"] },
       round2("detektiv-9", "Sortieren und Strichlisten führen", ["merkmaleSortieren", "strichliste"]),
-      round2("detektiv-10", "Diagramme 2", ["diagramm"]),
+      round2("detektiv-10", "Diagramme 2", ["diagramm","diagrammSkalen"]),
       chest("detektiv-11"),
       round2("detektiv-12", "Sachaufgaben und Buchungen", ["sachaufgaben", "bestandBuchen"]),
       round2("detektiv-13", "Fehler-Detektiv 2", ["fehlerDetektiv"]),

@@ -2,7 +2,7 @@ export const LAB_GROUPS = [
   { title: "Zahlen und Rechnen", topics: ["targetSteps", "pairs", "dotWays", "covered", "window", "pencils", "detective", "machine", "packets", "split", "repack", "chocolate", "portions", "claims", "methods", "family", "rest", "balance", "code", "swap", "estimateLine"] },
   { title: "Raum und Formen", topics: ["viewpoint", "pegs", "foldCorner", "growth", "ribbon", "folds", "tiles", "rollCube", "cubes", "tower", "route", "stairs", "map"] },
   { title: "Messen, Zeit und Geld", topics: ["rope", "parcels", "boxes", "fence", "equalFence", "juice", "bus", "connection", "morning", "sharedTime", "calendar", "weekly", "shopping", "shops", "exchange", "receipt"] },
-  { title: "Daten und Sachsituationen", topics: ["attributes", "library", "wheelChance", "survey", "openVotes", "strips", "bag", "wheels", "recipe", "pictures", "questions", "ways", "clarify"] },
+  { title: "Daten und Sachsituationen", topics: ["attributes", "library", "wheelChance", "survey", "openVotes", "strips", "bag", "wheels", "recipe", "pictures", "chartScales", "questions", "ways", "clarify"] },
 ] as const;
 export type LabTopic = typeof LAB_GROUPS[number]["topics"][number];
 export const LAB_TOPIC_IDS = LAB_GROUPS.flatMap<LabTopic>(group => group.topics);

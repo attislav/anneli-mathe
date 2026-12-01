@@ -1,6 +1,7 @@
 // Welt 10 · Detektivbüro — Daten und Sachaufgaben: Strichlisten,
 // Säulendiagramme, Rechengeschichten, Möglichkeiten zählen, Fehler finden.
 
+import { chartScales } from "./chartScales";
 import { fairWheel } from "./fairWheel";
 import { libraryDuty } from "./libraryDuty";
 import { attributeSort } from "./attributeSort";
@@ -543,4 +544,5 @@ const bestandBuchen:Skill={ id:"bestandBuchen", title:"Bestände und Buchungen n
 const faireChancen:Skill={ id:"faireChancen", title:"Gleiche Chancen begründen", world:"detektiv", gen:({level})=>fairWheel(level) };
 const offeneStimmen: Skill = { id: "offeneStimmen", title: "Mögliche Abstimmungsergebnisse begründen", world: "detektiv", gen: ({ level }) => openVotes(level) };
 
-export const DETEKTIV_SKILLS: Skill[] = [offeneStimmen, faireChancen, bestandBuchen, merkmaleSortieren, zufallBeutel, zeichencodes, bilddiagramme, strichliste, diagramm, sachaufgaben, sachfragenKlaeren, kombinatorik, fehlerDetektiv];
+const diagrammSkalen:Skill={id:"diagrammSkalen",title:"Säulen mit verschiedenen Skalen vergleichen",world:"detektiv",gen:({level})=>chartScales(level)};
+export const DETEKTIV_SKILLS: Skill[] = [diagrammSkalen, offeneStimmen, faireChancen, bestandBuchen, merkmaleSortieren, zufallBeutel, zeichencodes, bilddiagramme, strichliste, diagramm, sachaufgaben, sachfragenKlaeren, kombinatorik, fehlerDetektiv];

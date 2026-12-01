@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SCHOOL_PATH, SchoolRound } from "@/game/schoolAssignment";
 import { ReportPracticeRound } from "@/game/reportPractice";
 import { LAB_GROUPS } from "@/game/schoolSelection";
-import { Blocks, BusFront, CalendarDays, Check, Cpu, FlaskConical, Grid3X3, ListChecks, Route, ShoppingBasket, SquarePlus, X } from "lucide-react";
+import { ChartNoAxesColumn, Blocks, BusFront, CalendarDays, Check, Cpu, FlaskConical, Grid3X3, ListChecks, Route, ShoppingBasket, SquarePlus, X } from "lucide-react";
 import { LAB_TOPICS, LabRound, type LabTopic } from "@/game/lab";
 import { TheaterRound } from "@/game/classTheater";
 import { TheaterNote, TheaterWork } from "@/lesson/ClassTheater";
@@ -52,6 +52,7 @@ const cards = {
   packets: { Icon: SquarePlus, color: "bg-grape-light" },
   tiles: { Icon: Blocks, color: "bg-coin-light" },
   survey: { Icon: ListChecks, color: "bg-leaf-light" },
+  chartScales: { Icon: ChartNoAxesColumn, color:"bg-grape-light" },
   connection: { Icon: BusFront, color:"bg-sky-light" },
   bus: { Icon: BusFront, color: "bg-sun-light" },
   window: { Icon: Grid3X3, color: "bg-sky-light" },

@@ -63,6 +63,7 @@ import { ParcelMass } from "./ParcelMass";
 import { EqualFence } from "./EqualFence";
 import { GardenFence } from "./GardenFence";
 import { WheelOrders } from "./WheelOrders";
+import { ChartScales } from "./ChartScales";
 import { Connection } from "./Connection";
 import { ProductSteps } from "./ProductSteps";
 import { WrittenSteps } from "./WrittenSteps";
@@ -219,6 +220,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <SnackPair {...props} task={task} />;
     case "class-survey":
       return <ClassSurvey {...props} task={task} />;
+    case "chart-scales":
+      return <ChartScales {...props} task={task}/>;
     case "connection":
       return <Connection {...props} task={task}/>;
     case "bus-table":
