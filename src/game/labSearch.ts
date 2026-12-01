@@ -30,6 +30,7 @@ const keywords: Record<LabTopic, string> = {
   bread:"Bruchteile Bruch Brüche teilen Brot Hälften Viertel gerecht Portionen Gäste",
   nearDoubles:"Fast verdoppeln Nachbaraufgabe Plus Summe Plättchen Ausgleichen Verdopplung Kopfrechnen",
   shadowBuild:"würfel wuerfel schatten umriss silhouettes ansicht höhenplan bauwerk stapel",
+  queue:"ordnungszahlen platz reihe rangfolge wievielte davor dahinter vor hinter schlange fotoreihe position erster zweiter dritter",
   reverseChain:"Rechenmaschine Zahlenmaschine Umkehraufgabe Rückweg Startzahl Rechenketten",
   calibration:"Messskala Messbecher Waage ablesen einstellen kalibrieren Milliliter Gramm Werkzeug",
   chartScales:"Diagramm Säule Skala Kästchen Maßstab vergleichen Daten",
