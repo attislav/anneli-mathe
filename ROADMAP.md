@@ -82,6 +82,8 @@ Klasse 2 · Wer steht wo in der Fotoreihe? Kinder unterscheiden Platznummer und 
 
 Klasse 3 · Das Rätsel der zwei Umschläge. Kinder erfüllen beim Verteilen zwei Bedingungen zugleich und berechnen, wie sich der Abstand nach einem Geschenk ändert.
 
+Klasse 2 · Ist jedes Plättchen gezählt? Kinder bündeln eine ungeordnete Menge und untersuchen eine neue Zählspur auf ausgelassene oder doppelt gezählte Plättchen.
+
 ## Warum der Neustart
 
 **Was wir gelernt haben:** Eine Geschichte vor jeder Aufgabe bremst. Kinder in Klasse 2 wollen **sichtbaren Fortschritt, sammeln, schnelle Belohnung** — und dann noch eine Runde.

@@ -91,6 +91,7 @@ import { NearDoubles } from "./NearDoubles";
 import { ShadowBuild } from "./ShadowBuild";
 import { QueueLine } from "./QueueLine";
 import { SumGap } from "./SumGap";
+import { CountTrail } from "./CountTrail";
 import { ReverseChain } from "./ReverseChain";
 import { Calibration } from "./Calibration";
 import { ChartScales } from "./ChartScales";
@@ -315,6 +316,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <QueueLine {...props} task={task}/>;
     case "sum-gap":
       return <SumGap {...props} task={task}/>;
+    case "count-trail":
+      return <CountTrail {...props} task={task}/>;
     case "reverse-chain":
       return <ReverseChain {...props} task={task}/>;
     case "calibrate-scale":

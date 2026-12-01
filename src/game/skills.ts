@@ -9,6 +9,7 @@
 //   - Rechenweg zeigt den Weg, nicht nur das Ergebnis.
 //   - Minuszeichen ist immer „−" (U+2212), nicht der Bindestrich.
 
+import { countTrail } from "./countTrail";
 import { queueLine } from "./queueLine";
 import { nearDoubles } from "./nearDoubles";
 import { numberMiddle } from "./numberMiddle";
@@ -179,6 +180,7 @@ const zahlwoerter:Skill={id:"zahlwoerter",title:"Deutsche Zahlwörter lesen und 
 const zahlenMitte:Skill={id:"zahlenMitte",title:"Die genaue Mitte und gleiche Abstände zwischen Zahlen bestimmen",world:"wald",gen:({level})=>numberMiddle(level)};
 const fastVerdoppeln:Skill={id:"fastVerdoppeln",title:"Fast gleiche Summanden durch Verdoppeln und Ausgleichen addieren",world:"start",gen:({level})=>nearDoubles(level)};
 const ordnungszahlen:Skill={id:"ordnungszahlen",title:"Platz und Anzahl in einer veränderten Reihe unterscheiden",world:"wald",gen:({level})=>queueLine(level)};
+const zaehlweg:Skill={id:"zaehlweg",title:"Jedes Plättchen genau einmal zählen und Zählwege prüfen",world:"start",gen:({level})=>countTrail(level)};
 const zehnerEiner: Skill = {
   id: "zehnerEiner",
   title: "Zehner & Einer",
@@ -627,7 +629,7 @@ const rechenfamilien: Skill = { id: "rechenfamilien", title: "Rechenfamilien bil
 const gleichheit: Skill = { id: "gleichheit", title: "Gleichheit verstehen", world: "start", gen: ({level}) => balance(level) };
 
 export const SKILLS: Record<string, Skill> = Object.fromEntries(
-  [mauerAendern, fragenStellen, zahlwoerter, vergleichMengen, zahlenMitte, fastVerdoppeln, ordnungszahlen, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
+  [mauerAendern, fragenStellen, zahlwoerter, vergleichMengen, zahlenMitte, fastVerdoppeln, ordnungszahlen, zaehlweg, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
 );
 
 export function getSkill(id: string): Skill {
