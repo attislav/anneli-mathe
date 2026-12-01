@@ -3,7 +3,7 @@
 // Spielhalle: Mini-Spiele gegen Münzen, mit Tageslimit von den Eltern.
 
 import Link from "next/link";
-import { Clock, Lock } from "lucide-react";
+import { Clock, Rocket } from "lucide-react";
 import type { SaveState } from "@/game/state";
 import { CoinIcon } from "@/ui/art";
 import { BottomNav, Pill, useBackdrop } from "@/ui/chrome";
@@ -19,6 +19,7 @@ const GAMES = [
   { href: "/spielen/ballons", name: "Ballon-Platzen", color: "#FF5D9E", shade: "#C93B77", art: "balloons" },
   { href: "/spielen/memory", name: "Rechen-Memory", color: "#4CC3FF", shade: "#2A9FD9", art: "cards" },
   { href: "/spielen/zehnerturm", name: "Zehner-Turm", color: "#2BB673", shade: "#1E8F57", art: "tower" },
+  { href: "/spielen/sternenrakete", name: "Sternen-Rakete", color: "#7046C8", shade: "#503291", art: "rocket" },
 ] as const;
 
 export function ArcadeScreen({ save }: { save: SaveState }) {
@@ -41,11 +42,13 @@ export function ArcadeScreen({ save }: { save: SaveState }) {
           <Clock size={28} strokeWidth={2.6} />
         </div>
         <div className="flex-1">
-          <div className="font-display text-xl font-semibold">{left > 0 ? `Heute noch ${minutes} ${minutes === 1 ? "Minute" : "Minuten"}` : "Für heute ist Schluss!"}</div>
+          <div className="font-display text-xl font-semibold">{left > 0 ? (left<60
+            ? `Heute noch ${left} ${left===1?"Sekunde":"Sekunden"}`
+            : `Heute noch ${minutes} ${minutes === 1 ? "Minute" : "Minuten"}`) : "Für heute ist Schluss!"}</div>
           <div className="my-1.5 h-2.5 overflow-hidden rounded-full bg-night">
             <div className="h-full rounded-full bg-sun" style={{ width: `${total ? (left / total) * 100 : 0}%` }} />
           </div>
-          <div className="text-xs text-[#C3C6F0]">{left > 0 ? `Eine Runde dauert 1 Minute und kostet ${GAME_COST} Münzen.` : "Morgen ist die Spielhalle wieder offen."}</div>
+          <div className="text-xs text-[#C3C6F0]">{left > 0 ? `Eine Runde kostet ${GAME_COST} Münzen. Bei der Rakete zählt die gespielte Zeit, bei den anderen Spielen eine Minute.` : "Morgen ist die Spielhalle wieder offen."}</div>
         </div>
       </div>
 
@@ -61,6 +64,8 @@ export function ArcadeScreen({ save }: { save: SaveState }) {
                 <text x="22" y="28" fontFamily="var(--font-fredoka)" fontWeight="600" fontSize="16" fill="#1F2347" textAnchor="middle">7</text>
                 <text x="52" y="24" fontFamily="var(--font-fredoka)" fontWeight="600" fontSize="15" fill="#1F2347" textAnchor="middle">12</text>
               </svg>
+            ) : g.art === "rocket" ? (
+              <Rocket aria-hidden size={62} className="text-sun" strokeWidth={2.2} />
             ) : g.art === "tower" ? (
               <svg viewBox="0 0 80 60" width="84" height="62" aria-hidden="true">
                 <rect x="8" y="2" width="26" height="56" rx="6" fill="#1E8F57" />
@@ -89,15 +94,6 @@ export function ArcadeScreen({ save }: { save: SaveState }) {
               </div>
             </div>
           </Link>
-        ))}
-        {["Sternen-Rakete"].map((name) => (
-          <div key={name} className="flex h-[170px] flex-col justify-between rounded-[24px] border-[3px] border-dashed border-[#5B60A8] bg-night-light p-3.5 text-[#C3C6F0]">
-            <Lock size={36} />
-            <div>
-              <div className="font-display text-xl font-semibold text-white">{name}</div>
-              <div className="text-sm font-extrabold">kommt bald</div>
-            </div>
-          </div>
         ))}
       </div>
       <BottomNav />

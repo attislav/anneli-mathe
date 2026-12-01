@@ -1,6 +1,6 @@
 "use client";
 
-import { useSave } from "@/game/state";
+import { activeProfileId, useSave } from "@/game/state";
 import { Splash } from "@/ui/chrome";
 import { Onboarding } from "@/screens/Onboarding";
 import { GameShell } from "@/games/GameShell";
@@ -11,7 +11,7 @@ export default function BalloonsPage() {
   if (!save) return <Splash />;
   if (!save.profile) return <Onboarding />;
   return (
-    <GameShell save={save} gameId="/spielen/ballons" title="Ballon-Platzen" rules="Oben steht, welche Ballons zählen. Goldene Ballons bringen immer 5 Punkte! Alle 15 Sekunden kommt eine neue Regel." tone="#FF5D9E">
+    <GameShell key={activeProfileId()} save={save} gameId="/spielen/ballons" title="Ballon-Platzen" rules="Oben steht, welche Ballons zählen. Goldene Ballons bringen immer 5 Punkte! Alle 15 Sekunden kommt eine neue Regel." tone="#FF5D9E">
       {(finish) => <Balloons onEnd={finish} />}
     </GameShell>
   );

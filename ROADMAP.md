@@ -244,7 +244,7 @@ Geschützt durch Eltern-Gate (Rechenaufgabe für Erwachsene oder PIN).
 - [x] Tagesziel, Serie (Flamme)
 - [x] Boss-Kämpfe (3 Bosse)
 - [ ] Baumhaus, Avatar, Abzeichen, Tagesschatz
-- [~] Mehr Mini-Spiele: Zehner-Turm ✓ (21.11.), Sternen-Rakete offen
+- [x] Sternen-Rakete und Zehner-Turm in der Spielhalle. Auf fünf Zahlenstrahlen steuern Kinder ihre Rakete mit eigenen Sprüngen und dürfen ihren Flugweg korrigieren.
 - [ ] **Adventskalender bis 1. Dezember**
 
 ### Phase 3 — Voller Lehrplan (~4–6 Wochen)
@@ -505,7 +505,7 @@ Beim „Rezept für unsere Tischgruppe“ stellen Kinder Zweiergruppen für vier
 | AP-15 | **Schul-Modus** | Eltern wählen Schulthema → Empfehlung auf dem Pfad | in der Eltern-Ecke einstellbar |
 | AP-16 | **KI-Ausmalbilder** | Linienbilder + Ausmalen per Flood-Fill | 6 neue Bilder in Truhen |
 | AP-17 | **Klicktest im Repo** | Playwright-Skript `npm run e2e` | läuft lokal grün |
-| AP-18 (Zehner-Turm ✓) | **Mehr Mini-Spiele** | Zehner-Turm ✓, Sternen-Rakete offen | in der Spielhalle |
+| AP-18 (Zehner-Turm ✓) | **Mehr Mini-Spiele** | Zehner-Turm und Sternen-Rakete spielbar | in der Spielhalle |
 | AP-19 | **Baumhaus** | Zimmer mit Möbeln aus dem Laden | unter „Ich" |
 | AP-20 | **Cloud-Sync** | Supabase, Eltern-Login, mehrere Kinder | braucht Zugangsdaten → mit Papa klären |
 
