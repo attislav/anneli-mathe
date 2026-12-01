@@ -68,6 +68,7 @@ import { WheelOrders } from "./WheelOrders";
 import { KilometreWalk } from "./KilometreWalk";
 import { ShapeFamily } from "./ShapeFamily";
 import { GroupRates } from "./GroupRates";
+import { RoundedReport } from "./RoundedReport";
 import { ReverseChain } from "./ReverseChain";
 import { Calibration } from "./Calibration";
 import { ChartScales } from "./ChartScales";
@@ -243,6 +244,8 @@ export function TaskView(props: FormatProps<Task>) {
       return <ShapeFamily {...props} task={task}/>;
     case "group-rates":
       return <GroupRates {...props} task={task}/>;
+    case "rounded-report":
+      return <RoundedReport {...props} task={task}/>;
     case "reverse-chain":
       return <ReverseChain {...props} task={task}/>;
     case "calibrate-scale":

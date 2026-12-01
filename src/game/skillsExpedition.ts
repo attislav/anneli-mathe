@@ -2,6 +2,7 @@
 // Zahlen bis 1000. Hunderter, Zehner, Einer; Zahlenstrahl bis 1000;
 // vergleichen; mit Hundertern und Zehnern rechnen; bis zum Hunderter ergänzen.
 
+import { roundedReport } from "./roundedReport";
 import { groupRates } from "./groupRates";
 import { kilometreWalk } from "./kilometreWalk";
 import type { TaskDraft } from "./types";
@@ -299,4 +300,5 @@ const skalaKalibrieren:Skill={id:"skalaKalibrieren",title:"Messskalen ergänzen 
 const wanderStrecken:Skill={id:"wanderStrecken",title:"Wegstrecken in Kilometern und Metern bestimmen",world:"expedition",gen:({level})=>kilometreWalk(level)};
 const bruchstreifen: Skill = { id:"bruchstreifen",title:"Gleich große Anteile legen und ihre Länge bestimmen",world:"expedition",gen:({level})=>fractionBands(level) };
 const gruppenTarife:Skill={id:"gruppenTarife",title:"Gruppenpreise und Preise pro Kind vergleichen",world:"expedition",gen:({level})=>groupRates(level)};
-export const EXPEDITION_SKILLS: Skill[] = [bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];
+const rundenDeuten:Skill={id:"rundenDeuten",title:"Auf Zehner und Hunderter runden und gerundete Zahlen deuten",world:"expedition",gen:({level})=>roundedReport(level)};
+export const EXPEDITION_SKILLS: Skill[] = [rundenDeuten, bruchstreifen, gruppenTarife, spaltenPlus, spaltenMinus, wanderStrecken, skalaKalibrieren, anschlussPlanen, malOderGeteilt, teilprodukte, teilquotienten, schriftPlus, schriftMinus, hunderter, zahlenstrahl1000, vergleichen1000, hunderterRechnen, ergaenzen1000];

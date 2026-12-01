@@ -8,6 +8,8 @@
 
 ---
 
+## Neue Lernangebote im Dezember 2026
+
 Die Sternen-Expedition für Klasse 3 enthält zwei weitere Stationen. Kinder berechnen Teilprodukte oder Teilquotienten, fügen sie zusammen und prüfen mit der Umkehroperation. Beide Kompetenzen erscheinen im Lernbericht und in der persönlichen Runde. In der anschließenden Station „Mal oder geteilt?“ wählen Kinder eine Rechnung zu einer Geschichte, rechnen und deuten das Ergebnis als Gesamtmenge, Gruppenanzahl oder Menge je Gruppe.
 
 Im Labor und auf dem Klasse-3-Pfad planen Kinder eine Fahrt mit Zug und Bus. Sie berücksichtigen den Fußweg, die Wartezeit und den Zieltermin und passen ihren eigenen Plan bei Verspätung an.
@@ -25,6 +27,8 @@ Im Formen-Ozean und Labor ordnen Kinder Vierecke mit zwei Regeln ein. Auch gedre
 Bei „Was kostet der Gruppenkurs?“ vergleichen Kinder in der Sternen-Expedition und im Labor zwei Tarife. Eine neue Teilnehmerzahl verändert die Kinderkosten, der einmalige Gruppenpreis bleibt bestehen. Gleich teure Angebote sind eine mögliche Antwort.
 
 Im Laborprojekt „Unser Pausenturnier“ planen Kinder alle Begegnungen von vier Teams über drei Runden. Sie wählen den ersten Spielplan, berücksichtigen bereits eingeplante Gegner und legen die beiden letzten Spiele nach einer Feldsperrung mit eigener Reihenfolge und Anfangszeiten neu an.
+
+Bei „Was verrät eine gerundete Zahl?“ bilden Kinder einen Überschlag mit zwei Tageszahlen. Für eine neue gerundete Meldung untersuchen sie mit eigenen Zahlen, welche kleinste und größte genaue Anzahl noch passen.
 
 ## Warum der Neustart
 
@@ -279,7 +283,7 @@ Geschützt durch Eltern-Gate (Rechenaufgabe für Erwachsene oder PIN).
 
 ### Phase 5 — Wachstum (laufend)
 
-- [~] Sternen-Expedition (Klasse 3): Welt 11 „Zahlen bis 1000“ spielbar (21.11.), halbschriftlich + großes Einmaleins offen
+- [~] Sternen-Expedition (Klasse 3): eigener Lernpfad bis 1000 mit halbschriftlichem und schriftlichem Rechnen, Teilprodukten, Teilquotienten und Sachstationen; weitere Anwendungen des großen Einmaleins offen
 - [ ] Weitere Events und Mini-Spiele
 - [ ] Geschwister-/Freunde-Challenges
 - [ ] Klasse 1 und 3 als eigene Pfade
