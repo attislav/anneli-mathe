@@ -12,6 +12,8 @@
 
 Über „Thema frei üben“ können Kinder jede Kompetenz ihrer Klassenstufe einzeln oder in einer Fünferrunde ausprobieren, auch aus späteren Welten. Die Versuche fließen in den persönlichen Lernbericht ein. Pfadsterne gibt es weiterhin in den Lektionen.
 
+Unter „Ich“ können Familien zusätzliche Pfadthemen suchen und für ihr Kind einschätzen. „Für mich üben“ berücksichtigt diese Wünsche und kürzlich geübte Themen aus der aktuellen Klasse.
+
 Die Sternen-Expedition für Klasse 3 enthält zwei weitere Stationen. Kinder berechnen Teilprodukte oder Teilquotienten, fügen sie zusammen und prüfen mit der Umkehroperation. Beide Kompetenzen erscheinen im Lernbericht und in der persönlichen Runde. In der anschließenden Station „Mal oder geteilt?“ wählen Kinder eine Rechnung zu einer Geschichte, rechnen und deuten das Ergebnis als Gesamtmenge, Gruppenanzahl oder Menge je Gruppe.
 
 Im Wettertagebuch unterscheiden Kinder die höchste Mittagstemperatur von der größten Erwärmung. Aus einer weiteren Mittagsmessung und der Veränderung rekonstruieren sie den Morgenwert. Das Thema ist in Klasse 3 und im Labor zugänglich.

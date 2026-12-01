@@ -1,3 +1,5 @@
+import {gradeWorlds, type Grade} from "./worlds";
+
 export const ratingSkills = {
   freunde10:"Zahlen zur 10 oder 20 ergänzen",
   plus20:"Bis 20 addieren und subtrahieren",
@@ -26,10 +28,16 @@ export const ratingSkills = {
   schriftPlus:"Bis 1000 in Teilschritten addieren",
   schriftMinus:"Bis 1000 in Teilschritten subtrahieren",
 } as const;
-export type RatingSkill=keyof typeof ratingSkills;
-export const ratingSkillIds=Object.keys(ratingSkills) as RatingSkill[];
+export type RatingSkill=string;
+const featuredSkills=Object.keys(ratingSkills);
 export const gradeThreeSkills:RatingSkill[]=["hunderter","zahlenstrahl1000","ergaenzen1000","schriftPlus","schriftMinus","teilprodukte","teilquotienten","spaltenPlus","spaltenMinus","malOderGeteilt","anschlussPlanen","wanderStrecken","gruppenTarife","wetterdaten","rundenDeuten","kreuztabellen","skalaKalibrieren"];
-export const gradeTwoSkills=ratingSkillIds.filter(id=>!gradeThreeSkills.includes(id));
+export const gradeTwoSkills=featuredSkills.filter(id=>!gradeThreeSkills.includes(id));
+function pathIds(grade:Grade){
+  return new Set(gradeWorlds(grade).flatMap(world=>world.nodes.flatMap(node=>node.skills)));
+}
+const pathByGrade={2:pathIds(2),3:pathIds(3)};
+export const ratingSkillIds=[...new Set([...featuredSkills,...pathByGrade[2],...pathByGrade[3]])];
+export function rateableForGrade(grade:Grade,skill:string){return pathByGrade[grade].has(skill);}
 export type FoundationChoices = Partial<Record<RatingSkill, boolean>>;
 export function normalizeFoundationChoices(value:unknown):FoundationChoices {
   const choices:FoundationChoices={};

@@ -545,8 +545,8 @@ export function setGrade(owner:string,grade:Grade){
   if(owner===activeProfileId()&&(grade===2||grade===3))update(save=>({...save,grade}));
 }
 
-export function setParentRating(owner:string, skill:RatingSkill, rating:ParentRating|"unknown") {
-  if(activeProfileId()!==owner || !ratingSkillIds.includes(skill) || !["familiar","practice","unknown"].includes(rating))return;
+export function setParentRating(owner:string, skill:RatingSkill, rating:ParentRating|"unknown", grade?:Grade) {
+  if(activeProfileId()!==owner || (grade!==undefined && readSave().grade!==grade) || !ratingSkillIds.includes(skill) || !["familiar","practice","unknown"].includes(rating))return;
   update(save=>{
     const parentRatings={...save.parentRatings};
     if(rating==="unknown")delete parentRatings[skill];else parentRatings[skill]=rating;

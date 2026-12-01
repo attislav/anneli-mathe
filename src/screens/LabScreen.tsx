@@ -19,8 +19,7 @@ import { MarbleWork, MarbleNote } from "@/lesson/MarbleTest";
 import { ReadingRound } from "@/game/readingCorner";
 import { ReadingWork, CornerNote } from "@/lesson/ReadingCorner";
 import { TripRound } from "@/game/classTrip";
-import { PersonalRound } from "@/game/personalPractice";
-import { ratingSkills } from "@/game/parentRatings";
+import { PersonalRound, ratingTitle } from "@/game/personalPractice";
 import { ComparisonRound } from "@/game/comparisonClinic";
 import { DivisionClinicRound } from "@/game/divisionClinic";
 import { ClinicRound } from "@/game/clinic";
@@ -272,7 +271,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
   if (status === "done") return <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-4 bg-leaf-light p-6 text-center">
     <Check aria-hidden className="mx-auto rounded-full bg-white p-3 text-leaf-dark" size={64} />
     <h1 tabIndex={-1} ref={heading} className="font-display text-3xl">{tournament ? "Euer Turnierplan steht!" : theater ? "Die Eintrittskarten sind fertig!" : marbles ? "Euer Versuch ist ausgewertet!" : corner ? "Eure Leseecke ist geplant!" : trip ? "Euer Ausflug ist geplant!" : "Runde beendet!"}</h1>
-    {personal && <ul className="grid gap-1 rounded-xl bg-white p-3">{personal.plan.map(step=><li key={step.skill}>{step.role} · {ratingSkills[step.skill]}</li>)}</ul>}
+    {personal && <ul className="grid gap-1 rounded-xl bg-white p-3">{personal.plan.map(step=><li key={step.skill}>{step.role} · {ratingTitle(step.skill)}</li>)}</ul>}
     {tournament && <TournamentNote round={tournament}/>}
     {theater && <TheaterNote round={theater}/>}
     {marbles && <MarbleNote round={marbles} completed={3}/>}
@@ -301,7 +300,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
     {marbles && <MarbleNote round={marbles} completed={number-1+Number(status==="right"||status==="reveal")}/>}
     {corner && <CornerNote round={corner} completed={number-1+Number(status==="right"||status==="reveal")}/>}
     {trip && <TripNote round={trip} completed={number - 1 + Number(status === "right" || status === "reveal")} />}
-    {personal && <p className="rounded-xl bg-leaf-light p-3"><strong>{personal.plan[number-1].role} · {ratingSkills[personal.plan[number-1].skill]}</strong><br/>{personal.plan[number-1].reason}</p>}
+    {personal && <p className="rounded-xl bg-leaf-light p-3"><strong>{personal.plan[number-1].role} · {ratingTitle(personal.plan[number-1].skill)}</strong><br/>{personal.plan[number-1].reason}</p>}
     <h1 ref={heading} tabIndex={-1} className="font-display text-2xl leading-tight">{task.question}</h1>
     <WordHelp key={"words-"+task.id} text={task.question}/>
     {trip && number === 1 && <table className="rounded-xl bg-white text-center">

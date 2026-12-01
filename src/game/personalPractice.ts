@@ -1,17 +1,21 @@
 import {LabSession} from "./lab";
-import {foundationSelected,gradeTwoSkills,gradeThreeSkills,type RatingSkill} from "./parentRatings";
+import {foundationSelected,gradeTwoSkills,gradeThreeSkills,rateableForGrade,ratingSkills,type RatingSkill} from "./parentRatings";
 import {shuffle,uid} from "./random";
 import {getSkill} from "./skills";
 import {activeProfileId,masteryOf,readSave,type SaveState} from "./state";
 import type {Level,Task} from "./types";
 
 export type PersonalStep={skill:RatingSkill; role:"Zum Einstieg"|"Zum Üben"|"Zum Entdecken"; reason:string};
+export const ratingTitle=(id:string)=>Object.hasOwn(ratingSkills,id)?ratingSkills[id as keyof typeof ratingSkills]:getSkill(id).title;
 export function personalPlan(save:SaveState,now=Date.now()):PersonalStep[] {
-  const pool=save.grade===3?[...gradeThreeSkills,...gradeTwoSkills.filter(skill=>foundationSelected(save,skill))]:gradeTwoSkills;
-  const shuffled=shuffle(pool);
+  const featured=save.grade===3?[...gradeThreeSkills,...gradeTwoSkills.filter(skill=>foundationSelected(save,skill))]:gradeTwoSkills;
+  const since=now/1000-42*86400;
+  const observed=save.log.filter(row=>!row.p && row.t>=since && row.t<=Math.ceil(now/1000)).map(row=>row.s);
+  const extra=[...Object.keys(save.parentRatings),...observed].filter(id=>rateableForGrade(save.grade,id));
+  const shuffled=shuffle([...new Set([...featured,...extra])]);
   const candidates=shuffled.map(skill=>{
     const history=save.log.filter(entry=>entry.s===skill&&!entry.p);
-    const recent=history.filter(entry=>entry.t>=now/1000-42*86400 && entry.t<=Math.ceil(now/1000)).slice(-6);
+    const recent=history.filter(entry=>entry.t>=since && entry.t<=Math.ceil(now/1000)).slice(-6);
     const latest=recent.slice(-3);
     const latestMisses=latest.filter(entry=>entry.ok===0).length;
     const lastFour=recent.slice(-4);
