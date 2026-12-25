@@ -50,6 +50,7 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
   const start = pathStart(save);
   const current = start.current;
   const [sheet, setSheet] = useState<{ world: World; node: PathNode } | null>(null);
+  const [locked, setLocked] = useState<{ world: World; node: PathNode } | null>(null);
   const currentRef = useRef<HTMLDivElement>(null);
 
   // Einmal pro Besuch begrüßen (pro Kind). Blockt der Browser den Ton,
@@ -142,7 +143,7 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
       </details>
       {current&&<div className="mx-auto mt-3 max-w-[548px] text-center"><button type="button" className="min-h-11 rounded-xl px-3 font-bold text-grape" onClick={()=>currentRef.current?.scrollIntoView({block:"center"})}>Auf Karte zeigen</button></div>}
       {gradeWorlds(save.grade).map((world) => (
-        <WorldSection key={world.id} world={world} save={save} current={current?.node.id ?? null} currentRef={currentRef} onPick={(node) => setSheet({ world, node })} />
+        <WorldSection key={world.id} world={world} save={save} current={current?.node.id ?? null} currentRef={currentRef} onPick={(node) => setSheet({ world, node })} onLocked={(node) => setLocked({ world, node })} />
       ))}
 
       <div className="mx-3.5 mt-6 grid grid-cols-2 gap-3 sm:mx-auto sm:max-w-[548px]">
@@ -158,6 +159,18 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
       </div>
 
       {sheet && <NodeSheet save={save} world={sheet.world} node={sheet.node} onClose={() => setSheet(null)} />}
+      {locked && (
+        <LockedSheet
+          save={save}
+          world={locked.world}
+          node={locked.node}
+          onClose={() => setLocked(null)}
+          onOpen={(node) => {
+            setLocked(null);
+            setSheet({ world: locked.world, node });
+          }}
+        />
+      )}
       <BottomNav />
     </div>
   );
@@ -169,12 +182,14 @@ function WorldSection({
   current,
   currentRef,
   onPick,
+  onLocked,
 }: {
   world: World;
   save: SaveState;
   current: string | null;
   currentRef: React.RefObject<HTMLDivElement | null>;
   onPick: (node: PathNode) => void;
+  onLocked: (node: PathNode) => void;
 }) {
   const gate = worldGate(save, world);
   const { have, max } = worldStars(save, world);
@@ -221,7 +236,7 @@ function WorldSection({
             const open = isNodeOpen(save, world, i);
             return (
               <div key={node.id} ref={isCurrent ? currentRef : undefined} className="absolute" style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}>
-                <NodeButton save={save} world={world} node={node} open={open} current={isCurrent} onPick={() => (open ? onPick(node) : sfx.wrong())} />
+                <NodeButton save={save} world={world} node={node} open={open} current={isCurrent} onPick={() => (open ? onPick(node) : onLocked(node))} />
                 {isCurrent && save.profile && (
                   <div className={`anim-bob pointer-events-none absolute top-1/2 -translate-y-1/2 ${x > COL / 2 ? "right-full mr-3" : "left-full ml-3"}`}>
                     <Pet species={save.profile.pet} stage={petStage(level)} equipped={save.equipped} size={64} />
@@ -449,6 +464,28 @@ function Decor({ world, height }: { world: World; height: number }) {
         );
       })}
     </svg>
+  );
+}
+
+/** Gesperrte Station angetippt: sagen, was vorher dran ist, und direkt dorthin führen. */
+function LockedSheet({ save, world, node, onClose, onOpen }: { save: SaveState; world: World; node: PathNode; onClose: () => void; onOpen: (node: PathNode) => void }) {
+  const next = world.nodes.find((n, i) => isNodeOpen(save, world, i) && !isNodeDone(save, n));
+  return (
+    <Sheet open onClose={onClose}>
+      <div role="dialog" aria-modal="true" aria-labelledby="locked-heading" className="flex flex-col items-center gap-4 text-center">
+        <Lock className="text-grape" size={44} aria-hidden />
+        <h2 id="locked-heading" className="font-display text-2xl font-semibold">„{node.title}“ ist noch zu</h2>
+        <p className="text-lg text-ink-soft">{next ? `Schaff zuerst „${next.title}“. Dann geht es Station für Station weiter.` : "Schaff zuerst die Station davor."}</p>
+        {next && (
+          <Button className="w-full" onClick={() => onOpen(next)}>
+            {next.kind === "chest" ? "Zur Schatzkiste" : "Dorthin"}
+          </Button>
+        )}
+        <Button tone="white" className="w-full" onClick={onClose}>
+          Zurück zur Karte
+        </Button>
+      </div>
+    </Sheet>
   );
 }
 

@@ -3,12 +3,15 @@
 // Strategie:
 //   - Beim Installieren: alle App-Dateien und Bild-Atlanten in den Cache.
 //   - Seiten (Navigation): erst Netz, sonst Cache — so kommen Updates schnell an.
+//     Antwortet das Netz nicht rechtzeitig, öffnet die gespeicherte Seite.
 //   - Alles andere: erst Cache, sonst Netz (und dann merken).
 
 const VERSION = "__VERSION__";
 const CACHE = `sternenpfad-${VERSION}`;
 const PRECACHE = __PRECACHE__;
 const ART = __ART__;
+/** So lange (ms) darf das Netz eine gespeicherte Seite aufhalten. */
+const PAGE_WAIT = 2500;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -62,21 +65,30 @@ self.addEventListener("fetch", (event) => {
   if (req.mode === "navigate") {
     event.respondWith(
       (async () => {
+        const cache = await caches.open(CACHE);
+        const network = fetch(req);
+        let timer;
         try {
-          const res = await fetch(req);
-          if (res.status >= 500) {
-            const cache = await caches.open(CACHE);
-            return (await cachedPage(cache, req)) || res;
+          const late = new Promise((resolve) => {
+            timer = setTimeout(resolve, PAGE_WAIT);
+          });
+          let res = await Promise.race([network, late]);
+          if (!res) {
+            // Schwaches WLAN: nicht endlos warten. Ohne gespeicherte Seite bleibt nur das Netz.
+            const page = await cachedPage(cache, req);
+            if (page) {
+              network.catch(() => {});
+              return page;
+            }
+            res = await network;
           }
-          if (res.ok) {
-            const copy = res.clone();
-            event.waitUntil(caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {}));
-          }
+          if (res.status >= 500) return (await cachedPage(cache, req)) || res;
+          if (res.ok) event.waitUntil(cache.put(req, res.clone()).catch(() => {}));
           return res;
         } catch {
-          const cache = await caches.open(CACHE);
-          const cached = (await cachedPage(cache, req)) || (await cache.match("/"));
-          return cached || Response.error();
+          return (await cachedPage(cache, req)) || (await cache.match("/")) || Response.error();
+        } finally {
+          clearTimeout(timer);
         }
       })(),
     );

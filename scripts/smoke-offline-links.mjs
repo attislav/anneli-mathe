@@ -24,7 +24,7 @@ const template = readFileSync(new URL("./sw-template.js",import.meta.url),"utf8"
 runInNewContext(template.replace("__VERSION__","probe").replace("__PRECACHE__",JSON.stringify(pages)).replace("__ART__","[]"),{
   self:{addEventListener:(type,fn)=>{listeners[type]=fn;},skipWaiting(){},clients:{claim(){}}},
   caches:{open:async()=>cache,keys:async()=>["sternenpfad-probe"],match:(...args)=>cache.match(...args)},
-  fetch:(req)=>network(req), Response, URL,
+  fetch:(req)=>network(req), Response, URL, setTimeout:(fn)=>setTimeout(fn,20), clearTimeout,
 });
 for (const stage of ["install","activate"]) {
   let pending;
@@ -54,4 +54,10 @@ network = async()=>new Response("nicht gefunden",{status:404});
 assert.equal((await navigate("/labor/thema/")).status,404);
 network = async()=>{throw Error("offline");};
 assert.equal(await (await navigate("/labor/thema/?uebersicht=1")).text(),"HTML /labor/thema/");
-console.log("Offline: Themen, Aufträge und Pfadlinks mit und ohne Endschrägstrich, Serverfehler und intakter Seitencache geprüft.");
+// Netz antwortet nie: gespeicherte Seite statt endlosem Laden.
+network = ()=>new Promise(()=>{});
+assert.equal(await (await navigate("/lektion/?n=start-1&t=0")).text(),"HTML /lektion/");
+// Nur langsam und nicht gespeichert: auf das Netz warten, nicht die Startseite zeigen.
+network = ()=>new Promise(resolve=>setTimeout(()=>resolve(new Response("Quest")),60));
+assert.equal(await (await navigate("/quest/")).text(),"Quest");
+console.log("Offline: Themen, Aufträge und Pfadlinks mit und ohne Endschrägstrich, Serverfehler, hängendes Netz und intakter Seitencache geprüft.");
