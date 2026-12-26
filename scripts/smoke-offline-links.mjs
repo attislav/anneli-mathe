@@ -21,7 +21,7 @@ const cache = {
 const listeners = {};
 let network = async () => { throw Error("offline"); };
 const template = readFileSync(new URL("./sw-template.js",import.meta.url),"utf8");
-runInNewContext(template.replace("__VERSION__","probe").replace("__PRECACHE__",JSON.stringify(pages)).replace("__ART__","[]"),{
+runInNewContext(template.replace("__VERSION__","probe").replace("__PRECACHE__",JSON.stringify(pages)).replace("__ART__","[]").replace("__VOICE__","[]").replace("__VOICE_VERSION__","probe"),{
   self:{addEventListener:(type,fn)=>{listeners[type]=fn;},skipWaiting(){},clients:{claim(){}}},
   caches:{open:async()=>cache,keys:async()=>["sternenpfad-probe"],match:(...args)=>cache.match(...args)},
   fetch:(req)=>network(req), Response, URL, setTimeout:(fn)=>setTimeout(fn,20), clearTimeout,
