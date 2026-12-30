@@ -78,7 +78,7 @@ assert.deepEqual(readSave().schoolTopics,before.schoolTopics);assert.deepEqual(r
 assert.deepEqual(readSave().nodes,before.nodes);
 assert.equal(readSave().log.at(-1)?.ok,0);
 const end=renderToStaticMarkup(createElement(LabActivity,{round,onBack(){},onReplay(){}}));
-assert.ok(end.includes("Zum Mathe-Labor")&&!end.includes("Noch eine neue Aufgabe"));
+assert.ok(end.includes("Zum Lernpfad")&&!end.includes("Noch eine neue Aufgabe"));
 const {round:stale,key:oldKey}=start();
 const anne=structuredClone(readSave());
 addProfile();createProfile({name:"Ben",pet:"funkel",petName:"Licht"});

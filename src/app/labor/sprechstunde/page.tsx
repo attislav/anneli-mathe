@@ -1,5 +1,1 @@
-import { ClinicScreen } from "@/screens/ClinicScreen";
-
-export default function Page() {
-  return <ClinicScreen />;
-}
+export { PausedLab as default } from "@/screens/PausedLab";

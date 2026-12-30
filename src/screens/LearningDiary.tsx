@@ -18,7 +18,7 @@ export function LearningDiary({save}:{save:SaveState}){
         key={id} aria-pressed={id===period} onClick={()=>setPeriod(id)}>{label}</button>)}
     </div>
     {!days.length?<div className="rounded-xl bg-white p-3"><p>Für diesen Zeitraum ist dein Lernheft noch leer.</p>
-      <Link href="/labor/thema/" className="inline-flex min-h-11 items-center underline">Ein Thema zum Üben wählen</Link></div>:
+      <Link href="/" className="inline-flex min-h-11 items-center underline">Zum Lernpfad</Link></div>:
       days.map(day=><section key={day.day} className="rounded-2xl bg-white p-3">
         <h2 className="font-display text-xl">{title.format(day.date)}</h2>
         <p>{day.count===1?"1 bearbeitete Aufgabe":day.count+" bearbeitete Aufgaben"}</p>

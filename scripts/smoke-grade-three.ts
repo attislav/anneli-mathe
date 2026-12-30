@@ -79,7 +79,7 @@ async function test(){
     const view=PathScreen({save,onPersonal:()=>{}});
     return view.props.children.filter((child:ReactNode)=>isValidElement(child)&&child.type==="section");
   }));
-  assert.ok(pathMarkup(finishedSave).includes("Sternen-Expedition abgeschlossen!")&&pathMarkup(finishedSave).includes("Frei weiterüben"));
+  assert.ok(pathMarkup(finishedSave).includes("Sternen-Expedition abgeschlossen!")&&pathMarkup(finishedSave).includes("3 Aufgaben für mich"));
   assert.ok(!pathMarkup({...finishedSave,nodes:{}}).includes("Sternen-Expedition abgeschlossen!"));
   setParentRating(owner,"plus20","familiar");
   const ratingMenu=()=>ParentRatingsEditor({owner,save:readSave()});

@@ -70,7 +70,7 @@ function Assignment({ owner, topics, name, start }: { owner: string; topics: Lab
   }
   if (round) return <LabActivity key={round.id} round={round} onReplay={play} onBack={() => setRound(null)} />;
   return <main className="mx-auto grid min-h-dvh max-w-xl content-start gap-4 bg-mist p-5">
-    <Link className="w-fit rounded-xl bg-white px-4 py-2" href="/labor/">← Zum Labor</Link>
+    <Link className="w-fit rounded-xl bg-white px-4 py-2" href="/">← Zum Lernpfad</Link>
     <header><h1 className="font-display text-3xl">Mein Schulauftrag</h1><p>Für {name}</p></header>
     {choosing ? <>
       <fieldset className="grid grid-cols-2 gap-2"><legend className="mb-3">Wähle zwei oder drei Themen. Jedes kommt zweimal dran.</legend>

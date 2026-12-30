@@ -94,7 +94,7 @@ function test(){
     assert.ok(html.includes("?n="+target+"&amp;t=0"),html);
     assert.ok(html.includes("?k=teilprodukte")&&html.includes("?k=teilquotienten"));
   }
-  assert.ok(startCard(allIds).includes("Frei weiterüben"));
+  assert.ok(startCard(allIds).includes("3 Aufgaben für mich"));
   const mal=findNode("klasse3-mal",3)!,teilen=findNode("klasse3-teilen",3)!;
   assert.ok(isNodeOpen(readSave(),mal.world,mal.index)&&!isNodeOpen(readSave(),teilen.world,teilen.index));
   replaceSave({...readSave(),nodes:completed});

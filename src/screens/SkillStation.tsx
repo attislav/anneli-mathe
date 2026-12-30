@@ -19,8 +19,8 @@ export function SkillStation({skill}:{skill:string}){
     {here?<><p>Klasse {here.grade} · {here.world} · {here.station}</p>
       {here.href?<Link className="inline-flex min-h-11 items-center underline" href={here.href}>
         {here.done?"Pfadlektion wiederholen":"Zur offenen Pfadlektion"}</Link>:<p>Diese Station kommt später auf deinem Pfad.</p>}</>:
-      other?<p>Diese Fertigkeit übst du im Lernpfad der Klasse {other.grade} in „{other.station}“. Im Labor kannst du sie jetzt ausprobieren.</p>:
-        <p>Dieses Thema findest du als freie Übung im Labor.</p>}
+      other?<p>Diese Fertigkeit übst du im Lernpfad der Klasse {other.grade} in „{other.station}“.</p>:
+        <p>Dieses Thema kannst du hier einzeln üben.</p>}
   </section>;
 }
 

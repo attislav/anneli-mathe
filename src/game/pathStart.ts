@@ -22,5 +22,5 @@ export function pathStart(save:SaveState){
         description:"Für "+world.name+" fehlen noch "+gate.missing+" "+(gate.missing===1?"Stern":"Sterne")+". Wiederhole „"+node.title+"“."};
     }
   }
-  return {current:null,label:"Frei weiterüben",description:save.grade===3?"Sternen-Expedition abgeschlossen!":"Dein Lernpfad ist geschafft!",href:"/labor/thema/"};
+  return {current:null,label:"3 Aufgaben für mich",description:save.grade===3?"Sternen-Expedition abgeschlossen!":"Dein Lernpfad ist geschafft!",href:null};
 }

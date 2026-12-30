@@ -9,8 +9,8 @@ import { topicFromLink } from "@/game/topicLink";
 import { PathSkillRound, isPathSkill } from "@/game/pathPractice";
 import { getSkill } from "@/game/skills";
 import { noCarrySkill, operations, stages, type PracticeChoice } from "@/game/withoutCarry";
-import { PathTopics } from "@/screens/PathTopics";
-import { Coverage, SkillStation } from "@/screens/SkillStation";
+import { PausedLab } from "@/screens/PausedLab";
+import { SkillStation } from "@/screens/SkillStation";
 import { LabActivity } from "@/screens/LabScreen";
 import { RoundSize } from "@/screens/LabSearch";
 import { Onboarding } from "@/screens/Onboarding";
@@ -69,15 +69,14 @@ function TopicPractice({ selection, owner, mastery }: { selection: Selection; ow
     <Button onClick={()=>setRound("topic" in selection ? new LabRound(selection.topic, owner, size, undefined, challenge) : PathSkillRound.start(owner,selection.skill,size,challenge))}>Übung starten</Button>
     </>}
     <SkillStation skill={"topic" in selection?LAB_TOPICS[selection.topic].skillId:selection.skill}/>
-    {"topic" in selection ? <LinkButton href="/labor/" tone="white">Alle Themen im Labor</LinkButton>
-      : <LinkButton href="/labor/thema/" tone="white">Andere Pfadthemen</LinkButton>}
+    <LinkButton href="/" tone="white">Zum Lernpfad</LinkButton>
   </main>;
 }
 
-function MissingTopic({ href }: { href: string }) {
+function MissingTopic() {
   return <main className="mx-auto grid max-w-xl gap-4 p-5">
     <h1 className="font-display text-2xl">Dieses Thema wurde nicht gefunden.</h1>
-    <LinkButton href={href}>Anderes Thema wählen</LinkButton>
+    <LinkButton href="/">Zum Lernpfad</LinkButton>
   </main>;
 }
 
@@ -86,19 +85,15 @@ function LinkedTopic() {
   const save = useSave();
   const topic = topicFromLink(params.get("t"));
   const skill = params.get("k");
+  if (!params.has("t") && skill===null) return <PausedLab/>;
+  if (params.has("t") && (!topic || skill!==null)) return <MissingTopic/>;
   if (!save) return <Splash/>;
-  if (params.has("t") && (!topic || skill!==null)) return <MissingTopic href="/labor/"/>;
   if (needsProfilePick()) return <ProfilePicker/>;
   if (!save.profile) return <Onboarding/>;
   const owner = activeProfileId();
-  if(params.get("uebersicht")==="1" && !topic && skill===null)return <Coverage key={owner+"-"+save.grade} save={save}/>;
   const key=[owner,save.grade,topic,skill].join("-");
   if(topic) return <TopicPractice key={key} selection={{topic}} owner={owner} mastery={masteryOf(save,LAB_TOPICS[topic].skillId)}/>;
-  if(skill===null) {
-    const query=(params.get("suche")??"").slice(0,100);
-    return <PathTopics key={key+query} grade={save.grade} initialQuery={query}/>;
-  }
-  if(skill!==noCarrySkill.id && !isPathSkill(save.grade,skill))return <MissingTopic href="/labor/thema/"/>;
+  if(skill===null || (skill!==noCarrySkill.id && !isPathSkill(save.grade,skill)))return <MissingTopic/>;
   return <TopicPractice key={key} selection={{skill}} owner={owner} mastery={masteryOf(save,skill)}/>;
 }
 

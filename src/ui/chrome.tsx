@@ -57,7 +57,13 @@ export function BottomNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto grid h-[78px] max-w-xl grid-cols-5 items-center rounded-t-[26px] bg-white px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_0_rgba(31,35,71,0.06)]">
       {NAV.map(({ href, label, Icon, tint, bg }) => {
-        const active = href === "/" ? path === "/" : path.startsWith(href);
+        if (href === "/labor") return (
+          <button key={href} type="button" disabled className="flex flex-col items-center text-xs font-extrabold text-slate-500">
+            <Icon size={22} strokeWidth={2.4} aria-hidden="true" />
+            {label}<span className="text-[10px] font-medium">Pausiert</span>
+          </button>
+        );
+        const active = href === "/" ? path === "/" : path?.startsWith(href);
         return (
           <Link key={href} href={href} className={`flex flex-col items-center gap-0.5 text-xs font-extrabold ${active ? tint : "text-ink-soft"}`}>
             <span className={`flex h-[34px] w-14 items-center justify-center rounded-full ${active ? bg : ""}`}>

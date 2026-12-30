@@ -309,7 +309,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
     {round instanceof LabRound && <TopicLink topic={round.topic}/>}
     {(round instanceof LabRound || round instanceof PathSkillRound) && <SkillStation skill={round instanceof LabRound?LAB_TOPICS[round.topic].skillId:round.skill}/>}
     {round instanceof LearningRound && <ThinkFurther key={round.id} item={thinkFurther(round)}/>}
-    {round instanceof ReportPracticeRound ? <Button onClick={onBack}>Zum Mathe-Labor</Button> :
+    {round instanceof ReportPracticeRound ? <Button onClick={onBack}>Zum Lernpfad</Button> :
       round instanceof LabNoteRound ? <><Button onClick={()=>{round.finish(true);onBack();}}>Auf meinem Merkzettel behalten</Button>
       <Button tone="white" onClick={()=>{round.finish(false);onBack();}}>Abhaken und vom Merkzettel nehmen</Button></> :
       <><Button onClick={onReplay}>{(round instanceof LabRound || round instanceof PathSkillRound) && round.size===1 ? "Noch eine neue Aufgabe zu diesem Thema" : tournament ? "Neues Turnier planen" : theater ? "Neu buchen" : marbles ? "Neuen Versuch starten" : corner ? "Neue Leseecke planen" : trip ? "Neuen Ausflug planen" : clinic || savedStrategy ? "Mit anderen Zahlen üben" : "Noch eine Runde"}</Button>

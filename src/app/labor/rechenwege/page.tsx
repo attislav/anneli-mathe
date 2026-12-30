@@ -1,3 +1,1 @@
-import { StrategyScreen } from "@/screens/StrategyScreen";
-
-export default function Page() { return <StrategyScreen />; }
+export { PausedLab as default } from "@/screens/PausedLab";

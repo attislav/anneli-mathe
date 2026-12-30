@@ -13,10 +13,10 @@ function Handoff({ticket,owner}:{ticket:string|null;owner:string}) {
   const [round]=useState(()=>pendingReportPractice(ticket,owner));
   useEffect(()=>{clearReportHandoff(ticket);},[ticket]);
   if(!round)return <main className="mx-auto grid max-w-lg gap-3 p-5"><h1 className="font-display text-2xl">Einzelübung</h1>
-    <p>Dieser Start ist abgelaufen. Im Labor kannst du direkt eine neue Aufgabe wählen.</p>
-    <Link className="rounded-xl bg-sky-light p-3" href="/labor/" replace>Zum Mathe-Labor</Link></main>;
-  const leave=()=>{round.close();router.replace("/labor/");};
-  return <LabActivity round={round} onBack={leave} onReplay={leave}/>;
+    <p>Dieser Start ist abgelaufen. Auf deinem Lernpfad kannst du weiterüben.</p>
+    <Link className="rounded-xl bg-sky-light p-3" href="/" replace>Zum Lernpfad</Link></main>;
+  const leave=()=>{round.close();router.replace("/");};
+  return <LabActivity round={round} onBack={leave} onReplay={leave} backLabel="Zum Lernpfad"/>;
 }
 
 export function ReportPracticeScreen() {

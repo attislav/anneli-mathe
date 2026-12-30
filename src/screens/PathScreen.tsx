@@ -49,6 +49,7 @@ function nodeX(i: number): number {
 export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:()=>void }) {
   const start = pathStart(save);
   const current = start.current;
+  const personalStart = !current && !start.href;
   const [sheet, setSheet] = useState<{ world: World; node: PathNode } | null>(null);
   const [locked, setLocked] = useState<{ world: World; node: PathNode } | null>(null);
   const currentRef = useRef<HTMLDivElement>(null);
@@ -88,12 +89,12 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
             <p className="mt-1 text-sm font-bold text-ink-soft">{start.description}</p></div>
         </div>
         <div className="mt-3">{start.href?<LinkButton size="md" href={start.href} className="w-full">{start.label} <ChevronRight size={20} aria-hidden/></LinkButton>:
-          current&&<Button size="md" aria-label={start.label} className="w-full" onClick={()=>setSheet(current)}>{start.label} <ChestArt size={26}/></Button>}</div>
-        <nav aria-label="Andere Übungswege" className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
-          <button type="button" className="min-h-11 rounded-xl bg-leaf-light px-3" onClick={onPersonal}>3 Aufgaben für mich</button>
-          {start.href!=="/labor/thema/"&&<Link className="inline-flex min-h-11 items-center rounded-xl bg-sky-light px-3" href="/labor/thema/">Thema wählen</Link>}
+          current?<Button size="md" aria-label={start.label} className="w-full" onClick={()=>setSheet(current)}>{start.label} <ChestArt size={26}/></Button>:
+          <Button size="md" className="w-full" onClick={onPersonal}>{start.label}</Button>}</div>
+        {(!personalStart||school)&&<nav aria-label="Andere Übungswege" className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
+          {!personalStart&&<button type="button" className="min-h-11 rounded-xl bg-leaf-light px-3" onClick={onPersonal}>3 Aufgaben für mich</button>}
           {school&&<Link href={SCHOOL_PATH+"?start=1"} className="inline-flex min-h-11 items-center rounded-xl bg-sun-light px-3">Mein Schulauftrag</Link>}
-        </nav>
+        </nav>}
       </section>
 
       <div className="mx-3.5 mt-3 flex items-center gap-3 rounded-[20px] bg-white px-4 py-2.5 sm:mx-auto sm:max-w-[548px]">
