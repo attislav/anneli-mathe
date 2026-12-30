@@ -29,7 +29,8 @@ export function SchoolScreen() {
       <p>Ein Schulauftrag enthält zwei oder drei verschiedene Themen.</p><Link className="min-h-11 underline" href="/labor/schulauftrag/">Zu meinem Schulauftrag</Link></main>;
     return <SharedAssignment key={key+topics.join(",")} owner={owner} name={save.profile.name} topics={topics} saved={save.schoolTopics}/>;
   }
-  return <Assignment key={key} owner={owner} name={save.profile.name} topics={save.schoolTopics} start={start} />;
+  const manage = params.get("bearbeiten") === "1";
+  return <Assignment key={[key,manage,start].join("-")} owner={owner} name={save.profile.name} topics={save.schoolTopics} start={start} manage={manage} />;
 }
 
 function AssignmentLink({topics}:{topics:LabTopic[]}){
@@ -56,19 +57,19 @@ function SharedAssignment({owner,name,topics,saved}:{owner:string;name:string;to
   </main>;
 }
 
-function Assignment({ owner, topics, name, start }: { owner: string; topics: LabTopic[]; name: string; start: boolean }) {
+function Assignment({ owner, topics, name, start, manage }: { owner: string; topics: LabTopic[]; name: string; start: boolean; manage: boolean }) {
   const [round, setRound] = useState(() => start && topics.length ? new SchoolRound(owner, topics) : null);
   useEffect(()=>round?.attach(),[round]);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<LabTopic[]>([]);
-  const choosing = editing || topics.length === 0;
+  const choosing = manage && (editing || topics.length === 0);
   function play() {
     setRound(topics.length ? new SchoolRound(owner, topics) : null);
   }
   function toggle(topic: LabTopic) {
     setDraft(old => old.includes(topic) ? old.filter(t => t !== topic) : old.length < 3 ? [...old, topic] : old);
   }
-  if (round) return <LabActivity key={round.id} round={round} onReplay={play} onBack={() => setRound(null)} />;
+  if (round) return <LabActivity key={round.id} round={round} onReplay={play} onBack={() => setRound(null)} backLabel="Zurück zum Schulauftrag" />;
   return <main className="mx-auto grid min-h-dvh max-w-xl content-start gap-4 bg-mist p-5">
     <Link className="w-fit rounded-xl bg-white px-4 py-2" href="/">← Zum Lernpfad</Link>
     <header><h1 className="font-display text-3xl">Mein Schulauftrag</h1><p>Für {name}</p></header>
@@ -84,12 +85,14 @@ function Assignment({ owner, topics, name, start }: { owner: string; topics: Lab
       <Button disabled={draft.length < 2} onClick={() => { setSchoolTopics(owner, draft); setEditing(false); }}>Auftrag speichern</Button>
       <AssignmentLink topics={draft}/>
       {topics.length > 0 && <Button tone="white" onClick={() => setEditing(false)}>Abbrechen</Button>}
-    </> : <>
+    </> : topics.length === 0 ? <p>Für dich ist gerade kein Schulauftrag vorbereitet.</p> : <>
       <ul className="rounded-2xl bg-white p-4">{topics.map(topic => <li key={topic}>{LAB_TOPICS[topic].title}</li>)}</ul>
       <Button onClick={play}>{topics.length * 2} Aufgaben starten</Button>
+      {manage && <>
       <AssignmentLink topics={topics}/>
       <Button tone="white" onClick={() => { setDraft([...topics]); setEditing(true); }}>Themen ändern</Button>
       <button type="button" className="min-h-11 text-ink-soft" onClick={() => { setSchoolTopics(owner, []); setDraft([]); }}>Auftrag löschen</button>
+      </>}
     </>}
   </main>;
 }

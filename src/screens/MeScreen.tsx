@@ -164,7 +164,7 @@ function ParentCorner({ save, onClose }: { save: SaveState; onClose: () => void 
             <p className="text-sm">Beim Wechsel bleiben die bisherigen Aufgaben und Sterne gespeichert.</p></fieldset>
           <ParentRatingsEditor owner={owner} save={save}/>
           <ParentSamples key={owner+"-"+save.grade} owner={owner} save={save}/>
-          <Link href="/labor/schulauftrag/" className="rounded-2xl bg-grape-light p-4">
+          <Link href="/labor/schulauftrag/?bearbeiten=1" className="rounded-2xl bg-grape-light p-4">
             <span className="block font-display text-xl">Schulauftrag für {save.profile?.name}</span>
             Zwei oder drei Übethemen auswählen oder ändern
           </Link>

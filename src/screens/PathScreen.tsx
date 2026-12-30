@@ -132,7 +132,6 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
       <details className="mx-3.5 mt-2 rounded-[20px] bg-white px-4 py-2 sm:mx-auto sm:max-w-[548px]">
         <summary className="min-h-11 cursor-pointer py-2 font-bold">Weitere Übungen</summary>
         <nav aria-label="Weitere Übungen" className="grid gap-1 pb-2 text-sm font-bold">
-          <Link className="p-2 text-grape" href="/labor/thema/">Thema frei üben · Suche</Link>
           {save.grade===2 && <Link className="p-2 text-grape" href="/labor/thema/?k=ohneUebergang">Plus und Minus bis 100 ohne Zehnerübergang</Link>}
           <Link className="p-2 text-grape" href="/training/">Kopfrechen-Training</Link>
           {save.grade===3&&<>
