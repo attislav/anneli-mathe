@@ -17,6 +17,7 @@
 // Modul persistiert und beim nächsten Start wieder aufgenommen.
 
 import {activeProfileId} from "@/game/state";
+import { useAnswerTimer } from "@/lib/useAnswerTimer";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Lightbulb, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
@@ -86,6 +87,7 @@ export function TrainingSession({
   const [training, setTraining] = useState<TrainingState | null>(null);
   const [level, setLevel] = useState<Level>("normal");
   const [task, setTask] = useState<TrainingTask | null>(null);
+  const logAttempt = useAnswerTimer(owner,task,"Kopfrechnen",module.id,module.title);
 
   const [value, setValue] = useState("");
   const [phase, setPhase] = useState<Phase>("asking");
@@ -181,10 +183,11 @@ export function TrainingSession({
   );
 
   function handleSubmit() {
-    if (!task || phase === "correct" || phase === "done") return;
+    if (!task || phase === "correct" || phase === "done" || phase === "reveal") return;
     const answer = Number(value);
     if (value.length === 0 || Number.isNaN(answer)) return;
 
+    logAttempt(value,wrongOnTask>0);
     setAttempts((a) => a + 1);
 
     if (answer === task.correctAnswer) {

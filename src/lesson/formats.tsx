@@ -124,7 +124,7 @@ import { Button } from "@/ui/Button";
 
 export type Status = "ask" | "right" | "wrong" | "reveal";
 
-export type FormatProps<T extends Task> = { task: T; status: Status; onAnswer: (correct: boolean, hint?: string) => void; allowStrategySave?:boolean };
+export type FormatProps<T extends Task> = { task: T; status: Status; onAnswer: (correct: boolean, hint?: string, given?: string) => void; allowStrategySave?:boolean };
 
 export function TaskView(props: FormatProps<Task>) {
   const { task } = props;
@@ -403,18 +403,18 @@ function TwoStepView({ task, status, onAnswer }: FormatProps<Extract<Task, { for
     <p className="text-center text-lg font-bold">Was musst du zuerst herausfinden?</p>
     {first.choices.map(choice => <Button key={choice} tone="white" className="h-auto min-h-16 py-3" disabled={locked} onClick={() => {
       if (choice === first.question) setStep("first");
-      else onAnswer(false, task.hint);
+      else onAnswer(false, task.hint, choice);
     }}>{choice}</Button>)}
   </div>;
   const intermediate = step === "first";
   function submit() {
     if (Number(value) !== (intermediate ? first.answer : task.answer)) {
       onAnswer(false, intermediate ? `Für die Zwischenfrage hilft dir diese Rechnung: ${first.calculation}.` :
-        `Dein Zwischenergebnis stimmt. Rechne damit weiter: ${task.calculation}.`);
+        `Dein Zwischenergebnis stimmt. Rechne damit weiter: ${task.calculation}.`, intermediate ? "Zwischenergebnis "+value : value);
     } else if (intermediate) {
       setValue("");
       setStep("last");
-    } else onAnswer(true);
+    } else onAnswer(true,undefined,value);
   }
   return <div className="grid gap-4">
     <div className={`${card} grid gap-3 p-5 text-center`}>
@@ -439,7 +439,7 @@ function StoryMathView({ task, status, onAnswer }: FormatProps<Extract<Task, { f
     <p className="text-center text-lg font-bold">Welche Rechnung passt zur Frage?</p>
     {task.options.map(option => <Button key={option} tone="white" disabled={locked} onClick={() => {
       if (option === task.calculation) setCalculation(option);
-      else onAnswer(false, task.hint);
+      else onAnswer(false, task.hint, option);
     }}>{option}</Button>)}
   </div>;
   return <div className="grid gap-4">
@@ -449,7 +449,7 @@ function StoryMathView({ task, status, onAnswer }: FormatProps<Extract<Task, { f
       {task.unit && <p className="mt-2">{value || "?"} {task.unit}</p>}
     </div>
     <NumPad value={value} onChange={setValue} disabled={locked} onOk={() => onAnswer(Number(value) === task.answer,
-      task.arithmeticHint ?? `Deine Rechnung passt. Prüfe noch einmal, wie viel ${calculation} ergibt.`)} />
+      task.arithmeticHint ?? `Deine Rechnung passt. Prüfe noch einmal, wie viel ${calculation} ergibt.`, value)} />
   </div>;
 }
 
@@ -478,7 +478,7 @@ function ChoiceView({ task, status, onAnswer }: FormatProps<ChoiceTask>) {
               disabled={status !== "ask"}
               onClick={() => {
                 setPicked(opt);
-                onAnswer(opt === task.answer);
+                onAnswer(opt === task.answer, undefined, opt);
               }}
               className={`chunky rounded-[26px] font-display font-semibold ${long ? "h-[72px] text-2xl" : "h-[92px] text-[2.6rem]"}`}
               style={{ background: showRight ? "#2BB673" : c.bg, color: showRight ? "#fff" : c.fg, ["--shade" as string]: showRight ? "#1E8F57" : c.shade, ["--depth" as string]: "7px" }}
@@ -514,7 +514,7 @@ function InputView({ task, status, onAnswer }: FormatProps<InputTask>) {
     <div className="flex flex-col gap-5">
       {task.visual && <VisualCard visual={task.visual} />}
       <div className={`${card} flex min-h-[130px] flex-wrap items-center justify-center px-4 py-6 text-center font-display text-[clamp(2.2rem,10vw,3.6rem)] font-semibold leading-tight`}>{renderTerm(task.term, entry)}</div>
-      <NumPad value={entry} onChange={setEntry} onOk={() => onAnswer(Number(entry) === task.answer)} disabled={status !== "ask"} />
+      <NumPad value={entry} onChange={setEntry} onOk={() => onAnswer(Number(entry) === task.answer, undefined, entry)} disabled={status !== "ask"} />
     </div>
   );
 }
@@ -559,7 +559,7 @@ function TensOnesView({ status, task, onAnswer }: FormatProps<TensOnesTask>) {
           + Einer
         </Button>
       </div>
-      <Button tone="grape" disabled={locked || tens + ones === 0} onClick={() => onAnswer(tens * 10 + ones === task.target)}>
+      <Button tone="grape" disabled={locked || tens + ones === 0} onClick={() => onAnswer(tens * 10 + ones === task.target, undefined, String(tens * 10 + ones))}>
         Prüfen
       </Button>
     </div>
@@ -593,7 +593,7 @@ function NumberLineView({ task, status, onAnswer }: FormatProps<NumberLineTask>)
                 disabled={status !== "ask"}
                 onClick={() => {
                   setTapped(v);
-                  onAnswer(v === task.target);
+                  onAnswer(v === task.target, undefined, String(v));
                 }}
                 className="relative h-full flex-1"
               >
@@ -640,7 +640,7 @@ function WallView({ task, status, onAnswer }: FormatProps<WallTask>) {
           </div>
         ))}
       </div>
-      <NumPad value={entry} onChange={setEntry} onOk={() => onAnswer(Number(entry) === task.answer)} disabled={status !== "ask"} />
+      <NumPad value={entry} onChange={setEntry} onOk={() => onAnswer(Number(entry) === task.answer, undefined, entry)} disabled={status !== "ask"} />
     </div>
   );
 }
@@ -667,7 +667,7 @@ function CompareView({ task, status, onAnswer }: FormatProps<CompareTask>) {
             disabled={status !== "ask"}
             onClick={() => {
               setPicked(sym);
-              onAnswer(sym === task.answer);
+              onAnswer(sym === task.answer, undefined, sym);
             }}
             className="chunky flex h-[96px] flex-col items-center justify-center rounded-[24px] bg-white font-display text-5xl font-semibold"
             style={{ ["--shade" as string]: "#DCD6F5", ["--depth" as string]: "7px" }}
@@ -793,7 +793,7 @@ function MoneyBuildView({ task, status, onAnswer }: FormatProps<MoneyBuildTask>)
           onAnswer(false, rest === 0 ? `Der Betrag stimmt. Du kannst alle Münzen durch eine Münze zu ${fmtMoney(largest)} ersetzen.` :
             `Der Betrag stimmt. Lege neu: Beginne mit ${fmtMoney(largest)} und ergänze noch ${fmtMoney(rest)}.`);
         } else {
-          onAnswer(sum === task.target, hint);
+          onAnswer(sum === task.target, hint, sum+" ct");
         }
       }}>
         Prüfen
@@ -960,7 +960,7 @@ function SetHands({ task, status, onAnswer }: FormatProps<ClockSetTask>) {
       </div>
       {row("Kurzer Zeiger", HOUR_COLOR, () => moveHour(-1), () => moveHour(1))}
       {row("Langer Zeiger", MINUTE_COLOR, () => moveMinute(-1), () => moveMinute(1), task.step === 60)}
-      <Button tone="grape" disabled={locked} onClick={() => onAnswer(hour === task.hour && minute === task.minute)}>
+      <Button tone="grape" disabled={locked} onClick={() => onAnswer(hour === task.hour && minute === task.minute, undefined, hour+":"+String(minute).padStart(2,"0"))}>
         Prüfen
       </Button>
     </div>
@@ -1052,7 +1052,7 @@ function PatternView({ task, status, onAnswer }: FormatProps<PatternTask>) {
               aria-label={`Antwort ${i + 1}`}
               onClick={() => {
                 setPicked(i);
-                onAnswer(i === task.answer);
+                onAnswer(i === task.answer, undefined, "Bild "+(i+1));
               }}
               className="chunky flex h-20 items-center justify-center rounded-[22px]"
               style={{ background: c.bg, ["--shade" as string]: c.shade }}
@@ -1103,7 +1103,7 @@ function RulerView({ task, status, onAnswer }: FormatProps<RulerTask>) {
         </div>
         <div className="mt-2 font-display text-lg font-semibold text-ink-soft">{shown === null ? "Tippe auf das Lineal" : start ? `Von ${start} bis ${shown} cm` : `${shown} cm`}</div>
       </div>
-      <Button tone="grape" disabled={locked || end === null} onClick={() => onAnswer(end === task.target)}>
+      <Button tone="grape" disabled={locked || end === null} onClick={() => onAnswer(end === task.target, undefined, String(end))}>
         Prüfen
       </Button>
     </div>

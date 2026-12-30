@@ -343,7 +343,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
       round instanceof LearningRound && round.goal === "routes" && number === 1 && task.format === "draw-route" ?
       <DrawRoute key={task.id} task={task} status={status} onRoute={route => setState(round.submitRoute(task.id,route))}
         onAnswer={(correct,hint) => setState(round.answer(task.id,correct,hint))}/> :
-      <TaskView key={task.id} task={task} status={status} onAnswer={(correct, hint) => setState(round.answer(task.id, correct, hint))} />}
+      <TaskView key={task.id} task={task} status={status} onAnswer={(correct, hint, given) => setState(round.answer(task.id, correct, hint, given))} />}
     <Scratchpad key={"sheet-"+task.id}/>
     {status !== "ask" && <div ref={feedback} tabIndex={-1} className="grid gap-3 rounded-3xl bg-white p-4">
       <h2 className="font-display text-xl">{status === "right" ? "Richtig!" : status === "wrong" ? "Ein Tipp für dich" : "So geht es"}</h2>

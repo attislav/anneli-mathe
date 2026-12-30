@@ -8,8 +8,8 @@ const available=(owner:string)=>owner===activeProfileId() && !!readSave().profil
 export class ReportPracticeRound extends LabRound {
   private isCurrent(){return current?.round===this && available(this.owner);}
   close(){if(current?.round===this)current=null;}
-  override answer(taskId:string,correct:boolean,hint?:string) {
-    return this.isCurrent() ? super.answer(taskId,correct,hint) : this.state;
+  override answer(taskId:string,correct:boolean,hint?:string, given?:string) {
+    return this.isCurrent() ? super.answer(taskId,correct,hint,given) : this.state;
   }
   override remember(taskId:string){return this.isCurrent() && super.remember(taskId);}
   override advance(taskId:string){return this.isCurrent()?super.advance(taskId):this.state;}

@@ -46,5 +46,5 @@ export class ComparisonRound extends LabSession{
   private closed=false;
   constructor(owner:string,readonly exercise=comparisonTransfer()){super(owner,1,()=>exercise);}
   close(){this.closed=true;}
-  override answer(id:string,correct:boolean,hint?:string){return this.closed?this.state:super.answer(id,correct,hint);}
+  override answer(id:string,correct:boolean,hint?:string, given?:string){return this.closed?this.state:super.answer(id,correct,hint,given);}
 }

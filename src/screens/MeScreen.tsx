@@ -205,8 +205,8 @@ function ParentCorner({ save, onClose }: { save: SaveState; onClose: () => void 
           </div>
           <Link href="/bericht/" className="flex items-center justify-between rounded-[22px] bg-grape p-4 font-extrabold text-white">
             <span>
-              Lernbericht öffnen
-              <span className="block text-sm font-normal text-white/85">Was klappt gut, wo hakt es, wie viel wird geübt</span>
+              Lernbericht &amp; Aufgabenprotokoll
+              <span className="block text-sm font-normal text-white/85">Letzte Aufgaben, Antworten und Bearbeitungszeit ansehen</span>
             </span>
             <ChevronRight size={20} className="shrink-0" />
           </Link>

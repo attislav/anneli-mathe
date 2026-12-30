@@ -59,6 +59,6 @@ export class PersonalRound extends LabSession{
     return new PersonalRound(owner,personalPlan(readSave()));
   }
   close(){this.closed=true;}
-  override answer(id:string,correct:boolean,hint?:string){return this.closed||readSave().grade!==this.grade?this.state:super.answer(id,correct,hint);}
+  override answer(id:string,correct:boolean,hint?:string, given?:string){return this.closed||readSave().grade!==this.grade?this.state:super.answer(id,correct,hint,given);}
   override advance(id:string){return this.closed||readSave().grade!==this.grade?this.state:super.advance(id);}
 }

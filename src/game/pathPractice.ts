@@ -79,7 +79,7 @@ export class PathSkillRound extends LabSession {
   }
   close(){this.closed=true;}
   private current(){return !this.closed && activeProfileId()===this.owner && readSave().grade===this.grade;}
-  override answer(id:string,ok:boolean,hint?:string){return this.current()?super.answer(id,ok,hint):this.state;}
+  override answer(id:string,ok:boolean,hint?:string, given?:string){return this.current()?super.answer(id,ok,hint,given):this.state;}
   override advance(id:string){return this.current()?super.advance(id):this.state;}
   replay(){return this.current()?new PathSkillRound(this.owner,this.grade,this.skill,this.size,this.challenge,materialHash(this.state.task),this.fixed):null;}
 }

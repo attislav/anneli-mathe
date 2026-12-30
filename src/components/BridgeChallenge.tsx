@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {activeProfileId} from "@/game/state";
+import { useAnswerTimer } from "@/lib/useAnswerTimer";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Sparkles, Feather } from "lucide-react";
@@ -136,6 +137,7 @@ export function BridgeChallenge({ bridge }: { bridge: Bridge }) {
   }, [bridge.id]);
 
   const current = exercises[currentIndex];
+  const logAttempt = useAnswerTimer(owner,current,"Abenteuer",bridge.id,bridge.skillLabel);
 
   // ----- Auto-Play der Audio-Quips ------------------------------------------
 
@@ -178,11 +180,12 @@ export function BridgeChallenge({ bridge }: { bridge: Bridge }) {
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!hasGenerator || !current) return;
+    if (!hasGenerator || !current || !value || status==="step-success") return;
     const parsed = Number(value);
     if (Number.isNaN(parsed)) return;
 
     const isCorrect = parsed === current.correctAnswer;
+    logAttempt(value,wrongInARow>0);
     const nextAttempts = attempts + 1;
     setAttempts(nextAttempts);
 

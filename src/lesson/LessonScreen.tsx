@@ -11,6 +11,8 @@ import { starsFor, type Tier } from "@/game/adaptive";
 import { petStage } from "@/game/collection";
 import { getSkill } from "@/game/skills";
 import { activeProfileId, isNodeOpen, tierOpen, bestStars, lessonRewards, levelInfo, logAnswer, readSave, recordLesson, type Reward, type SaveState } from "@/game/state";
+import { update } from "@/game/state";
+import { addRetry, taskDetails } from "@/game/answerDetails";
 import { sfx } from "@/game/sound";
 import { stopSpeaking } from "@/game/speech";
 import { canRead, canReadText, readTask, readText, stopReading } from "@/game/taskVoice";
@@ -240,16 +242,18 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
     };
   }, [status, advance, task.format, save.settings.manualNext, quit, help]);
 
-  const onAnswer = (correct: boolean, hint?: string) => {
+  const onAnswer = (correct: boolean, hint?: string, given?: string) => {
     if (pausedSince.current!==null || status !== "ask" || activeProfileId() !== owner || readSave().grade !== grade) return;
     setAnswerHint(hint);
     stopReading();
     // Falsch in Windeseile = geraten. Das merkt sich die Runde (zu viel → keine Belohnung).
     const since = Date.now() - Math.max(askAt.current, shownAt.current);
     const guessed = !correct && since < GUESS_MS;
+    const ms = Math.max(0, Math.min(600000, Date.now() - shownAt.current));
     if (attempt === 0) {
       setWrongInRow((n) => (correct ? 0 : n + 1));
-      logAnswer({ t: Math.round(Date.now() / 1000), s: task.skillId, l: task.level, ok: correct ? 1 : 0, ms: Math.min(600000, Date.now() - shownAt.current), ...(node.practice ? { p: 1 as const } : {}) });
+      logAnswer({ t: Math.round(Date.now() / 1000), s: task.skillId, l: task.level, ok: correct ? 1 : 0, ms,
+        detail:taskDetails(task,node.practice?"Übungskiste":"Lernpfad",given), ...(node.practice ? { p: 1 as const } : {}) });
       if (node.practice) reviewPractice(task, correct);
       else notePractice(task, correct);
       const res = firstAnswer(run, task, correct);
@@ -265,6 +269,7 @@ function Lesson({ save, node, world, tier, easier, onReplay }: { save: SaveState
       }
       return;
     }
+    update(save=>({...save,log:addRetry(save.log,task.id,correct,ms,given)}));
     if (correct) {
       const res = lateRight(run);
       setRun(res.run);

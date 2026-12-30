@@ -149,7 +149,7 @@ export function weeklyProgress(s: SaveState, weeks = 8): WeekPoint[] {
     end.setDate(end.getDate() + 7);
     const from = start.getTime() / 1000;
     const to = end.getTime() / 1000;
-    const list = s.log.filter((e) => e.t >= from && e.t < to && !e.p && !e.challenge);
+    const list = s.log.filter((e) => e.t >= from && e.t < to && !e.p && !e.challenge && !e.detail?.title);
     out.push({
       start: todayKey(start),
       label: `${start.getDate()}.${start.getMonth() + 1}.`,

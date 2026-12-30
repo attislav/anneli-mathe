@@ -28,10 +28,10 @@ export class SchoolRound extends LabSession {
     super(owner, order.length, n => makeLabTask(order[n - 1]));
     this.order = order;
   }
-  override answer(id: string, correct: boolean, hint?: string) {
+  override answer(id: string, correct: boolean, hint?: string, given?:string) {
     if(this.closed || readSave().grade!==this.grade)return this.state;
     const previous = this.state;
-    const result = super.answer(id, correct, hint);
+    const result = super.answer(id, correct, hint,given);
     if (result !== previous && !previous.retry) {
       const topic = this.order[previous.number - 1];
       this.results.set(topic, (this.results.get(topic) ?? 0) + Number(correct));

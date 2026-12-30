@@ -57,8 +57,8 @@ export class LearningRound extends LabSession {
   readonly furtherOrder=shuffle([0,1,2]);
   readonly preferredVoteSource=pick([0,1]);
   readonly revealed = new Set<string>();
-  override answer(taskId:string, correct:boolean, hint?:string) {
-    const result=super.answer(taskId,correct,hint);
+  override answer(taskId:string, correct:boolean, hint?:string, given?:string) {
+    const result=super.answer(taskId,correct,hint,given);
     if(result.task.id===taskId && result.status==="reveal") this.revealed.add(taskId);
     return result;
   }

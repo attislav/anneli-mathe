@@ -10,6 +10,7 @@ import { randInt } from "@/game/random";
 import { dailyActivity, mistakesFor, overview, skillGrowth, skillReports, suggestedLesson, weeklyProgress, type SkillReport } from "@/game/report";
 import { AccuracyChart, LevelChart } from "@/ui/ProgressCharts";
 import { ReportPracticeChoice } from "./ReportPracticeChoice";
+import { AnswerHistory } from "./AnswerHistory";
 import { activeProfileId, profileList, readProfileSave, type SaveState } from "@/game/state";
 import { WORLDS } from "@/game/worlds";
 import { useBackdrop } from "@/ui/chrome";
@@ -132,6 +133,7 @@ export function ReportScreen({ save: own }: { save: SaveState }) {
             ))}
           </div>
 
+          <AnswerHistory key={other ? viewId : "own"} log={save.log}/>
           <section className="mt-4 rounded-[22px] bg-white p-4">
             <h2 className="font-display text-xl font-semibold">Fortschritt über die Zeit</h2>
             <p className="text-sm text-ink-soft">

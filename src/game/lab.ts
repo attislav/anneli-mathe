@@ -99,6 +99,7 @@ import type { LabTopic } from "./schoolSelection";
 export type { LabTopic } from "./schoolSelection";
 import { getSkill } from "./skills";
 import { activeProfileId, LOG_MAX, masteryOf, readSave, update } from "./state";
+import { addRetry, taskDetails } from "./answerDetails";
 import type { Level, Task, TaskDraft } from "./types";
 
 export const LAB_COUNT = 5;
@@ -226,18 +227,19 @@ export class LabSession {
     this.state = { task: taskAt(1), number: 1, status: "ask", retry: false, firstRight: 0 };
   }
 
-  answer(taskId: string, correct: boolean, hint?: string): LabState {
+  answer(taskId: string, correct: boolean, hint?: string, given?: string): LabState {
     const { task, status, retry, firstRight } = this.state;
     if (this.owner !== activeProfileId() || task.id !== taskId || status !== "ask") return this.state;
     this.state = { ...this.state, status: correct ? "right" : retry ? "reveal" : "wrong",
       firstRight: firstRight + Number(!retry && correct), hint };
+    const now = Date.now();
+    const ms = Math.max(0, Math.min(600000, now - this.shownAt));
     if (!retry) {
-      const now = Date.now();
       const entry = { ...(this.challenge === "auto" ? {} : {challenge:this.challenge}), t: Math.round(now / 1000), s: task.skillId, l: task.level,
-        ok: correct ? 1 as const : 0 as const, ms: Math.max(0, Math.min(600000, now - this.shownAt)) };
+        ok: correct ? 1 as const : 0 as const, ms, detail:taskDetails(task,"Üben",given) };
       update(save => ({ ...save, log: [...save.log, entry].slice(-LOG_MAX),
         mastery: this.challenge === "auto" && !this.fixedLevel ? { ...save.mastery, [task.skillId]: updateMastery(masteryOf(save, task.skillId), correct) } : save.mastery }));
-    }
+    } else update(save=>({...save,log:addRetry(save.log,taskId,correct,ms,given)}));
     return this.state;
   }
 
@@ -263,8 +265,8 @@ export class LabRound extends LabSession {
     return !this.retired && this.owner === activeProfileId() && this.startGrade === readSave().grade;
   }
   close() { this.retired = true; }
-  override answer(taskId: string, correct: boolean, hint?: string) {
-    return this.canContinue() ? super.answer(taskId,correct,hint) : this.state;
+  override answer(taskId: string, correct: boolean, hint?: string, given?:string) {
+    return this.canContinue() ? super.answer(taskId,correct,hint,given) : this.state;
   }
   override advance(taskId: string) {
     return this.canContinue() ? super.advance(taskId) : this.state;

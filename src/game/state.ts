@@ -78,7 +78,7 @@ export type PaintOp = [number, number, string];
  * t = Zeitpunkt (Sekunden), s = Kompetenz, l = Stufe, ok = 1/0,
  * ms = Antwortzeit, p = 1 in der Übungskiste, challenge = selbst gewählte Schwierigkeit.
  */
-export type AnswerLog = { t: number; s: string; l: number; ok: 0 | 1; ms: number; p?: 1; challenge?: Exclude<PracticeChallenge,"auto"> };
+export type AnswerLog = { t: number; s: string; l: number; ok: 0 | 1; ms: number; p?: 1; challenge?: Exclude<PracticeChallenge,"auto">; detail?: import("./answerDetails").AnswerDetails };
 export const LOG_MAX = 1500;
 
 /** Eine Aufgabe in der Übungskiste. `box` 0–2: nach 1, 3, 7 Tagen wieder dran. */
