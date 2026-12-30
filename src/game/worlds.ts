@@ -113,6 +113,7 @@ export const WORLDS: World[] = [
     nodes: [
       { id: "strand-1", kind: "lesson", title: "Mit Zehnern", skills: ["zehnerPlus"] },
       { id: "strand-2", kind: "lesson", title: "Einer und Rechenpäckchen", skills: ["einerPlus", "rechenpaeckchen"] },
+      { id: "strand-ohne", kind: "lesson", title: "Ohne Zehnerübergang", skills: ["ohneUebergang"] },
       { id: "strand-3", kind: "chest", title: "Schatzkiste", skills: [], coloring: "rakete" },
       { id: "strand-4", kind: "lesson", title: "Ergänzen", skills: ["ergaenzen"] },
       { id: "strand-5", kind: "lesson", title: "Zahlenmauern", skills: ["mauern"] },

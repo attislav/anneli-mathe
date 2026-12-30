@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SCHOOL_PATH, SchoolRound } from "@/game/schoolAssignment";
 import { PathSkillRound } from "@/game/pathPractice";
+import { operations, stages } from "@/game/withoutCarry";
 import { getSkill } from "@/game/skills";
 import { ReportPracticeRound } from "@/game/reportPractice";
 import { LAB_GROUPS } from "@/game/schoolSelection";
@@ -322,6 +323,7 @@ export function LabActivity({ round, onBack, onReplay, backLabel }: { round: Lab
       <span className="font-display text-xl">{title}</span><span>Aufgabe {number} von {round.count}</span>
     </header>
     <progress value={number - 1} max={round.count} aria-label="Erledigte Aufgaben" className="h-3 w-full accent-green-600" />
+    {round instanceof PathSkillRound && round.fixed && <p className="font-bold">{operations[round.fixed.mode]} · {stages.find(stage=>stage.level===task.level)?.name}</p>}
     {round.challenge!=="auto"&&<p className="text-sm text-ink-soft">{round.challenge==="easier"?"Leichter üben":"Kniffliger üben"} · Stufe {task.level} von 5</p>}
     {marbles && <MarbleNote round={marbles} completed={number-1+Number(status==="right"||status==="reveal")}/>}
     {corner && <CornerNote round={corner} completed={number-1+Number(status==="right"||status==="reveal")}/>}

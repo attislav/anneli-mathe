@@ -8,6 +8,7 @@ import { activeProfileId, masteryOf, needsProfilePick, useSave } from "@/game/st
 import { topicFromLink } from "@/game/topicLink";
 import { PathSkillRound, isPathSkill } from "@/game/pathPractice";
 import { getSkill } from "@/game/skills";
+import { noCarrySkill, operations, stages, type PracticeChoice } from "@/game/withoutCarry";
 import { PathTopics } from "@/screens/PathTopics";
 import { Coverage, SkillStation } from "@/screens/SkillStation";
 import { LabActivity } from "@/screens/LabScreen";
@@ -21,6 +22,7 @@ type Selection = { topic: LabTopic } | { skill: string };
 
 function TopicPractice({ selection, owner, mastery }: { selection: Selection; owner: string; mastery: number }) {
   const [challenge,setChallenge] = useState<PracticeChallenge>("auto");
+  const [mode,setMode] = useState<PracticeChoice["mode"]>("mixed");
   const level = practiceLevel(mastery,challenge);
   const [size, setSize] = useState<1|5>(1);
   const [round, setRound] = useState<LabRound | PathSkillRound | null>(null);
@@ -30,6 +32,29 @@ function TopicPractice({ selection, owner, mastery }: { selection: Selection; ow
     onBack={()=>setRound(null)} onReplay={()=>setRound(round.replay())}/>;
   return <main className="mx-auto grid min-h-dvh max-w-xl content-start gap-4 bg-mist p-5">
     <h1 className="font-display text-3xl">{info.title}</h1>
+    {"skill" in selection && selection.skill===noCarrySkill.id ? <>
+      <fieldset>
+        <legend className="mb-2 font-bold">Was möchtest du üben?</legend>
+        <div className="flex gap-1 rounded-2xl bg-white p-1">
+          {(Object.keys(operations) as PracticeChoice["mode"][]).map(key =>
+            <button key={key} aria-pressed={mode===key} onClick={()=>setMode(key)}
+              className="min-h-12 flex-1 rounded-xl font-bold aria-pressed:bg-grape-dark aria-pressed:text-white">
+              {operations[key]}
+            </button>)}
+        </div>
+      </fieldset>
+      <p className="font-bold">Wähle eine Stufe für 10 Aufgaben.</p>
+      {stages.map(stage=><button key={stage.level} onClick={()=>setRound(PathSkillRound.fixedHundred(owner,{level:stage.level,mode}))}
+        className={`flex items-center justify-between gap-2 rounded-2xl border-b-4 border-black/10 px-4 py-3 text-left active:translate-y-1 ${stage.color}`}>
+        <span><strong className="block text-xl">{stage.name}</strong>{stage.topic}</span>
+        <span className="text-right text-lg font-bold tabular-nums">
+          {mode!=="minus" && <span className="block">{stage.plus}</span>}
+          {mode!=="plus" && <span className="block">{stage.minus}</span>}
+        </span>
+      </button>)}
+      <p className="text-sm text-ink-soft">Deine Stufe bleibt die ganze Runde gleich. Deine Versuche siehst du im Lernbericht.</p>
+      <LinkButton href="/" tone="white">Zum Lernpfad</LinkButton>
+    </> : <>
     <p>{info.prompt}</p>
     <RoundSize size={size} onChange={setSize}/>
     <label className="grid gap-1 font-bold">Wie möchtest du üben?
@@ -42,6 +67,7 @@ function TopicPractice({ selection, owner, mastery }: { selection: Selection; ow
     <p role="status">{challenge==="auto" ? `Du startest auf Stufe ${level} von 5. Die nächsten Aufgaben passen sich dir an.` :
       `Du probierst Stufe ${level} von 5 aus. ${level===practiceLevel(mastery) ? (level===1?"Das ist die leichteste Stufe. ":"Das ist die kniffligste Stufe. ") : ""}Deine übliche Stufe bleibt dabei gleich.`}</p>
     <Button onClick={()=>setRound("topic" in selection ? new LabRound(selection.topic, owner, size, undefined, challenge) : PathSkillRound.start(owner,selection.skill,size,challenge))}>Übung starten</Button>
+    </>}
     <SkillStation skill={"topic" in selection?LAB_TOPICS[selection.topic].skillId:selection.skill}/>
     {"topic" in selection ? <LinkButton href="/labor/" tone="white">Alle Themen im Labor</LinkButton>
       : <LinkButton href="/labor/thema/" tone="white">Andere Pfadthemen</LinkButton>}
@@ -72,7 +98,7 @@ function LinkedTopic() {
     const query=(params.get("suche")??"").slice(0,100);
     return <PathTopics key={key+query} grade={save.grade} initialQuery={query}/>;
   }
-  if(!isPathSkill(save.grade,skill))return <MissingTopic href="/labor/thema/"/>;
+  if(skill!==noCarrySkill.id && !isPathSkill(save.grade,skill))return <MissingTopic href="/labor/thema/"/>;
   return <TopicPractice key={key} selection={{skill}} owner={owner} mastery={masteryOf(save,skill)}/>;
 }
 

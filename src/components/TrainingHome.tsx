@@ -52,6 +52,10 @@ export function TrainingHome() {
         ) : null}
       </header>
 
+      <Link href="/labor/thema/?k=ohneUebergang" className="mb-5 block rounded-3xl bg-sky-light p-5 text-center font-bold">
+        Klasse 2 · Plus und Minus bis 100 ohne Zehnerübergang
+        <span className="block text-sm">Rechenart und Stufe selbst wählen</span>
+      </Link>
       <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {TRAINING_MODULES.map((mod) => {
           const accent = ACCENTS[mod.accent];

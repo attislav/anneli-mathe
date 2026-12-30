@@ -10,6 +10,7 @@
 //   - Minuszeichen ist immer „−" (U+2212), nicht der Bindestrich.
 
 import { countTrail } from "./countTrail";
+import { noCarrySkill } from "./withoutCarry";
 import { queueLine } from "./queueLine";
 import { nearDoubles } from "./nearDoubles";
 import { numberMiddle } from "./numberMiddle";
@@ -629,7 +630,7 @@ const rechenfamilien: Skill = { id: "rechenfamilien", title: "Rechenfamilien bil
 const gleichheit: Skill = { id: "gleichheit", title: "Gleichheit verstehen", world: "start", gen: ({level}) => balance(level) };
 
 export const SKILLS: Record<string, Skill> = Object.fromEntries(
-  [mauerAendern, fragenStellen, zahlwoerter, vergleichMengen, zahlenMitte, fastVerdoppeln, ordnungszahlen, zaehlweg, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
+  [noCarrySkill, mauerAendern, fragenStellen, zahlwoerter, vergleichMengen, zahlenMitte, fastVerdoppeln, ordnungszahlen, zaehlweg, stifteBuendeln, mengengrenzen, punktZerlegen, zielzahlWege, gleichheit, rechenfamilien, rechenwege, zahlAussagen, zahlHinweise, rechenpaeckchen, freunde10, plus20, uebergang20, doppelt, zehnerEiner, zahlenstrahl, vergleichen, nachbarn, reihen, geradeUngerade, zehnerPlus, einerPlus, ergaenzen, mauern, uebergang100, ...HAFEN_SKILLS, ...ZIRKUS_SKILLS, ...BAECKEREI_SKILLS, ...SCHLOSS_SKILLS, ...OZEAN_SKILLS, ...WERKSTATT_SKILLS, ...DETEKTIV_SKILLS, ...EXPEDITION_SKILLS].map((s) => [s.id, s]),
 );
 
 export function getSkill(id: string): Skill {

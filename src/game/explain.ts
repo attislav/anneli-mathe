@@ -55,6 +55,11 @@ const EXPLAIN: Record<string, Explanation> = {
     example: "70 − 60",
     steps: ["70 sind 7 Zehner, 60 sind 6 Zehner.", "Rechne mit den Zehnern wie mit kleinen Zahlen: 7 − 6 = 1.", "1 Zehner sind 10. Also: 70 − 60 = 10."],
   },
+  ohneUebergang: {
+    title: "Zehner und Einer getrennt rechnen",
+    example: "78 − 36",
+    steps: ["36 hat 3 Zehner und 6 Einer.", "Zieh zuerst die Zehner ab. 78 − 30 = 48.", "Jetzt die Einer. 48 − 6 = 42. Bei Plus zählst du genauso erst die Zehner und dann die Einer dazu."],
+  },
   einerPlus: {
     title: "Einer dazu und weg",
     example: "93 − 1",
