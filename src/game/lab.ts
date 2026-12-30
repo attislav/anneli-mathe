@@ -222,7 +222,7 @@ export class LabSession {
   state: LabState;
   private shownAt = Date.now();
 
-  constructor(protected readonly owner: string, readonly count: number, private readonly taskAt: (number: number) => Task, readonly challenge: PracticeChallenge = "auto", private readonly adapt = challenge === "auto") {
+  constructor(protected readonly owner: string, readonly count: number, private readonly taskAt: (number: number) => Task, readonly challenge: PracticeChallenge = "auto", private readonly fixedLevel = false) {
     this.state = { task: taskAt(1), number: 1, status: "ask", retry: false, firstRight: 0 };
   }
 
@@ -236,7 +236,7 @@ export class LabSession {
       const entry = { ...(this.challenge === "auto" ? {} : {challenge:this.challenge}), t: Math.round(now / 1000), s: task.skillId, l: task.level,
         ok: correct ? 1 as const : 0 as const, ms: Math.max(0, Math.min(600000, now - this.shownAt)) };
       update(save => ({ ...save, log: [...save.log, entry].slice(-LOG_MAX),
-        mastery: this.adapt ? { ...save.mastery, [task.skillId]: updateMastery(masteryOf(save, task.skillId), correct) } : save.mastery }));
+        mastery: this.challenge === "auto" && !this.fixedLevel ? { ...save.mastery, [task.skillId]: updateMastery(masteryOf(save, task.skillId), correct) } : save.mastery }));
     }
     return this.state;
   }

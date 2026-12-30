@@ -64,7 +64,7 @@ export class PathSkillRound extends LabSession {
       history.push(task.format);
       previous=materialHash(task);
       return task;
-    },challenge,!fixed);
+    },challenge,!!fixed);
   }
   static fixedHundred(owner:string, choice:PracticeChoice) {
     const save=readSave();
