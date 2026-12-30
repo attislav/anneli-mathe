@@ -5,7 +5,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, FlaskConical, Gamepad2, Map as MapIcon, Smile } from "lucide-react";
+import { BookOpen, LayoutGrid, Gamepad2, Map as MapIcon, Smile } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { levelInfo, streak, totalStars, type SaveState } from "@/game/state";
 import { petStage } from "@/game/collection";
@@ -46,7 +46,7 @@ export function TopBar({ save }: { save: SaveState }) {
 
 const NAV = [
   { href: "/", label: "Pfad", Icon: MapIcon, tint: "text-grape", bg: "bg-grape-light" },
-  { href: "/labor", label: "Labor", Icon: FlaskConical, tint: "text-leaf-dark", bg: "bg-leaf-light" },
+  { href: "/uebungen", label: "Übungen", Icon: LayoutGrid, tint: "text-grape", bg: "bg-grape-light" },
   { href: "/sammeln", label: "Sammeln", Icon: BookOpen, tint: "text-coin-dark", bg: "bg-coin-light" },
   { href: "/spielen", label: "Spielen", Icon: Gamepad2, tint: "text-night", bg: "bg-[#E1E3FA]" },
   { href: "/ich", label: "Ich", Icon: Smile, tint: "text-rose-dark", bg: "bg-rose-light" },
@@ -57,12 +57,6 @@ export function BottomNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto grid h-[78px] max-w-xl grid-cols-5 items-center rounded-t-[26px] bg-white px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_0_rgba(31,35,71,0.06)]">
       {NAV.map(({ href, label, Icon, tint, bg }) => {
-        if (href === "/labor") return (
-          <button key={href} type="button" disabled className="flex flex-col items-center text-xs font-extrabold text-slate-500">
-            <Icon size={22} strokeWidth={2.4} aria-hidden="true" />
-            {label}<span className="text-[10px] font-medium">Pausiert</span>
-          </button>
-        );
         const active = href === "/" ? path === "/" : path?.startsWith(href);
         return (
           <Link key={href} href={href} className={`flex flex-col items-center gap-0.5 text-xs font-extrabold ${active ? tint : "text-ink-soft"}`}>

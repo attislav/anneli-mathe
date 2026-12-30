@@ -20,6 +20,7 @@ export default function TrainingLayout({ children }: { children: ReactNode }) {
           <Home size={18} />
           <span>Startseite</span>
         </Link>
+        <Link href="/uebungen/" className="py-2 font-bold text-grape-dark">Alle Übungen</Link>
       </header>
 
       <main className="flex flex-1 flex-col pb-16">{children}</main>

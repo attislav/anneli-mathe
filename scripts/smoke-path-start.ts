@@ -47,6 +47,7 @@ renderToStaticMarkup(createElement(function FinishedPath(){
 }));
 assert.equal(personalStarts,1);
 const nav=renderToStaticMarkup(createElement(BottomNav));
-assert.match(nav,/<button[^>]*disabled[^>]*>[\s\S]*?Labor[\s\S]*?Pausiert[\s\S]*?<\/button>/);
+assert.match(nav,/href="\/uebungen\/?"/);
+for(const state of [save,end]) assert.match(card(state),/href="\/uebungen\/?"[\s\S]*?Alle Übungen/);
 assert.doesNotMatch(nav,/href="\/labor\/?"/);
 console.log("Startkarte: beide Klassen, Fortschritt, echter Truhendialog, Sternenschwelle, Abschluss und aktiver Schulauftrag geprüft.");

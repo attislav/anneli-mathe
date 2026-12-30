@@ -1,6 +1,8 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import type { Grade } from "@/game/worlds";
 import { useSearchParams } from "next/navigation";
 import { practiceLevel, type PracticeChallenge } from "@/game/adaptive";
 import { LAB_TOPICS, LabRound, type LabTopic } from "@/game/lab";
@@ -18,7 +20,7 @@ import { ProfilePicker } from "@/screens/ProfilePicker";
 import { Button, LinkButton } from "@/ui/Button";
 import { Splash } from "@/ui/chrome";
 
-type Selection = { topic: LabTopic } | { skill: string };
+type Selection = { topic: LabTopic } | { skill: string; topicGrade: Grade };
 
 function TopicPractice({ selection, owner, mastery }: { selection: Selection; owner: string; mastery: number }) {
   const [challenge,setChallenge] = useState<PracticeChallenge>("auto");
@@ -31,6 +33,7 @@ function TopicPractice({ selection, owner, mastery }: { selection: Selection; ow
   if (round) return <LabActivity key={round.id} round={round} backLabel="Zum Start dieses Themas"
     onBack={()=>setRound(null)} onReplay={()=>setRound(round.replay())}/>;
   return <main className="mx-auto grid min-h-dvh max-w-xl content-start gap-4 bg-mist p-5">
+    <Link href="/uebungen/" className="min-h-11 py-2 font-bold text-grape-dark">← Alle Übungen</Link>
     <h1 className="font-display text-3xl">{info.title}</h1>
     {"skill" in selection && selection.skill===noCarrySkill.id ? <>
       <fieldset>
@@ -53,7 +56,6 @@ function TopicPractice({ selection, owner, mastery }: { selection: Selection; ow
         </span>
       </button>)}
       <p className="text-sm text-ink-soft">Deine Stufe bleibt die ganze Runde gleich. Deine Versuche siehst du im Lernbericht.</p>
-      <LinkButton href="/" tone="white">Zum Lernpfad</LinkButton>
     </> : <>
     <p>{info.prompt}</p>
     <RoundSize size={size} onChange={setSize}/>
@@ -66,7 +68,7 @@ function TopicPractice({ selection, owner, mastery }: { selection: Selection; ow
     </label>
     <p role="status">{challenge==="auto" ? `Du startest auf Stufe ${level} von 5. Die nächsten Aufgaben passen sich dir an.` :
       `Du probierst Stufe ${level} von 5 aus. ${level===practiceLevel(mastery) ? (level===1?"Das ist die leichteste Stufe. ":"Das ist die kniffligste Stufe. ") : ""}Deine übliche Stufe bleibt dabei gleich.`}</p>
-    <Button onClick={()=>setRound("topic" in selection ? new LabRound(selection.topic, owner, size, undefined, challenge) : PathSkillRound.start(owner,selection.skill,size,challenge))}>Übung starten</Button>
+    <Button onClick={()=>setRound("topic" in selection ? new LabRound(selection.topic, owner, size, undefined, challenge) : PathSkillRound.start(owner,selection.skill,size,challenge,selection.topicGrade))}>Übung starten</Button>
     </>}
     <SkillStation skill={"topic" in selection?LAB_TOPICS[selection.topic].skillId:selection.skill}/>
     <LinkButton href="/" tone="white">Zum Lernpfad</LinkButton>
@@ -93,8 +95,10 @@ function LinkedTopic() {
   const owner = activeProfileId();
   const key=[owner,save.grade,topic,skill].join("-");
   if(topic) return <TopicPractice key={key} selection={{topic}} owner={owner} mastery={masteryOf(save,LAB_TOPICS[topic].skillId)}/>;
-  if(skill===null || (skill!==noCarrySkill.id && !isPathSkill(save.grade,skill)))return <MissingTopic/>;
-  return <TopicPractice key={key} selection={{skill}} owner={owner} mastery={masteryOf(save,skill)}/>;
+  const grade=params.get("klasse");
+  const topicGrade=grade==="3"?3:grade==="2"?2:save.grade;
+  if(skill===null || (skill!==noCarrySkill.id && !isPathSkill(topicGrade,skill)))return <MissingTopic/>;
+  return <TopicPractice key={key+topicGrade} selection={{skill,topicGrade}} owner={owner} mastery={masteryOf(save,skill)}/>;
 }
 
 export default function TopicPage() {

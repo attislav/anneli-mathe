@@ -10,7 +10,7 @@ import { duePractice, PRACTICE_ID } from "@/game/practice";
 import { claimBadges } from "@/game/badges";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Archive, Gift, Check, ChevronRight, Lightbulb, Lock, Shuffle } from "lucide-react";
+import { Archive, Gift, Check, ChevronRight, LayoutGrid, Lightbulb, Lock, Shuffle } from "lucide-react";
 import { TIER_NAMES, type Tier } from "@/game/adaptive";
 import { petStage } from "@/game/collection";
 import {
@@ -91,6 +91,10 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
         <div className="mt-3">{start.href?<LinkButton size="md" href={start.href} className="w-full">{start.label} <ChevronRight size={20} aria-hidden/></LinkButton>:
           current?<Button size="md" aria-label={start.label} className="w-full" onClick={()=>setSheet(current)}>{start.label} <ChestArt size={26}/></Button>:
           <Button size="md" className="w-full" onClick={onPersonal}>{start.label}</Button>}</div>
+        <Link href="/uebungen/" className="mt-3 flex min-h-14 items-center gap-3 rounded-2xl bg-grape-light px-4 py-2 text-grape-dark">
+          <LayoutGrid aria-hidden/><span className="flex-1"><strong className="block font-display text-xl">Alle Übungen</strong>
+          <span className="block text-sm text-ink-soft">Thema suchen und selbst auswählen</span></span><ChevronRight aria-hidden/>
+        </Link>
         {(!personalStart||school)&&<nav aria-label="Andere Übungswege" className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
           {!personalStart&&<button type="button" className="min-h-11 rounded-xl bg-leaf-light px-3" onClick={onPersonal}>3 Aufgaben für mich</button>}
           {school&&<Link href={SCHOOL_PATH+"?start=1"} className="inline-flex min-h-11 items-center rounded-xl bg-sun-light px-3">Mein Schulauftrag</Link>}
@@ -129,20 +133,7 @@ export function PathScreen({ save, onPersonal }: { save: SaveState; onPersonal:(
         </Link>
       )}
 
-      <details className="mx-3.5 mt-2 rounded-[20px] bg-white px-4 py-2 sm:mx-auto sm:max-w-[548px]">
-        <summary className="min-h-11 cursor-pointer py-2 font-bold">Weitere Übungen</summary>
-        <nav aria-label="Weitere Übungen" className="grid gap-1 pb-2 text-sm font-bold">
-          {save.grade===2 && <Link className="p-2 text-grape" href="/labor/thema/?k=ohneUebergang">Plus und Minus bis 100 ohne Zehnerübergang</Link>}
-          <Link className="p-2 text-grape" href="/training/">Kopfrechen-Training</Link>
-          {save.grade===3&&<>
-            <Link className="p-2 text-grape" href="/labor/thema/?k=schriftPlus">Halbschriftlich addieren</Link>
-            <Link className="p-2 text-grape" href="/labor/thema/?k=schriftMinus">Halbschriftlich subtrahieren</Link>
-            <Link className="p-2 text-grape" href="/labor/thema/?k=teilprodukte">Halbschriftlich multiplizieren</Link>
-            <Link className="p-2 text-grape" href="/labor/thema/?k=teilquotienten">Halbschriftlich dividieren</Link>
-            <Link className="p-2 text-grape" href="/labor/thema/?k=malOderGeteilt">Mal oder geteilt?</Link></>}
-          {school&&school.href.startsWith("/lektion/")&&<Link href={school.href} className="p-2 text-grape">Passend zum Schulauftrag · {school.title}</Link>}
-        </nav>
-      </details>
+      {school&&school.href.startsWith("/lektion/")&&<Link href={school.href} className="mx-auto block max-w-xl p-3 text-grape">Passend zum Schulauftrag · {school.title}</Link>}
       {current&&<div className="mx-auto mt-3 max-w-[548px] text-center"><button type="button" className="min-h-11 rounded-xl px-3 font-bold text-grape" onClick={()=>currentRef.current?.scrollIntoView({block:"center"})}>Auf Karte zeigen</button></div>}
       {gradeWorlds(save.grade).map((world) => (
         <WorldSection key={world.id} world={world} save={save} current={current?.node.id ?? null} currentRef={currentRef} onPick={(node) => setSheet({ world, node })} onLocked={(node) => setLocked({ world, node })} />

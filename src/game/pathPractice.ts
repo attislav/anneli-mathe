@@ -71,10 +71,10 @@ export class PathSkillRound extends LabSession {
     if(activeProfileId()!==owner || needsProfilePick() || !save.profile) return null;
     return new PathSkillRound(owner,save.grade,noCarrySkill.id,10,"auto",undefined,choice);
   }
-  static start(owner:string,skill:string,size:1|5,challenge:PracticeChallenge="auto") {
+  static start(owner:string,skill:string,size:1|5,challenge:PracticeChallenge="auto", topicGrade?:Grade) {
     const save=readSave();
     if(activeProfileId()!==owner || needsProfilePick() || !save.profile ||
-      !isPathSkill(save.grade,skill)) return null;
+      !isPathSkill(topicGrade ?? save.grade,skill)) return null;
     return new PathSkillRound(owner,save.grade,skill,size,challenge);
   }
   close(){this.closed=true;}
